@@ -7,6 +7,7 @@ export const world = {
   pages: new Map(), // id -> {title, spaceId, versions: adf[]}
   issues: new Map(), // key -> {id,key,summary,labels,project,statusCategory,comments,props,fields}
   denied: new Set(),
+  readOnly: new Set(),
   failCreateAt: null,
   createCalls: 0,
   seq: { page: 1000, issue: 0 },
@@ -19,6 +20,7 @@ export function resetWorld() {
   world.pages.clear();
   world.issues.clear();
   world.denied.clear();
+  world.readOnly.clear();
   world.failCreateAt = null;
   world.createCalls = 0;
   world.seq = { page: 1000, issue: 0 };
@@ -145,6 +147,10 @@ export function simulate(as, product, url, init = {}) {
   }
 
   if (product === 'jira') {
+    if (path.startsWith('/rest/api/3/mypermissions')) {
+      const pk = u.searchParams.get("projectKey");
+      return res(200, { permissions: { CREATE_ISSUES: { havePermission: !world.denied.has(pk) && !world.readOnly?.has(pk) } } });
+    }
     let m = /^\/rest\/api\/3\/project\/([^/]+)$/.exec(path);
     if (m) return world.denied.has(m[1]) ? res(404, {}) : res(200, { key: m[1] });
     if (/\/issue\/createmeta\/[^/]+\/issuetypes$/.test(path)) return res(200, { issueTypes: [{ id: '1', name: 'Epic', subtask: false }, { id: '2', name: 'Task', subtask: false }, { id: '3', name: 'Sub-task', subtask: true }] });

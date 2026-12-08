@@ -22,7 +22,7 @@ function projectKeyFrom(req) {
   return ext.project?.key || (ext.issue?.key ? String(ext.issue.key).split('-')[0] : null);
 }
 
-function define(name, fn, { project = true } = {}) {
+function define(name, fn, { project = true, write = false } = {}) {
   resolver.define(
     name,
     safe(async (req) => {
@@ -30,6 +30,7 @@ function define(name, fn, { project = true } = {}) {
       if (project) {
         if (!pk) throw new UserError('Open Cutover from a Jira project page.');
         if (!(await jira.canAccessProject(pk))) throw new UserError('You do not have access to this Jira project.');
+        if (write && !(await jira.canEditProject(pk))) throw new UserError('Only people who can create issues in this project can change its Cutover study.');
       }
       return fn({ pk, payload: req.payload || {}, ctx: req.context || {} });
     }),
@@ -98,7 +99,7 @@ define('loadSampleStudy', async ({ pk, payload }) => {
   }
   if (study.sample) await seedVisitIssues(pk);
   return engine.buildBoard(pk);
-});
+}, { write: true });
 
 define('publishSampleAmendment', async ({ pk }) => {
   const study = await requireStudy(pk);
@@ -114,7 +115,7 @@ define('publishSampleAmendment', async ({ pk }) => {
   const from = await engine.pickFromVersion(study, to);
   await engine.analyse(study, { fromPageVersion: from, toPageVersion: to, as: 'user' });
   return engine.buildBoard(pk);
-});
+}, { write: true });
 
 define('trackPage', async ({ pk, payload }) => {
   const pageId = String(payload.pageId || '').trim();
@@ -145,7 +146,7 @@ define('trackPage', async ({ pk, payload }) => {
   await store.indexPage(pageId, pk);
   await store.setLatestProjectKey(pk);
   return engine.buildBoard(pk);
-});
+}, { write: true });
 
 function validSites(sites) {
   if (!Array.isArray(sites) || !sites.length) return null;
@@ -170,7 +171,7 @@ define('saveSites', async ({ pk, payload }) => {
   await store.saveStudy(next);
   if (amendment) await engine.rebuildDraftPlan(next, amendment);
   return engine.buildBoard(pk);
-});
+}, { write: true });
 
 define('analyseLatest', async ({ pk, payload }) => {
   const study = await requireStudy(pk);
@@ -180,14 +181,14 @@ define('analyseLatest', async ({ pk, payload }) => {
   const res = await engine.analyse(study, { fromPageVersion: from, toPageVersion: cur.versionNumber, as: 'user', force: payload?.force === true });
   const board = await engine.buildBoard(pk);
   return { ...board, analysis: res.status };
-});
+}, { write: true });
 
 define('resetStudy', async ({ pk }) => {
   const visits = await jira.searchIssues(`project = "${pk}" AND labels = "visit"`, { as: 'app' }).catch(() => []);
   for (const v of visits) await store.deleteFlag(v.key);
   await store.clearStudy(pk);
   return engine.buildBoard(pk);
-});
+}, { write: true });
 
 // ---------- draft editing ----------
 define('setChangeClass', async ({ pk, payload }) => {
@@ -198,7 +199,7 @@ define('setChangeClass', async ({ pk, payload }) => {
   const changes = amendment.changes.map((c, i) => (i === idx ? { ...c, class: payload.class, classSource: 'user', rule: 'user-override' } : c));
   await engine.rebuildDraftPlan(study, { ...amendment, changes });
   return engine.buildBoard(pk);
-});
+}, { write: true });
 
 define('updatePlanItem', async ({ pk, payload }) => {
   const { amendment } = await requireDraft(pk);
@@ -219,7 +220,7 @@ define('updatePlanItem', async ({ pk, payload }) => {
   const planItems = amendment.planItems.map((p) => (p.id === item.id ? { ...p, ...patch } : p));
   await store.savePlanItems(pk, amendment.id, planItems);
   return engine.buildBoard(pk);
-});
+}, { write: true });
 
 const ID_RE = /^[a-z0-9_-]{1,40}$/i;
 function validatePlaybook(templates) {
@@ -248,7 +249,7 @@ define('savePlaybook', async ({ pk, payload }) => {
   const amendment = study ? await store.getAmendment(pk) : null;
   if (amendment?.status === 'draft') await engine.rebuildDraftPlan(study, amendment); // approved plans keep their tasks
   return engine.buildBoard(pk);
-});
+}, { write: true });
 
 // ---------- approval and status ----------
 async function enqueue(pk, amendment) {
@@ -278,7 +279,7 @@ define('approvePlan', async ({ pk, ctx }) => {
   const queued = await enqueue(pk, approved); // on a second click this resumes creation for tasks without an issue
   const board = await engine.buildBoard(pk);
   return { ...board, queued };
-});
+}, { write: true });
 
 define('refreshStatus', async ({ pk }) => {
   const study = await requireStudy(pk);

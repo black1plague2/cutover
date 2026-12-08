@@ -39,6 +39,17 @@ export async function canAccessProject(projectKey) {
   return res.ok;
 }
 
+/**
+ * True if the calling user may create issues in the project. Cutover's writes (tasks, comments) run as the app,
+ * so every change a person starts from the UI must first pass this check: browse access alone is not enough.
+ */
+export async function canEditProject(projectKey) {
+  const res = await asUser().requestJira(route`/rest/api/3/mypermissions?projectKey=${projectKey}&permissions=CREATE_ISSUES`, GET);
+  if (!res.ok) return false;
+  const data = await res.json();
+  return data?.permissions?.CREATE_ISSUES?.havePermission === true;
+}
+
 // ---------- issue types ----------
 const typeCache = new Map();
 export async function pickIssueType(projectKey, { as = 'app' } = {}) {

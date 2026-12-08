@@ -373,3 +373,15 @@ describe('review fixes (9 Dec)', () => {
     expect(res).toEqual({ tracked: true, restricted: true });
   });
 });
+
+describe('security: browse-only users cannot change the study', () => {
+  it('blocks approval and reset for a user who cannot create issues, but still shows the board', async () => {
+    await call('loadSampleStudy', { spaceId: '100' });
+    await call('publishSampleAmendment');
+    world.readOnly.add('CARD');
+    expect((await call('getBoard')).state).toBe('draft');
+    expect((await call('approvePlan')).error.message).toMatch(/create issues/);
+    expect((await call('resetStudy')).error.message).toMatch(/create issues/);
+    expect(world.queue).toHaveLength(0);
+  });
+});
