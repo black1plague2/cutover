@@ -347,6 +347,8 @@ define(
     const pk = pageId ? await store.getProjectKeyForPage(pageId) : null;
     const study = pk ? await store.getStudy(pk) : null;
     if (!study) return { tracked: false };
+    // Viewing the page is not enough: project details only for people who can see the Jira project.
+    if (!(await jira.canAccessProject(pk).catch(() => false))) return { tracked: true, restricted: true };
     const amendment = await store.getAmendment(pk);
     const readiness = engine.readinessFor(study, amendment);
     const summary = studySummary(readiness);

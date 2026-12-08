@@ -23,6 +23,7 @@ function App() {
 
   if (!status) return <Muted>Checking Cutover</Muted>;
   if (!status.tracked) return <Lozenge appearance="default">not tracked</Lozenge>;
+  if (status.restricted) return <Muted>Tracked by Cutover in a Jira project you can't open.</Muted>;
   const { text, appearance } = statusOf(status);
   const label = [formatVersion(status.versionLabel), text].filter(Boolean).join(' \u00b7 ');
   return (

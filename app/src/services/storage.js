@@ -4,16 +4,21 @@
 //   latest-study                   projectKey
 //   amendment:<pk>:latest          Amendment (changes, status, approval); plan items live apart
 //   plan:<pk>:<amendmentId>        PlanItem[] (can grow to ~100 items)
+//   istate:<pk>:<amdId>:<itemHash> {issueKey, done} for one plan item. Kept apart so concurrent writers
+//                                  (queue consumer, issue trigger, refresh) never overwrite each other's items.
 //   playbook:<pk>                  Playbook (falls back to DEFAULT_PLAYBOOK)
 //   flag:<issueKey>                gate comment already posted for a visit issue
 import { kvs, WhereConditions } from '@forge/kvs';
 import { DEFAULT_PLAYBOOK } from '../core/playbook.js';
+import { hash32 } from '../core/util.js';
 
 const k = {
   study: (pk) => `study:${pk}`,
   page: (id) => `page:${id}`,
   amendment: (pk) => `amendment:${pk}:latest`,
   plan: (pk, amdId) => `plan:${pk}:${amdId}`,
+  itemStatePrefix: (pk, amdId) => `istate:${pk}:${amdId}:`,
+  itemState: (pk, amdId, itemId) => `istate:${pk}:${amdId}:${hash32(itemId)}`,
   playbook: (pk) => `playbook:${pk}`,
   flag: (issueKey) => `flag:${issueKey}`,
 };
@@ -32,8 +37,34 @@ export const setLatestProjectKey = (pk) => kvs.set(LATEST, pk);
 export async function getAmendment(pk) {
   const a = await kvs.get(k.amendment(pk));
   if (!a) return null;
-  const planItems = (await kvs.get(k.plan(pk, a.id))) || [];
+  const plan = (await kvs.get(k.plan(pk, a.id))) || [];
+  const states = new Map((await listByPrefix(k.itemStatePrefix(pk, a.id))).map((r) => [r.value?.itemId, r.value]));
+  const planItems = plan.map((p) => {
+    const st = states.get(p.id);
+    if (!st) return p;
+    return { ...p, ...(st.issueKey ? { issueKey: st.issueKey } : {}), ...(typeof st.done === 'boolean' ? { done: st.done } : {}) };
+  });
   return { ...a, planItems };
+}
+
+/** Records issueKey and/or done for one plan item without touching any other item. */
+export async function setItemState(pk, amdId, itemId, patch) {
+  const key = k.itemState(pk, amdId, itemId);
+  const cur = (await kvs.get(key)) || { itemId };
+  await kvs.set(key, { ...cur, ...patch, itemId });
+}
+
+async function listByPrefix(prefix) {
+  const out = [];
+  let cursor;
+  do {
+    let q = kvs.query().where('key', WhereConditions.beginsWith(prefix)).limit(100);
+    if (cursor) q = q.cursor(cursor);
+    const res = await q.getMany();
+    out.push(...res.results);
+    cursor = res.nextCursor;
+  } while (cursor);
+  return out;
 }
 
 export async function saveAmendment(pk, amendment) {
@@ -70,7 +101,10 @@ export const updateFlag = (issueKey, value) => kvs.set(k.flag(issueKey), value);
 export async function clearStudy(pk) {
   const study = await getStudy(pk);
   const a = await kvs.get(k.amendment(pk));
-  if (a) await kvs.delete(k.plan(pk, a.id));
+  if (a) {
+    await kvs.delete(k.plan(pk, a.id));
+    for (const r of await listByPrefix(k.itemStatePrefix(pk, a.id))) await kvs.delete(r.key);
+  }
   await kvs.delete(k.amendment(pk));
   await kvs.delete(k.playbook(pk));
   if (study?.protocolPageId) await kvs.delete(k.page(String(study.protocolPageId)));

@@ -9,8 +9,9 @@ export async function dailyDigest() {
       const study = await store.getStudy(pk);
       const amendment = study ? await store.getAmendment(pk) : null;
       if (amendment?.status !== 'approved') continue;
-      const { amendment: next } = await engine.syncFromJira(study, amendment);
+      const { amendment: next, changedSites } = await engine.syncFromJira(study, amendment);
       const readiness = engine.readinessFor(study, next);
+      if (changedSites.length) await engine.reconcileGates(study, readiness, changedSites);
       await store.saveStudy({ ...study, lastDigest: { at: new Date().toISOString(), cleared: readiness.filter((r) => r.cleared).length, total: readiness.length } });
     } catch (e) {
       console.error('cutover digest failed for', pk, e?.status, e?.message);

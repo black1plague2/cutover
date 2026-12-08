@@ -79,7 +79,9 @@ export async function buildBoard(projectKey) {
 }
 
 // ---------- analysis ----------
-export const amendmentIdFor = (projectKey, toPageVersion) => `amd-${projectKey.toLowerCase()}-v${toPageVersion}`;
+// Unique per study instance (page + creation time), so a reset-and-reload never reuses an earlier run's ids or Jira tasks.
+export const amendmentIdFor = (study, toPageVersion) =>
+  `amd-${study.projectKey.toLowerCase()}-${hash32(`${study.protocolPageId}|${study.createdAt || ''}`)}-v${toPageVersion}`;
 
 /** Merge edits a person made to a draft (class, plan item text/date/exclusion) into a rebuilt one. */
 function carryOverEdits(prev, changes) {
@@ -105,7 +107,7 @@ function mergeItemEdits(prevItems, items) {
 export async function analyse(study, { fromPageVersion, toPageVersion, as = 'app', force = false }) {
   const pk = study.projectKey;
   const existing = await store.getAmendment(pk);
-  const id = amendmentIdFor(pk, toPageVersion);
+  const id = amendmentIdFor(study, toPageVersion);
   if (existing?.id === id && existing.status === 'approved') return { status: 'already-approved', amendment: existing };
 
   // A newer protocol version must not wipe a cutover that is still in progress.
@@ -251,7 +253,10 @@ export async function syncFromJira(study, amendment, { as = 'app' } = {}) {
     return { ...p, issueKey, done };
   });
   const next = { ...amendment, planItems };
-  if (planItems.some((p, i) => p !== amendment.planItems[i])) await store.savePlanItems(study.projectKey, amendment.id, planItems);
+  for (let i = 0; i < planItems.length; i++) {
+    const p = planItems[i];
+    if (p !== amendment.planItems[i]) await store.setItemState(study.projectKey, amendment.id, p.id, { issueKey: p.issueKey, done: p.done });
+  }
   return { amendment: next, changedSites: [...changedSites] };
 }
 

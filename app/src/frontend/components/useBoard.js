@@ -15,6 +15,7 @@ export function useBoard() {
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState('getBoard');
   const [stalled, setStalled] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   const call = useCallback(async (name, payload) => {
     try {
@@ -35,6 +36,7 @@ export function useBoard() {
   const run = useCallback(
     async (name, payload) => {
       setBusy(name);
+      if (name === 'approvePlan') setAttempt((n) => n + 1); // restart the creation poll after a (re)try
       const result = await call(name, payload);
       setBusy(null);
       return result;
@@ -51,10 +53,8 @@ export function useBoard() {
   const pending = items.length > 0 && created < items.length;
 
   useEffect(() => {
-    if (!pending) {
-      setStalled(false);
-      return undefined;
-    }
+    setStalled(false);
+    if (!pending) return undefined;
     const startedAt = Date.now();
     const timer = setInterval(() => {
       if (Date.now() - startedAt >= POLL_LIMIT_MS) {
@@ -65,7 +65,7 @@ export function useBoard() {
       call('refreshStatus');
     }, POLL_MS);
     return () => clearInterval(timer);
-  }, [pending, call]);
+  }, [pending, call, attempt]);
 
   return { board, error, busy, run, creating: { pending, created, total: items.length, stalled } };
 }

@@ -45,7 +45,9 @@ export async function pickIssueType(projectKey, { as = 'app' } = {}) {
   if (typeCache.has(projectKey)) return typeCache.get(projectKey);
   const data = await readJson(await client(as).requestJira(route`/rest/api/3/issue/createmeta/${projectKey}/issuetypes`, GET), 'Jira issue types');
   const types = data?.issueTypes || data?.values || [];
-  const pick = types.find((t) => /^task$/i.test(t.name) && !t.subtask) || types.find((t) => !t.subtask);
+  // Task, then Story, then any standard (non-epic, non-subtask) type.
+  const standard = types.filter((t) => !t.subtask && !/^epic$/i.test(t.name) && (t.hierarchyLevel ?? 0) === 0);
+  const pick = standard.find((t) => /^task$/i.test(t.name)) || standard.find((t) => /^story$/i.test(t.name)) || standard[0];
   if (!pick) throw Object.assign(new Error('no issue type'), { status: 400 });
   typeCache.set(projectKey, pick.id);
   return pick.id;

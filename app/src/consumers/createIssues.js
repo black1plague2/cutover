@@ -46,13 +46,7 @@ export async function createIssuesConsumer(event) {
     console.error('cutover create issues failed', e?.status, e?.message);
   }
 
-  if (created.size) {
-    const latest = await store.getAmendment(projectKey); // re-read: concurrent batches
-    if (latest && latest.id === amendmentId) {
-      const planItems = latest.planItems.map((p) => (created.has(p.id) && !p.issueKey ? { ...p, issueKey: created.get(p.id) } : p));
-      await store.savePlanItems(projectKey, amendmentId, planItems);
-    }
-  }
+  for (const [itemId, issueKey] of created) await store.setItemState(projectKey, amendmentId, itemId, { issueKey });
   if (failure) {
     if ((event.retryContext?.retryCount ?? 0) >= 3) return;
     return new InvocationError({ retryAfter: 30, retryReason: InvocationErrorCode.FUNCTION_RETRY_REQUEST });

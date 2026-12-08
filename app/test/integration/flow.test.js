@@ -200,14 +200,15 @@ describe('approve -> queue -> consumer -> readiness', () => {
     expect(visitIssue('S03').comments).toHaveLength(2);
   });
 
-  it('daily digest recomputes quietly: no comments, no issues', async () => {
+  it('daily digest syncs done state and only touches visit gates of changed sites', async () => {
     await toApproved();
     const board = await call('getBoard');
     setDone(board.planItems[0].issueKey);
     const issuesBefore = world.issues.size;
     await dailyDigest();
     expect(world.issues.size).toBe(issuesBefore);
-    expect([...world.issues.values()].every((i) => i.comments.length === 0)).toBe(true);
+    const commented = [...world.issues.values()].filter((i) => i.comments.length > 0);
+    expect(commented.every((i) => i.labels.includes('visit'))).toBe(true);
     expect((await call('getBoard')).planItems[0].done).toBe(true);
   });
 });
@@ -339,5 +340,36 @@ describe('a newer protocol version during an approved cutover', () => {
     expect(board.amendment.toPageVersion).toBe(3);
     expect(board.study.activeVersion).toBe('2.0');
     expect(board.study.pendingPageVersion).toBeUndefined();
+  });
+});
+
+describe('review fixes (9 Dec)', () => {
+  it('a reset-and-reload never reuses the previous run ids', async () => {
+    const first = await toApproved();
+    await call('resetStudy');
+    await call('loadSampleStudy', { spaceId: '100' });
+    const draft = await call('publishSampleAmendment');
+    expect(draft.amendment.id).not.toBe(first.amendment.id);
+    expect(draft.planItems.every((p) => !p.issueKey)).toBe(true);
+  });
+
+  it('a stale trigger write cannot erase issue keys stored by the consumer', async () => {
+    await call('loadSampleStudy', { spaceId: '100' });
+    await call('publishSampleAmendment');
+    await call('approvePlan');
+    const events = world.queue.splice(0);
+    await createIssuesConsumer({ body: events[0].body });
+    const created = [...world.issues.values()].filter((i) => i.labels.includes('cutover'));
+    // trigger for the first created issue runs after the batch
+    await onIssueChanged({ issue: { key: created[0].key } });
+    const board = await call('getBoard');
+    expect(board.planItems.filter((p) => p.issueKey)).toHaveLength(events[0].body.itemIds.length);
+  });
+
+  it('the byline hides project details from people who cannot open the project', async () => {
+    const b = await call('loadSampleStudy', { spaceId: '100' });
+    world.denied.add('CARD');
+    const res = await resolverHandler({ call: { functionKey: 'getPageStatus', payload: {} }, context: { accountId: 'x', extension: { content: { id: b.study.protocolPageId } } } });
+    expect(res).toEqual({ tracked: true, restricted: true });
   });
 });

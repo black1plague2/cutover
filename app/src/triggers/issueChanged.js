@@ -26,8 +26,8 @@ export async function onIssueChanged(event) {
       if (!item) return;
       const done = issue.statusCategory === 'done';
       if (item.done === done && item.issueKey) return; // nothing changed (for example a comment event)
+      await store.setItemState(pk, current.id, item.id, { done, issueKey: item.issueKey || key });
       const planItems = current.planItems.map((p) => (p.id === item.id ? { ...p, done, issueKey: item.issueKey || key } : p));
-      await store.savePlanItems(pk, current.id, planItems);
       current = { ...current, planItems };
       if (item.done !== done) await engine.reconcileGates(study, readiness(), [item.siteId]);
       return;
