@@ -6,3 +6,14 @@ Questions and actions only you can do. Newest at the bottom.
 2. **Forge login (you type it):** create an API token at https://id.atlassian.com/manage-profile/security/api-tokens (name it `codegeist26`), then run `aforge login` in this folder and paste your email + token. `aforge` = Atlassian Forge CLI (your plain `forge` is Foundry).
 3. **Provision the dev site:** after login, run `aforge site provision` (free, 90 days, one per account). This accepts Atlassian developer terms, so it's your call.
 4. **Devpost form:** paste the submission form fields when you open "Enter a submission" so I can fill SUBMISSION.md exactly.
+
+## Setup notes (done while you were AFK)
+- Atlassian Forge CLI 14.2.0 installed in `%USERPROFILE%\.atlassian-forge` (not global, so it doesn't clash with Foundry's `forge`).
+- It needs Node 22/24 and your system has Node 26, so a private Node 22 sits in `%USERPROFILE%\.atlassian-forge\node22`. The `aforge` command (in your npm folder) uses it automatically. Your system Node is untouched.
+
+## Idea decision (made while AFK, per your instruction; override any time)
+- **Top 2:** S1 AmendRadar (clinical-trial protocol amendment impact) and S2 RehabFlow (neurorehab programme governance). Full list and scores in IDEAS.md.
+- **Fable verdict (FABLE_AUDIT.md):** AmendRadar 17/25, RehabFlow 15/25. RehabFlow loses on Impact (rehab clinics don't run on Jira) and on health data (outcome scores are health data; Atlassian bars it from Teamwork Graph; judges may mark privacy down). AmendRadar has no visible competitor (no Marketplace app, 0 public Codegeist repos) and is PHI-free.
+- **Building: "Cutover"** (Fable's reinvention of AmendRadar): when a protocol amendment lands, show every trial site which protocol version it's cleared to run and what blocks the new one. Deterministic clause + Schedule-of-Activities diff, rule classification, editable playbook, human-approved task plan in Jira, site-by-gate board, soft gate on visit issues, Rovo agent + actions, same actions via rovo:mcp. Category: Specialized Industries. Bonus: Best Agents (primary), MCP (secondary).
+- Your neurorehab background is the "why me" line in the video.
+- **Q:** happy with Cutover, or switch? (Switching after ~day 3 costs a lot.)
