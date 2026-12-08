@@ -1,0 +1,24 @@
+{
+  "name": "cutover",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cutover: protocol amendment cutover control for clinical-trial operations, on Atlassian Forge.",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "aforge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/events": "^3.0.12",
+    "@forge/kvs": "^2.1.4",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.0"
+  }
+}

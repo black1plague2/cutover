@@ -1,0 +1,228 @@
+app:
+  # id is filled by `aforge register` once Garv has logged in (see QUESTIONS_FOR_GARV.md).
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x
+    memoryMB: 512
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  rovo:
+    tag: cutover
+    description: Protocol amendment cutover for clinical trials, site readiness and gates
+    keywords:
+      - protocol-amendment
+      - site-readiness
+
+modules:
+  jira:projectPage:
+    - key: cutover-board
+      resource: board
+      render: native
+      resolver:
+        function: resolver
+      title: Cutover
+      icon: resource:icons;cutover.svg
+
+  jira:issuePanel:
+    - key: cutover-issue-panel
+      resource: issue-panel
+      render: native
+      resolver:
+        function: resolver
+      title: Cutover
+      icon: resource:icons;cutover.svg
+
+  confluence:contentBylineItem:
+    - key: cutover-byline
+      resource: byline
+      render: native
+      resolver:
+        function: resolver
+      title: Cutover
+      icon: resource:icons;cutover.svg
+      tooltip: Protocol version status and amendment analysis
+
+  trigger:
+    - key: protocol-page-updated
+      function: onPageUpdated
+      events:
+        - avi:confluence:updated:page
+    - key: jira-issue-changed
+      function: onIssueChanged
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+
+  consumer:
+    - key: create-issues-consumer
+      queue: cutover-create-issues
+      function: createIssuesConsumer
+
+  scheduledTrigger:
+    - key: daily-gate-digest
+      function: dailyDigest
+      interval: day
+
+  rovo:agent:
+    - key: cutover-analyst
+      name: Cutover Analyst
+      description: Answers which trial sites are cleared to run the new protocol version, what changed, and what blocks each site.
+      icon: resource:icons;cutover.svg
+      prompt: resource:agent;prompt.txt
+      conversationStarters:
+        - Which sites can run the new protocol version today?
+        - What changed in the latest protocol amendment?
+        - What is blocking Site S02?
+        - Draft the cutover plan for the latest amendment
+      actions:
+        - list-protocol-changes
+        - get-site-readiness
+        - list-open-gates
+        - explain-change
+        - propose-plan
+
+  action:
+    - key: list-protocol-changes
+      name: List protocol changes
+      function: actionListChanges
+      actionVerb: GET
+      description: |
+        List the structured changes between the two latest versions of a tracked clinical-trial protocol
+        (section, location, before, after, change class). Use when the user asks what changed in an amendment.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Key of the Jira project that holds the study. Leave empty to use the current or most recent study.
+        changeClass:
+          title: Change class filter
+          type: string
+          required: false
+          description: Optional filter, one of eligibility, visit-schedule, procedure, safety-reporting, consent, administrative.
+    - key: get-site-readiness
+      name: Get site readiness
+      function: actionSiteReadiness
+      actionVerb: GET
+      description: |
+        Return each trial site's cutover readiness for the new protocol version: running version, cleared or not,
+        the status of the four gates (ethics, consent, training, systems) and days in a mixed-version state.
+        Use when the user asks which sites can run the new version or how a site is doing.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Key of the Jira project that holds the study. Leave empty to use the current or most recent study.
+        siteId:
+          title: Site id
+          type: string
+          required: false
+          description: Optional site id such as S02 to return one site only.
+    - key: list-open-gates
+      name: List open gates
+      function: actionOpenGates
+      actionVerb: GET
+      description: |
+        List the open cutover tasks (Jira issues) that still block sites from running the new protocol version,
+        with gate, site, owner role, due date and issue key. Use when the user asks what is blocking a site or what is overdue.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Key of the Jira project that holds the study. Leave empty to use the current or most recent study.
+        siteId:
+          title: Site id
+          type: string
+          required: false
+          description: Optional site id such as S02.
+    - key: explain-change
+      name: Explain protocol change
+      function: actionExplainChange
+      actionVerb: GET
+      description: |
+        Return the full record of one protocol change (before and after text, section, the classification rule that fired,
+        and which gates and tasks it triggers) so it can be explained in plain words.
+      inputs:
+        changeId:
+          title: Change id
+          type: string
+          required: true
+          description: Id of the change, as returned by list-protocol-changes.
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Key of the Jira project that holds the study.
+    - key: propose-plan
+      name: Propose cutover plan
+      function: actionProposePlan
+      actionVerb: GET
+      description: |
+        Preview the cutover task plan for the latest amendment (tasks per site and gate with due dates) without creating anything.
+        A person must approve the plan on the Cutover board before any Jira issue is created.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Key of the Jira project that holds the study.
+
+  rovo:mcp:
+    - key: cutover-mcp
+      name: Cutover
+      tools:
+        - list-protocol-changes
+        - get-site-readiness
+        - list-open-gates
+        - explain-change
+        - propose-plan
+
+  function:
+    - key: resolver
+      handler: index.resolverHandler
+    - key: onPageUpdated
+      handler: index.onPageUpdated
+    - key: onIssueChanged
+      handler: index.onIssueChanged
+    - key: createIssuesConsumer
+      handler: index.createIssuesConsumer
+    - key: dailyDigest
+      handler: index.dailyDigest
+    - key: actionListChanges
+      handler: index.actionListChanges
+    - key: actionSiteReadiness
+      handler: index.actionSiteReadiness
+    - key: actionOpenGates
+      handler: index.actionOpenGates
+    - key: actionExplainChange
+      handler: index.actionExplainChange
+    - key: actionProposePlan
+      handler: index.actionProposePlan
+
+resources:
+  - key: board
+    path: src/frontend/board.jsx
+  - key: issue-panel
+    path: src/frontend/issuePanel.jsx
+  - key: byline
+    path: src/frontend/byline.jsx
+  - key: icons
+    path: resources/icons
+  - key: agent
+    path: resources/agent
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:page:confluence
+    - write:page:confluence
+    - read:space:confluence
+    - read:confluence-content.summary
