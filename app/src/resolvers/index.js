@@ -329,6 +329,11 @@ define(
       targetVersion: amendment?.toVersion ?? study.activeVersion,
       siteReadiness: readiness.find((r) => r.siteId === gate.siteId) || null,
       amendmentApproved: approved,
+      blockingTasks: approved
+        ? amendment.planItems
+            .filter((p) => p.siteId === gate.siteId && !p.done && !p.excluded && p.issueKey)
+            .map((p) => ({ issueKey: p.issueKey, summary: p.summary, gate: p.gate, dueDate: p.dueDate }))
+        : [],
     };
   },
   { project: false },

@@ -250,6 +250,8 @@ describe('issue panel and byline', () => {
     const visit = await call('getIssueGate', {}, ctx({ extension: { issue: { key: visitIssue('S02').key } } }));
     expect(visit).toMatchObject({ applies: true, kind: 'visit', blocked: true, siteId: 'S02', targetVersion: '2.0' });
     expect(visit.message).toContain('not cleared');
+    expect(visit.blockingTasks).toHaveLength(8);
+    expect(visit.blockingTasks[0]).toMatchObject({ issueKey: expect.any(String), gate: expect.any(String) });
 
     const admin = [...world.issues.values()].find((i) => i.labels.includes('admin'));
     expect(await call('getIssueGate', {}, ctx({ extension: { issue: { key: admin.key } } }))).toEqual({ applies: false });
