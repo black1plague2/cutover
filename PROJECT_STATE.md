@@ -1,20 +1,34 @@
-# Project state: Codegeist 2026 — Cutover
+# Project state: Codegeist 2026 — Cutover (9 Dec 2026)
 
-- Phase: 5 build (Phases 1-3 done; Phase 4 poster deck deferred until the app works, deck not required by rules).
-- Idea: Cutover (FABLE_AUDIT.md section B). Architecture: docs/ARCHITECTURE.md.
-- Deadline: 23 Dec 2026 01:30 IST. Install test on a clean site target: 14 Dec.
-- Blocked on Garv: `aforge login` + `aforge site provision` (see QUESTIONS_FOR_GARV.md). Everything else proceeds offline (unit tests, `aforge lint`).
+**Status for Garv (quick read):** The whole app is written and tested offline (118 automated tests pass), reviewed and security-audited with every finding fixed. It has **not run on a real Atlassian site yet**, because deploying needs your Forge login (see QUESTIONS_FOR_GARV.md, items 2 and 3). That's the one blocker.
 
-## L2 acceptance checklist (build loop)
-- [ ] Core: ADF parse, section diff, SoA cell diff, classification (6 classes), playbook->plan, readiness, gate: unit tested
-- [ ] Sample-study button seeds protocol page v1->v2, 4 sites, study project issues
-- [ ] Trigger on page update creates draft amendment
-- [ ] Plan review with class override + edit + Approve; queued idempotent issue creation
-- [ ] Board: sites x gates matrix, cleared badge, mixed-version days, change list
-- [ ] Soft gate on visit issues (issue panel banner + flag)
-- [ ] Rovo agent + 5 actions; rovo:mcp exposing read actions; docs/skill.md
-- [ ] Works with Rovo absent
-- [ ] Empty, loading, error states; impeccable audit passes
-- [ ] aforge lint clean; security audit (scopes minimal, no egress) no open HIGH
-- [ ] Judge setup guide <= 6 steps; install link tested on second account
-- [ ] README (layman + Mermaid), demo script, video < 5 min
+- Idea: Cutover (FABLE_AUDIT.md B). Category Specialized Industries; bonus Best Agents (primary) + MCP.
+- Branch `build/cutover` (16 commits), no git remote yet (nothing pushed).
+- Deadline 23 Dec 01:30 IST. Target: first deploy + install on a clean site by 14 Dec.
+
+## Phase status
+| Phase | Status | Audit |
+|---|---|---|
+| 1 Intake | done, GO | BRIEF.md |
+| 2 Ideation | done, 7 ideas, top 2 | IDEAS.md |
+| 3 Fable audit | done: AmendRadar 17 vs RehabFlow 15, reinvented as Cutover | FABLE_AUDIT.md |
+| 4 Poster deck | deferred (not required by rules; do after first deploy so screenshots are real) | |
+| 5 Build | code complete offline; deploy blocked on login | code review 6 findings fixed; security audit 1 high + 1 medium fixed (audits/) ; UI self-audit audits/ui-iter-1.md (3 medium open, UI Kit limits) |
+| 6 Video | script drafted (docs/VIDEO_SCRIPT.md) | |
+| 7 Tracker | TRACKER.md + Notion updated | |
+
+## L2 acceptance checklist
+- [x] Core: parse, diff, classify, plan, readiness, gate (unit tested)
+- [x] Sample study + publish amendment flow (integration tested with fakes)
+- [x] Page trigger creates draft; newer version parked during an approved cutover
+- [x] Plan review, class override, approve, queued idempotent issue creation
+- [x] Board, soft gate on visit issues, issue panel with blocking tasks, byline
+- [x] Rovo agent + 5 read-only actions; rovo:mcp; docs/skill.md
+- [x] Security: create-issue permission for changes, byline access check, no egress
+- [x] README (layman + Mermaid), judge setup guide, video script
+- [ ] `aforge lint` / `aforge eligibility` (needs login)
+- [ ] Deploy + `forge install --demo-site`; live check of every screen with screenshots
+- [ ] impeccable audit on the live render; fix Toggle/xcss details flagged by the UI lane
+- [ ] Install link tested on a second account / clean site
+- [ ] Verify Tufts CSDD figures against the PDF before the video
+- [ ] Record video < 5 min, poster deck (phase 4), Devpost form (needs Garv's yes to submit)

@@ -17,3 +17,11 @@ Questions and actions only you can do. Newest at the bottom.
 - **Building: "Cutover"** (Fable's reinvention of AmendRadar): when a protocol amendment lands, show every trial site which protocol version it's cleared to run and what blocks the new one. Deterministic clause + Schedule-of-Activities diff, rule classification, editable playbook, human-approved task plan in Jira, site-by-gate board, soft gate on visit issues, Rovo agent + actions, same actions via rovo:mcp. Category: Specialized Industries. Bonus: Best Agents (primary), MCP (secondary).
 - Your neurorehab background is the "why me" line in the video.
 - **Q:** happy with Cutover, or switch? (Switching after ~day 3 costs a lot.)
+
+## Status 9 Dec (end of AFK block)
+- App code is complete and tested offline: 118 tests, code review and security audit done, all findings fixed. Details: PROJECT_STATE.md.
+- **Blocker:** nothing can run on Atlassian until you do items 2 and 3 above (`aforge login`, `aforge site provision`). After that I run `aforge register`, `aforge deploy`, `aforge install --demo-site` and test every screen live.
+- **Q:** create a GitHub repo for it (public or private)? Nothing is pushed yet; the rules don't require a repo, but judges like one.
+- **Q:** Marketplace bonus ($1,500, needs a listing submitted for review): worth it? Fable advised only if it doesn't steal build time.
+- **Q:** the video script's closing line about you (docs/VIDEO_SCRIPT.md, last row) needs your own words.
+- FYI: Forge CLI usage analytics were set to off on this machine so the CLI can run unattended.
