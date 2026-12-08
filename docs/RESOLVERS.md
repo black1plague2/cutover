@@ -61,3 +61,8 @@ SiteReadiness = { siteId, siteName, runningVersion, targetVersion, cleared, gate
 - Issue creation is asynchronous. After `approvePlan`, refresh a few times; tasks carry labels `cutover`, `cutover-gate-<gate>`, `site-<id>`, `cutover-amend-<hash>`, `cutover-item-<hash>`.
 - Visit issues (`visit` + `site-sNN` labels) get one comment and the issue property `cutover-gate` (`{blocked, siteId, openGates, message}`) while their site is not cleared, and one "now cleared" comment later. Gates only apply after approval.
 - Rovo actions read the same stored records (draft or approved), so numbers match the board.
+
+## Addendum (Opus, 9 Dec): newer version during an approved cutover
+- If the protocol page gets a newer version while an approved cutover still has uncleared sites, it is **parked**: `board.study.pendingPageVersion` is set and the approved board stays as is.
+- `analyseLatest({ force: true })` analyses the parked version now (from the approved amendment's version), making a new draft and setting `study.activeVersion` to the approved target version.
+- Without `force`, `analyseLatest` returns `analysis: 'pending-behind-approved'` in that situation.

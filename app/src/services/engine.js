@@ -102,11 +102,19 @@ function mergeItemEdits(prevItems, items) {
  * Idempotent: the same page versions give the same amendment id; an approved amendment is never overwritten.
  * @returns {{status:'created'|'unchanged'|'no-changes'|'already-approved', amendment?:object}}
  */
-export async function analyse(study, { fromPageVersion, toPageVersion, as = 'app' }) {
+export async function analyse(study, { fromPageVersion, toPageVersion, as = 'app', force = false }) {
   const pk = study.projectKey;
   const existing = await store.getAmendment(pk);
   const id = amendmentIdFor(pk, toPageVersion);
   if (existing?.id === id && existing.status === 'approved') return { status: 'already-approved', amendment: existing };
+
+  // A newer protocol version must not wipe a cutover that is still in progress.
+  // Park it until every site is cleared, unless a person explicitly asks to analyse now.
+  const replacingApproved = existing?.status === 'approved' && existing.id !== id;
+  if (replacingApproved && !force && !readinessFor(study, existing).every((r) => r.cleared)) {
+    await store.saveStudy({ ...study, pendingPageVersion: toPageVersion });
+    return { status: 'pending-behind-approved' };
+  }
 
   const [oldP, newP] = await Promise.all([
     confluence.getPage(study.protocolPageId, { version: fromPageVersion, as }),
@@ -121,7 +129,13 @@ export async function analyse(study, { fromPageVersion, toPageVersion, as = 'app
   const prevDraft = existing?.status === 'draft' ? existing : null;
   const { mergedChanges } = carryOverEdits(prevDraft, rawChanges);
 
-  const next = { ...study, currentPageVersion: toPageVersion, pageTitle: newP.title };
+  const next = {
+    ...study,
+    currentPageVersion: toPageVersion,
+    pageTitle: newP.title,
+    pendingPageVersion: undefined,
+    ...(replacingApproved ? { activeVersion: existing.toVersion } : {}),
+  };
   if (!mergedChanges.length) {
     await store.saveStudy(next);
     return { status: 'no-changes' };

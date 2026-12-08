@@ -172,12 +172,12 @@ define('saveSites', async ({ pk, payload }) => {
   return engine.buildBoard(pk);
 });
 
-define('analyseLatest', async ({ pk }) => {
+define('analyseLatest', async ({ pk, payload }) => {
   const study = await requireStudy(pk);
   const cur = await confluence.getCurrentVersion(study.protocolPageId, { as: 'user' });
   if (cur.versionNumber < 2) throw new UserError('The protocol page has only one version. Publish an edit first, then analyse.');
   const from = await engine.pickFromVersion(study, cur.versionNumber);
-  const res = await engine.analyse(study, { fromPageVersion: from, toPageVersion: cur.versionNumber, as: 'user' });
+  const res = await engine.analyse(study, { fromPageVersion: from, toPageVersion: cur.versionNumber, as: 'user', force: payload?.force === true });
   const board = await engine.buildBoard(pk);
   return { ...board, analysis: res.status };
 });

@@ -302,3 +302,40 @@ describe('access and errors', () => {
     expect(board.amendment).toMatchObject({ fromVersion: 'v1', toVersion: 'v2' });
   });
 });
+
+describe('a newer protocol version during an approved cutover', () => {
+  const pushVersion = async (study, mutate) => {
+    const page = world.pages.get(study.protocolPageId);
+    const next = JSON.parse(JSON.stringify(page.versions.at(-1)));
+    mutate(next);
+    page.versions.push(next);
+    await onPageUpdated({ content: { id: study.protocolPageId, version: { number: page.versions.length } } });
+  };
+  const editFirstText = (adf) => {
+    const walk = (n) => {
+      if (n.type === 'text' && /sponsor/i.test(n.text)) { n.text = n.text + ' Updated.'; return true; }
+      return (n.content || []).some(walk);
+    };
+    walk(adf);
+  };
+
+  it('parks the new version instead of wiping the in-progress cutover', async () => {
+    const approved = await toApproved();
+    await pushVersion(approved.study, editFirstText);
+    const board = await call('getBoard');
+    expect(board.state).toBe('approved');
+    expect(board.amendment.id).toBe(approved.amendment.id);
+    expect(board.study.pendingPageVersion).toBe(3);
+  });
+
+  it('analyses the parked version when a person forces it', async () => {
+    const approved = await toApproved();
+    await pushVersion(approved.study, editFirstText);
+    const board = await call('analyseLatest', { force: true });
+    expect(board.state).toBe('draft');
+    expect(board.amendment.fromPageVersion).toBe(2);
+    expect(board.amendment.toPageVersion).toBe(3);
+    expect(board.study.activeVersion).toBe('2.0');
+    expect(board.study.pendingPageVersion).toBeUndefined();
+  });
+});
