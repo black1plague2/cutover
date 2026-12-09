@@ -19,15 +19,14 @@ export function StudyHeader({ study, amendment, run, busy }) {
       <Inline spread="space-between" alignBlock="center" shouldWrap>
         <Inline space="space.150" alignBlock="center" shouldWrap>
           <Heading size="large">{study.name}</Heading>
-          {version && <Lozenge appearance="information">{version}</Lozenge>}
-          {study.sample && <Lozenge appearance="default">Sample data</Lozenge>}
+          {version && <Text color="color.text.subtle" weight="medium">{version}</Text>}
+          {study.sample && <Lozenge appearance="default">Sample</Lozenge>}
         </Inline>
         <Button appearance="subtle" onClick={() => setConfirming(true)}>Reset study</Button>
       </Inline>
       <Inline space="space.100" alignBlock="center" shouldWrap>
         <Muted>Protocol page</Muted>
         {study.pageUrl ? <Link href={study.pageUrl} openNewTab>{study.pageTitle || 'Open protocol page'}</Link> : <Text>{study.pageTitle}</Text>}
-        {study.sample && <Muted>Sample data is fictional.</Muted>}
       </Inline>
       <Dialog
         open={confirming}
@@ -39,8 +38,7 @@ export function StudyHeader({ study, amendment, run, busy }) {
         loading={busy === 'resetStudy'}
       >
         <Text>
-          This deletes the study, its amendments and plan from Cutover for this project, and clears the visit flags. Jira issues and the
-          protocol page stay as they are.
+          Cutover forgets this study, its plan and the visit warnings. Jira issues and the protocol page stay as they are.
         </Text>
       </Dialog>
     </Stack>

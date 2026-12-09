@@ -1,8 +1,12 @@
-import React from 'react';
-import { Button, LoadingButton, Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle, ModalTransition } from '@forge/react';
+import React, { createContext, useContext } from 'react';
+import { Button, LoadingButton, Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle, ModalTransition, SectionMessage, Stack, Text } from '@forge/react';
+
+/** The board's current error, so an open dialog can show it instead of hiding it behind the blanket. */
+export const ErrorContext = createContext(null);
 
 /** A modal with a title, a body and Cancel / confirm buttons. Renders nothing when `open` is false. */
 export function Dialog({ open, title, onClose, onConfirm, confirmLabel, confirmAppearance = 'primary', loading = false, disabled = false, children }) {
+  const error = useContext(ErrorContext);
   return (
     <ModalTransition>
       {open && (
@@ -10,7 +14,16 @@ export function Dialog({ open, title, onClose, onConfirm, confirmLabel, confirmA
           <ModalHeader>
             <ModalTitle>{title}</ModalTitle>
           </ModalHeader>
-          <ModalBody>{children}</ModalBody>
+          <ModalBody>
+            <Stack space="space.150">
+              {error && (
+                <SectionMessage appearance="error">
+                  <Text>{error}</Text>
+                </SectionMessage>
+              )}
+              {children}
+            </Stack>
+          </ModalBody>
           <ModalFooter>
             <Button appearance="subtle" onClick={onClose}>Cancel</Button>
             <LoadingButton appearance={confirmAppearance} isLoading={loading} isDisabled={disabled} onClick={onConfirm}>

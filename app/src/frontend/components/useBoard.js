@@ -3,7 +3,7 @@ import { invoke } from '@forge/bridge';
 
 const POLL_MS = 5000;
 const POLL_LIMIT_MS = 60000;
-const GENERIC_ERROR = 'Something went wrong. Try again.';
+const GENERIC_ERROR = 'Cutover could not reach Jira. Try again in a moment.';
 
 /**
  * Loads the board and exposes `run(name, payload)` for resolver calls.

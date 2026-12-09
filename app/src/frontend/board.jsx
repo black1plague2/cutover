@@ -2,6 +2,7 @@ import React from 'react';
 import ForgeReconciler, { Box, Stack, xcss } from '@forge/react';
 import { ApprovedView } from './components/ApprovedView';
 import { DraftView } from './components/DraftView';
+import { ErrorContext } from './components/Dialog';
 import { ErrorNotice, LoadingState } from './components/Notices';
 import { SetupView } from './components/SetupView';
 import { StudyHeader } from './components/StudyHeader';
@@ -29,6 +30,7 @@ function App() {
     return error ? <ErrorNotice message={error} onRetry={() => run('getBoard')} /> : <LoadingState />;
   }
   return (
+    <ErrorContext.Provider value={error}>
     <Box xcss={page}>
       <Stack space="space.300">
         {error && <ErrorNotice message={error} onRetry={() => run('getBoard')} />}
@@ -36,6 +38,7 @@ function App() {
         <Screen board={board} creating={creating} run={run} busy={busy} />
       </Stack>
     </Box>
+    </ErrorContext.Provider>
   );
 }
 

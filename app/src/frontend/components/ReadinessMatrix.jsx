@@ -1,5 +1,5 @@
 import React from 'react';
-import { DynamicTable, Stack, Text } from '@forge/react';
+import { DynamicTable, Inline, Text } from '@forge/react';
 import { GateState, SiteStatus } from './GateLozenge';
 import { formatVersion } from './format';
 
@@ -7,10 +7,10 @@ const GATES = ['ethics', 'consent', 'training', 'systems'];
 const head = {
   cells: [
     { key: 'site', content: 'Site' },
-    { key: 'version', content: 'Running version' },
+    { key: 'version', content: 'Running' },
     ...GATES.map((gate) => ({ key: gate, content: gate[0].toUpperCase() + gate.slice(1) })),
     { key: 'status', content: 'Status' },
-    { key: 'days', content: 'Days mixed' },
+    { key: 'days', content: 'Days waiting' },
   ],
 };
 
@@ -24,10 +24,10 @@ export function ReadinessMatrix({ readiness, items, sites }) {
       {
         key: 'site',
         content: (
-          <Stack space="space.0">
+          <Inline space="space.100" alignBlock="center">
             <Text weight="bold">{`${site.siteId} ${site.siteName ?? ''}`.trim()}</Text>
             {countries.get(site.siteId) && <Text size="small" color="color.text.subtle">{countries.get(site.siteId)}</Text>}
-          </Stack>
+          </Inline>
         ),
       },
       { key: 'version', content: <Text>{formatVersion(site.runningVersion)}</Text> },
@@ -35,8 +35,8 @@ export function ReadinessMatrix({ readiness, items, sites }) {
         key: gate,
         content: <GateState state={site.gates?.[gate]} openCount={openCount(items, site.siteId, gate)} />,
       })),
-      { key: 'status', content: <SiteStatus cleared={site.cleared} runningVersion={site.runningVersion} targetVersion={site.targetVersion} /> },
-      { key: 'days', content: <Text>{site.cleared ? '-' : String(site.mixedVersionDays ?? 0)}</Text> },
+      { key: 'status', content: <SiteStatus cleared={site.cleared} /> },
+      { key: 'days', content: site.cleared ? null : <Text>{String(site.mixedVersionDays ?? 0)}</Text> },
     ],
   }));
   return <DynamicTable head={head} rows={rows} label="Site readiness by gate" />;

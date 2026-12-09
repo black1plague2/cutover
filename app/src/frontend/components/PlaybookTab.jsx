@@ -1,31 +1,35 @@
 import React, { useState } from 'react';
-import { Button, DynamicTable, Inline, Select, Stack, Text, Textfield } from '@forge/react';
+import { Button, DynamicTable, ErrorMessage, Inline, Label, Select, Stack, Text, Textfield } from '@forge/react';
 import { Dialog } from './Dialog';
 import { Muted } from './Notices';
 import { humanize } from './format';
 
 const head = {
   cells: [
-    { key: 'summary', content: 'Task template', width: 40 },
+    { key: 'summary', content: 'Task', width: 40 },
     { key: 'gate', content: 'Gate', width: 12 },
-    { key: 'classes', content: 'Applies to', width: 20 },
+    { key: 'classes', content: 'For changes of type', width: 20 },
     { key: 'role', content: 'Role', width: 14 },
-    { key: 'due', content: 'Due after approval', width: 14 },
-    { key: 'actions', content: '' },
+    { key: 'due', content: 'Due', width: 14 },
+    { key: 'actions', content: 'Actions' },
   ],
 };
 
 const appliesTo = (template) => {
   const list = [].concat(template.class ?? '*');
-  return list.includes('*') ? 'All classes' : list.map(humanize).join(', ');
+  return list.includes('*') ? 'Any type' : list.map(humanize).join(', ');
 };
 
 export function PlaybookTab({ templates, gates, run, busy }) {
   const [editing, setEditing] = useState(null);
+  const [removing, setRemoving] = useState(null);
   const gateOptions = (gates ?? []).map((value) => ({ label: humanize(value), value }));
   const save = async (next) => {
     const result = await run('savePlaybook', { templates: next });
-    if (result) setEditing(null);
+    if (result) {
+      setEditing(null);
+      setRemoving(null);
+    }
   };
 
   const apply = () => {
@@ -40,14 +44,14 @@ export function PlaybookTab({ templates, gates, run, busy }) {
       { key: 'gate', content: <Text>{humanize(template.gate)}</Text> },
       { key: 'classes', content: <Text>{appliesTo(template)}</Text> },
       { key: 'role', content: <Text>{template.role}</Text> },
-      { key: 'due', content: <Text>{`${template.dueOffsetDays} days`}</Text> },
+      { key: 'due', content: <Text>{`${template.dueOffsetDays} days after approval`}</Text> },
       {
         key: 'actions',
         content: (
           <Inline space="space.050">
             <Button appearance="subtle" spacing="compact" onClick={() => setEditing({ ...template, dueOffsetDays: String(template.dueOffsetDays) })}>Edit</Button>
             {templates.length > 1 && (
-              <Button appearance="subtle" spacing="compact" onClick={() => save(templates.filter((item) => item.id !== template.id))}>Remove</Button>
+              <Button appearance="subtle" spacing="compact" onClick={() => setRemoving(template)}>Remove</Button>
             )}
           </Inline>
         ),
@@ -56,33 +60,46 @@ export function PlaybookTab({ templates, gates, run, busy }) {
   }));
 
   const offset = Number(editing?.dueOffsetDays);
-  const invalid = !editing || !editing.summary.trim() || !editing.role.trim() || !Number.isInteger(offset) || offset < 0 || offset > 365;
+  const daysValid = editing?.dueOffsetDays !== '' && Number.isInteger(offset) && offset >= 0 && offset <= 365;
+  const invalid = !editing || !editing.summary.trim() || !editing.role.trim() || !daysValid;
 
   return (
     <Stack space="space.100">
-      <Muted>The playbook maps each change class to task templates. Use {'{site}'} and {'{version}'} in a summary. Changes rebuild the draft plan.</Muted>
+      <Muted>Each change type creates these tasks for every site. Write {'{site}'} and {'{version}'} where the name and version should go.</Muted>
       <DynamicTable head={head} rows={rows} label="Playbook templates" />
-      <Dialog open={Boolean(editing)} title="Edit task template" onClose={() => setEditing(null)} onConfirm={apply} confirmLabel="Save template" loading={busy === 'savePlaybook'} disabled={invalid}>
+      <Dialog open={Boolean(editing)} title="Edit task" onClose={() => setEditing(null)} onConfirm={apply} confirmLabel="Save" loading={busy === 'savePlaybook'} disabled={invalid}>
         {editing && (
           <Stack space="space.150">
             <Stack space="space.050">
-              <Text weight="bold">Summary</Text>
-              <Textfield value={editing.summary} onChange={(event) => setEditing({ ...editing, summary: event.target.value })} />
+              <Label labelFor="template-summary">Task</Label>
+              <Textfield id="template-summary" value={editing.summary} onChange={(event) => setEditing({ ...editing, summary: event.target.value })} />
             </Stack>
             <Stack space="space.050">
-              <Text weight="bold">Gate</Text>
+              <Label labelFor="template-gate">Gate</Label>
               <Select inputId="template-gate" options={gateOptions} value={gateOptions.find((option) => option.value === editing.gate) ?? null} onChange={(option) => setEditing({ ...editing, gate: option.value })} />
             </Stack>
             <Stack space="space.050">
-              <Text weight="bold">Role</Text>
-              <Textfield value={editing.role} onChange={(event) => setEditing({ ...editing, role: event.target.value })} />
+              <Label labelFor="template-role">Role</Label>
+              <Textfield id="template-role" value={editing.role} onChange={(event) => setEditing({ ...editing, role: event.target.value })} />
             </Stack>
             <Stack space="space.050">
-              <Text weight="bold">Due after approval (days, 0 to 365)</Text>
-              <Textfield value={editing.dueOffsetDays} onChange={(event) => setEditing({ ...editing, dueOffsetDays: event.target.value })} />
+              <Label labelFor="template-days">Days after approval</Label>
+              <Textfield id="template-days" type="number" min={0} max={365} value={editing.dueOffsetDays} isInvalid={editing.dueOffsetDays !== '' && !daysValid} onChange={(event) => setEditing({ ...editing, dueOffsetDays: event.target.value })} />
+              {editing.dueOffsetDays !== '' && !daysValid ? <ErrorMessage>Enter a whole number from 0 to 365.</ErrorMessage> : <Muted>0 to 365</Muted>}
             </Stack>
           </Stack>
         )}
+      </Dialog>
+      <Dialog
+        open={Boolean(removing)}
+        title="Remove this task?"
+        onClose={() => setRemoving(null)}
+        onConfirm={() => save(templates.filter((item) => item.id !== removing.id))}
+        confirmLabel="Remove"
+        confirmAppearance="danger"
+        loading={busy === 'savePlaybook'}
+      >
+        <Text>It leaves the draft plan for every site.</Text>
       </Dialog>
     </Stack>
   );

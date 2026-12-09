@@ -44,7 +44,7 @@ export const CLASSIFICATION_RULES = [
     id: 'typo-edit',
     class: 'administrative',
     scope: 'edit',
-    description: 'A one-character edit with no numbers changed (typo fix).',
+    description: 'A one letter edit with no numbers changed, so a typo fix.',
     test: (c) =>
       c.kind === 'text' &&
       c.before &&
@@ -99,7 +99,7 @@ export const CLASSIFICATION_RULES = [
     id: 'content-consent',
     class: 'consent',
     scope: 'content',
-    description: 'Text mentions informed consent, the ICF or re-consent.',
+    description: 'Text mentions informed consent, the ICF or consenting again.',
     test: (c) => /informed consent|\bICF\b|re-?consent/i.test(body(c)),
   },
   {
@@ -113,7 +113,7 @@ export const CLASSIFICATION_RULES = [
     id: 'content-visit-schedule',
     class: 'visit-schedule',
     scope: 'content',
-    description: 'Text mentions a visit window (+/- days), a visit timing or a study day.',
+    description: 'Text mentions a visit window in days, a visit timing or a study day.',
     test: (c) => /\u00b1|\+\/-|\bwindow\b|\bday \d+/i.test(body(c)),
   },
   {
@@ -127,7 +127,7 @@ export const CLASSIFICATION_RULES = [
     id: 'content-administrative',
     class: 'administrative',
     scope: 'content',
-    description: 'Text mentions phone, e-mail, address or contact details.',
+    description: 'Text mentions phone, email, address or contact details.',
     test: (c) => /phone|telephone|e-?mail|\baddress\b|\bcontact\b|\bfax\b/i.test(body(c)),
   },
 ];

@@ -1,5 +1,5 @@
 import React from 'react';
-import { DynamicTable, Link, Lozenge, Text } from '@forge/react';
+import { DynamicTable, Link, Text } from '@forge/react';
 import { formatDate, humanize, isOverdue } from './format';
 
 const head = {
@@ -12,7 +12,7 @@ const head = {
   ],
 };
 
-export function OpenTasks({ items }) {
+export function OpenTasks({ items, stalled = false }) {
   const open = items
     .filter((item) => !item.done)
     .sort((a, b) => String(a.dueDate ?? '9999').localeCompare(String(b.dueDate ?? '9999')));
@@ -20,9 +20,9 @@ export function OpenTasks({ items }) {
   const rows = open.map((item) => ({
     key: item.id,
     cells: [
-      { key: 'key', content: item.issueKey ? <Link href={`/browse/${item.issueKey}`}>{item.issueKey}</Link> : <Text color="color.text.subtle">Creating</Text> },
+      { key: 'key', content: item.issueKey ? <Link href={`/browse/${item.issueKey}`}>{item.issueKey}</Link> : <Text color="color.text.subtle">{stalled ? 'Waiting' : 'Creating'}</Text> },
       { key: 'summary', content: <Text>{item.summary}</Text> },
-      { key: 'gate', content: <Lozenge appearance="default">{humanize(item.gate)}</Lozenge> },
+      { key: 'gate', content: <Text>{humanize(item.gate)}</Text> },
       { key: 'site', content: <Text>{item.siteId}</Text> },
       {
         key: 'due',
@@ -32,5 +32,5 @@ export function OpenTasks({ items }) {
       },
     ],
   }));
-  return <DynamicTable head={head} rows={rows} rowsPerPage={10} emptyView="No open tasks. Every site gate is done." label="Open tasks" />;
+  return <DynamicTable head={head} rows={rows} rowsPerPage={10} emptyView="No open tasks. Every gate is done." label="Open tasks" />;
 }

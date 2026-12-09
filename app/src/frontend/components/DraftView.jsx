@@ -29,6 +29,14 @@ export function DraftView({ board, run, busy }) {
 
   return (
     <Stack space="space.200">
+      <Box xcss={footer}>
+        <Inline spread="space-between" alignBlock="center" shouldWrap>
+          <Text>{`${pluralise(changeCount, 'change')}, ${pluralise(included.length, 'task')}, ${pluralise(siteCount, 'site')}`}</Text>
+          <LoadingButton appearance="primary" isDisabled={included.length === 0} onClick={() => setConfirming(true)}>
+            Approve plan
+          </LoadingButton>
+        </Inline>
+      </Box>
       <Tabs id="draft-tabs">
         <TabList>
           <Tab>Changes</Tab>
@@ -45,24 +53,16 @@ export function DraftView({ board, run, busy }) {
           <Box paddingBlock="space.200"><PlaybookTab templates={playbook?.templates ?? []} gates={gates} run={run} busy={busy} /></Box>
         </TabPanel>
       </Tabs>
-      <Box xcss={footer}>
-        <Inline spread="space-between" alignBlock="center" shouldWrap>
-          <Text>{`${pluralise(changeCount, 'change')} \u00b7 ${pluralise(included.length, 'task')} across ${pluralise(siteCount, 'site')}`}</Text>
-          <LoadingButton appearance="primary" isDisabled={included.length === 0} onClick={() => setConfirming(true)}>
-            Approve plan & create tasks
-          </LoadingButton>
-        </Inline>
-      </Box>
       <Dialog
         open={confirming}
-        title="Approve plan and create tasks?"
+        title="Approve this plan?"
         onClose={() => setConfirming(false)}
         onConfirm={approve}
         confirmLabel={`Create ${pluralise(included.length, 'task')}`}
         loading={busy === 'approvePlan'}
       >
         <Text>
-          {`Jira issues for ${pluralise(included.length, 'task')} will be created in this project (${study?.projectKey ?? ''}). Excluded tasks are dropped and the plan is locked once approved.`}
+          {`Cutover creates ${pluralise(included.length, 'Jira issue')} in ${study?.projectKey ?? 'this project'}. The plan cannot be edited after this.`}
         </Text>
       </Dialog>
     </Stack>

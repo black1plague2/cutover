@@ -42,7 +42,7 @@ modules:
         function: resolver
       title: Cutover
       icon: resource:icons;cutover.svg
-      tooltip: Protocol version status and amendment analysis
+      tooltip: Which sites are cleared for this protocol version
 
   trigger:
     - key: protocol-page-updated
