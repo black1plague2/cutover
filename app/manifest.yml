@@ -1,6 +1,5 @@
 app:
-  # id is filled by `aforge register` once Garv has logged in (see QUESTIONS_FOR_GARV.md).
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/78bc51df-bb65-4b8a-a15e-f758dc32d91a
   runtime:
     name: nodejs24.x
     memoryMB: 512
@@ -69,7 +68,7 @@ modules:
   rovo:agent:
     - key: cutover-analyst
       name: Cutover Analyst
-      description: Answers which trial sites are cleared to run the new protocol version, what changed, and what blocks each site.
+      description: "Answers which trial sites are cleared to run the new protocol version, what changed, and what blocks each site."
       icon: resource:icons;cutover.svg
       prompt: resource:agent;prompt.txt
       conversationStarters:
@@ -89,34 +88,32 @@ modules:
       name: List protocol changes
       function: actionListChanges
       actionVerb: GET
-      description: |
-        List the structured changes between the two latest versions of a tracked clinical-trial protocol
-        (section, location, before, after, change class). Use when the user asks what changed in an amendment.
+      description: "List the changes between the two latest versions of a tracked clinical trial protocol (section, before, after, change class). Use when the user asks what changed in an amendment."
       inputs:
         projectKey:
           title: Jira project key
           type: string
           required: false
-          description: Key of the Jira project that holds the study. Leave empty to use the current or most recent study.
+          description: Key of the Jira project that holds the study. Leave empty to use
+            the current or most recent study.
         changeClass:
           title: Change class filter
           type: string
           required: false
-          description: Optional filter, one of eligibility, visit-schedule, procedure, safety-reporting, consent, administrative.
+          description: Optional filter, one of eligibility, visit-schedule, procedure,
+            safety-reporting, consent, administrative.
     - key: get-site-readiness
       name: Get site readiness
       function: actionSiteReadiness
       actionVerb: GET
-      description: |
-        Return each trial site's cutover readiness for the new protocol version: running version, cleared or not,
-        the status of the four gates (ethics, consent, training, systems) and days in a mixed-version state.
-        Use when the user asks which sites can run the new version or how a site is doing.
+      description: "Return each trial site's readiness for the new protocol version: cleared or not, status of the ethics, consent, training and systems gates, and days on mixed versions."
       inputs:
         projectKey:
           title: Jira project key
           type: string
           required: false
-          description: Key of the Jira project that holds the study. Leave empty to use the current or most recent study.
+          description: Key of the Jira project that holds the study. Leave empty to use
+            the current or most recent study.
         siteId:
           title: Site id
           type: string
@@ -126,15 +123,14 @@ modules:
       name: List open gates
       function: actionOpenGates
       actionVerb: GET
-      description: |
-        List the open cutover tasks (Jira issues) that still block sites from running the new protocol version,
-        with gate, site, owner role, due date and issue key. Use when the user asks what is blocking a site or what is overdue.
+      description: "List open cutover tasks (Jira issues) that still block sites from the new protocol version, with gate, site, due date and issue key. Use for what is blocking a site."
       inputs:
         projectKey:
           title: Jira project key
           type: string
           required: false
-          description: Key of the Jira project that holds the study. Leave empty to use the current or most recent study.
+          description: Key of the Jira project that holds the study. Leave empty to use
+            the current or most recent study.
         siteId:
           title: Site id
           type: string
@@ -144,9 +140,7 @@ modules:
       name: Explain protocol change
       function: actionExplainChange
       actionVerb: GET
-      description: |
-        Return the full record of one protocol change (before and after text, section, the classification rule that fired,
-        and which gates and tasks it triggers) so it can be explained in plain words.
+      description: "Return the full record of one protocol change: before and after text, section, the classification rule that fired, and the gates and tasks it triggers."
       inputs:
         changeId:
           title: Change id
@@ -162,9 +156,7 @@ modules:
       name: Propose cutover plan
       function: actionProposePlan
       actionVerb: GET
-      description: |
-        Preview the cutover task plan for the latest amendment (tasks per site and gate with due dates) without creating anything.
-        A person must approve the plan on the Cutover board before any Jira issue is created.
+      description: "Preview the cutover task plan for the latest amendment (tasks per site and gate, with due dates) without creating anything. A person approves it on the Cutover board."
       inputs:
         projectKey:
           title: Jira project key
@@ -225,3 +217,4 @@ permissions:
     - read:page:confluence
     - write:page:confluence
     - read:space:confluence
+    - read:confluence-content.summary
