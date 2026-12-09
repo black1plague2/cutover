@@ -39,7 +39,7 @@
   .mh-scribble path { fill: none; stroke: #F2A93B; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 
   /* browser frame mockup */
-  .browser { position: absolute; left: 210px; top: 150px; width: 1500px; height: 800px; border-radius: 18px; background-color: #16212F; box-shadow: 0 50px 120px rgba(0,0,0,0.55), 0 0 0 2px #2A3A4E; overflow: hidden; z-index: 3; }
+  .browser { position: absolute; left: 210px; top: 140px; width: 1500px; height: 740px; border-radius: 18px; background-color: #16212F; box-shadow: 0 50px 120px rgba(0,0,0,0.55), 0 0 0 2px #2A3A4E; overflow: hidden; z-index: 3; }
   .browser .bar { height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background-color: #1C2938; }
   .browser .bar i { width: 14px; height: 14px; border-radius: 50%; background-color: #33465C; }
   .browser .url { margin-left: 24px; flex: 1; height: 32px; border-radius: 8px; background-color: #0F1823; color: #9FB0C3; font-size: 18px; display: flex; align-items: center; padding: 0 16px; font-family: "IBM Plex Mono", monospace; }
@@ -98,10 +98,10 @@
   <!-- 1. HOOK -->
   <div id="s-hook" class="scene">
     <div class="glow amber" id="hook-glow" style="left:260px; top:-320px;"></div>
-    <div class="ghost" id="hook-ghost" style="left:-60px; top:640px;">v1.0 v2.0 v1.0</div>
+    <div class="ghost" data-layout-ignore id="hook-ghost" style="left:-60px; top:640px;">v1.0 v2.0 v1.0</div>
     <div class="scene-content" style="justify-content:center;">
       <div class="kicker" id="hook-k">Clinical trial · fictional</div>
-      <div class="h1" id="hook-h"><span class="word">Visit&nbsp;3.</span> <span class="word">Site&nbsp;S02.</span> <span class="word">Ran&nbsp;on</span> <span class="word mono amber" id="hook-v">v1.0</span></div>
+      <div class="h1" id="hook-h"><span class="word">Visit&nbsp;3.</span> <span class="word">Site&nbsp;S02.</span> <span class="word">Ran&nbsp;on</span> <span class="mono amber" id="hook-v" style="display:inline-block;">v1.0</span></div>
       <div class="body" id="hook-sub"><span class="mono green" id="hook-count">0</span> days after <span class="mono">v2.0</span> was approved.</div>
     </div>
   </div>
@@ -141,17 +141,17 @@
       <div class="viewport"><div class="cam" id="setup-cam"><img src="footage/01-setup.jpg" alt="" /></div></div>
     </div>
     <div class="callout" id="setup-c1" style="left:120px; top:90px;">Inside Jira. Built on Forge.</div>
-    <div class="chip warn" id="setup-c2" style="position:absolute; right:120px; bottom:150px; z-index:6;"><span class="dot"></span>Fictional sample data</div>
+    <div class="chip warn" id="setup-c2" style="position:absolute; right:120px; bottom:220px; z-index:6;"><span class="dot"></span>Fictional sample data</div>
   </div>
 
   <!-- 5. DIFF -->
   <div id="s-diff" class="scene">
     <div class="glow" id="diff-glow" style="left:900px; top:-300px;"></div>
-    <div class="browser" id="diff-browser" style="left:120px; top:160px; width:1100px; height:780px;">
+    <div class="browser" id="diff-browser" style="left:120px; top:150px; width:1100px; height:730px;">
       <div class="bar"><i></i><i></i><i></i><div class="url">Confluence · CARDIA-2 Protocol</div></div>
       <div class="viewport"><div class="cam" id="diff-cam"><img src="footage/02-confluence.jpg" alt="" /></div></div>
     </div>
-    <div class="browser" id="diff-browser2" style="left:900px; top:300px; width:900px; height:640px; z-index:4;">
+    <div class="browser" id="diff-browser2" style="left:900px; top:290px; width:900px; height:590px; z-index:4;">
       <div class="bar"><i></i><i></i><i></i><div class="url">Cutover · What changed</div></div>
       <div class="viewport"><div class="cam" id="diff-cam2"><img src="footage/03-changes.jpg" alt="" /></div></div>
     </div>
@@ -173,7 +173,7 @@
   <!-- 7. FLOW -->
   <div id="s-flow" class="scene">
     <div class="glow" id="flow-glow" style="left:260px; top:-200px;"></div>
-    <div class="ghost" id="flow-ghost" style="left:80px; top:700px;">the loop</div>
+    <div class="ghost" data-layout-ignore id="flow-ghost" style="left:80px; top:700px;">the loop</div>
     <div class="flow">
       <svg width="1920" height="1080" viewBox="0 0 1920 1080">
         <path id="flow-path" d="M 290 540 C 420 540, 430 300, 600 300 S 800 540, 960 540 S 1150 780, 1320 780 S 1500 540, 1630 540" fill="none" stroke="#3DD68C" stroke-width="5" stroke-linecap="round" />
@@ -194,7 +194,7 @@
       <div class="bar"><i></i><i></i><i></i><div class="url">Cutover · Readiness board</div></div>
       <div class="viewport"><div class="cam" id="board-cam"><img src="footage/05-board.jpg" alt="" /></div></div>
     </div>
-    <div class="card" id="board-card" style="right:90px; bottom:120px;">
+    <div class="card" id="board-card" style="right:90px; bottom:210px;">
       <div class="flag">Cutover gate</div>
       <div class="who">TRIAL-2 · Visit 3 at S02 Madrid</div>
       Site S02 is not cleared for protocol <span class="mh"><span class="mh-text">v2.0</span><span class="mh-ring amber" id="board-ring"></span></span>. Open: ethics, consent, training, systems.
@@ -226,7 +226,7 @@
       <div class="bar"><i></i><i></i><i></i><div class="url">Rovo · Cutover Analyst</div></div>
       <div class="viewport"><div class="cam" id="rovo-cam"><img src="footage/07-rovo.jpg" alt="" /></div></div>
     </div>
-    <div class="card" id="rovo-card" style="right:80px; bottom:140px; width:640px;">
+    <div class="card" id="rovo-card" style="right:80px; bottom:210px; width:640px;">
       <div class="who">Garv Bansal · TRIAL-19</div>
       Cutover reminder: this task keeps site S02 from running protocol v2.0 (ethics gate). It is due 23 Dec.
     </div>
@@ -464,13 +464,9 @@
     if (!A) return;
     var glows = document.querySelectorAll(".glow"), rules = document.querySelectorAll(".rule");
     for (var f = 0; f < A.totalFrames; f++) {
-      tl.call((function (fr) {
-        return function () {
-          var bass = fr.bands[0], hi = fr.bands[fr.bands.length - 2] || 0;
-          for (var i = 0; i < glows.length; i++) { glows[i].style.transform = "scale(" + (1 + bass * 0.18) + ")"; glows[i].style.opacity = 0.65 + bass * 0.35; }
-          for (var j = 0; j < rules.length; j++) { rules[j].style.opacity = 0.35 + hi * 0.5; }
-        };
-      })(A.frames[f]), [], f / A.fps);
+      var fr = A.frames[f], bass = fr.bands[0], hi = fr.bands[fr.bands.length - 2] || 0;
+      tl.set(glows, { scale: 1 + bass * 0.18, opacity: 0.65 + bass * 0.35 }, f / A.fps);
+      tl.set(rules, { opacity: 0.35 + hi * 0.5 }, f / A.fps);
     }
   })();
 
@@ -491,8 +487,8 @@
       tl.fromTo(el, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, start);
       grp.forEach(function (w, wi) {
         var s = el.children[wi];
-        tl.call(function () { s.classList.add("on"); }, [], w.start);
-        tl.call(function () { s.classList.remove("on"); }, [], w.end);
+        tl.set(s, { color: "#0D1520", backgroundColor: "#3DD68C", textShadow: "none" }, w.start);
+        tl.set(s, { color: "rgba(233,239,245,0.55)", backgroundColor: "rgba(61,214,140,0)", textShadow: "0 3px 18px rgba(0,0,0,0.7)" }, w.end);
       });
       tl.to(el, { opacity: 0, duration: 0.12, ease: "power2.in" }, end - 0.12);
       tl.set(el, { opacity: 0, visibility: "hidden" }, end);
