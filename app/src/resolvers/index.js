@@ -1,12 +1,12 @@
 // One Resolver for the board, issue panel and byline. Every function returns plain JSON and never throws:
 // failures come back as { error: { message } }. See docs/RESOLVERS.md for names, payloads and shapes.
-import Resolver from '@forge/resolver';
+import * as resolverModule from '@forge/resolver';
 import { Queue } from '@forge/events';
 import { PROTOCOL_V1, PROTOCOL_V2, SAMPLE_SITES, SAMPLE_STUDY, SAMPLE_VISIT_ISSUES } from '../core/sample.js';
 import { evaluateVisit } from '../core/gate.js';
 import { CHANGE_CLASSES } from '../core/classify.js';
 import { GATES, studySummary } from '../core/readiness.js';
-import { safe, UserError } from '../services/common.js';
+import { isConsentError, safe, UserError } from '../services/common.js';
 import * as store from '../services/storage.js';
 import * as confluence from '../services/confluence.js';
 import * as jira from '../services/jira.js';
@@ -14,6 +14,8 @@ import * as engine from '../services/engine.js';
 
 const QUEUE_KEY = 'cutover-create-issues';
 const SAMPLE_TITLE = 'CARDIA-2 Protocol (fictional sample)';
+// @forge/resolver is CommonJS; with "type": "module" the Forge bundler hands back the whole exports object as default.
+const Resolver = resolverModule.default?.default ?? resolverModule.default;
 const resolver = new Resolver();
 
 /** Project key comes from the Forge context only (never from the payload), then access is checked as the user. */
@@ -349,7 +351,7 @@ define(
     const study = pk ? await store.getStudy(pk) : null;
     if (!study) return { tracked: false };
     // Viewing the page is not enough: project details only for people who can see the Jira project.
-    if (!(await jira.canAccessProject(pk).catch(() => false))) return { tracked: true, restricted: true };
+    if (!(await jira.canAccessProject(pk).catch((e) => { if (isConsentError(e)) throw e; return false; }))) return { tracked: true, restricted: true };
     const amendment = await store.getAmendment(pk);
     const readiness = engine.readinessFor(study, amendment);
     const summary = studySummary(readiness);

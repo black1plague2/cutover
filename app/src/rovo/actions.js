@@ -8,7 +8,7 @@ import * as jira from '../services/jira.js';
 import { CHANGE_CLASSES } from '../core/classify.js';
 import { studySummary } from '../core/readiness.js';
 import { daysBetween } from '../core/util.js';
-import { todayIso } from '../services/common.js';
+import { isConsentError, todayIso } from '../services/common.js';
 
 const NO_STUDY = {
   message: 'No Cutover study is set up. Open the Cutover page in your Jira project and load the sample study or link your protocol page, then ask again.',
@@ -23,7 +23,8 @@ async function load(payload) {
   let allowed = false;
   try {
     allowed = await jira.canAccessProject(study.projectKey);
-  } catch {
+  } catch (e) {
+    if (isConsentError(e)) throw e;
     allowed = false;
   }
   if (!allowed) return { stop: NOT_ALLOWED };
@@ -38,6 +39,7 @@ const action = (fn) => async (payload) => {
     if (ctx.stop) return ctx.stop;
     return await fn(ctx, payload || {});
   } catch (e) {
+    if (isConsentError(e)) throw e;
     console.error('cutover rovo action failed', e?.status, e?.message);
     return { message: 'Cutover could not read its records right now. Try again in a moment.' };
   }

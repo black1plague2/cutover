@@ -40,12 +40,17 @@ export async function readJson(res, what) {
   return text ? JSON.parse(text) : null;
 }
 
+/** Forge's request for the user to allow access. It must reach the platform or the prompt never shows. */
+export const isConsentError = (e) => e?.name === 'NEEDS_AUTHENTICATION_ERR';
+
 /** Plain-JSON wrapper: resolver functions never throw to the UI. */
 export function safe(fn) {
   return async (...args) => {
     try {
       return await fn(...args);
     } catch (e) {
+      // Forge shows its "Allow access" prompt only when this error reaches the platform, so never swallow it.
+      if (isConsentError(e)) throw e;
       console.error('cutover error', e?.name, e?.status, e?.message);
       return { error: { message: friendlyMessage(e) } };
     }
