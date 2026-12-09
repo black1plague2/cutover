@@ -25,3 +25,10 @@ Questions and actions only you can do. Newest at the bottom.
 - **Q:** Marketplace bonus ($1,500, needs a listing submitted for review): worth it? Fable advised only if it doesn't steal build time.
 - **Q:** the video script's closing line about you (docs/VIDEO_SCRIPT.md, last row) needs your own words.
 - FYI: Forge CLI usage analytics were set to off on this machine so the CLI can run unattended.
+
+## Answers 9 Dec (from Garv, via the tracking session)
+- Idea: **keep Cutover.** (answered)
+- Repo: **public GitHub repo under black1plague2**, secret scan first, then push. (answered)
+- Marketplace bonus: **go for it.** I prepare the listing pack (docs/MARKETPLACE_LISTING.md); Garv reviews and submits it himself. (answered)
+- Forge login + site provision: Garv doing it now. (in progress)
+- **Still open:** the video's closing line in your own words (docs/VIDEO_SCRIPT.md, last row).
