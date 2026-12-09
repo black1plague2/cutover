@@ -6,7 +6,7 @@ vi.mock('@forge/events', async () => (await import('./fakes.js')).eventsModule);
 vi.mock('@forge/resolver', async () => ({ default: (await import('./fakes.js')).FakeResolver }));
 
 import { world, resetWorld, visitIssue, setDone } from './fakes.js';
-import { resolverHandler, onPageUpdated, onIssueChanged, createIssuesConsumer, dailyDigest } from '../../src/index.js';
+import { resolverHandler, onPageUpdated, onIssueChanged, createIssuesConsumer, dailySync } from '../../src/index.js';
 
 const ctx = (extra = {}) => ({ accountId: 'acct-1', extension: { project: { key: 'CARD' } }, ...extra });
 const call = (functionKey, payload = {}, context = ctx()) => resolverHandler({ call: { functionKey, payload }, context });
@@ -200,12 +200,12 @@ describe('approve -> queue -> consumer -> readiness', () => {
     expect(visitIssue('S03').comments).toHaveLength(2);
   });
 
-  it('daily digest syncs done state and only touches visit gates of changed sites', async () => {
+  it('daily sync syncs done state and only touches visit gates of changed sites', async () => {
     await toApproved();
     const board = await call('getBoard');
     setDone(board.planItems[0].issueKey);
     const issuesBefore = world.issues.size;
-    await dailyDigest();
+    await dailySync();
     expect(world.issues.size).toBe(issuesBefore);
     const commented = [...world.issues.values()].filter((i) => i.comments.length > 0);
     expect(commented.every((i) => i.labels.includes('visit'))).toBe(true);

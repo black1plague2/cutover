@@ -82,6 +82,7 @@ export function ApprovedView({ board, creating, run, busy }) {
         <ProgressBar value={total ? cleared / total : 0} />
       </Stack>
       <ReadinessMatrix readiness={readiness} items={items} sites={study?.sites} />
+      <Muted>Visits are checked when their Jira issue has the label visit and a site label such as site-s01. A visit at a site that is not cleared shows a warning on the issue.</Muted>
       <Stack space="space.100">
         <Heading size="small">Open tasks</Heading>
         <OpenTasks items={items} />

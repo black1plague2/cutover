@@ -113,7 +113,7 @@ export async function clearStudy(pk) {
   return study;
 }
 
-/** Lists study project keys via the kvs query API (used by the daily digest). */
+/** Lists study project keys via the kvs query API (used by the daily sync). */
 export async function listProjectKeys() {
   const keys = [];
   let cursor;

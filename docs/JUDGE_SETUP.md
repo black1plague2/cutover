@@ -15,7 +15,7 @@ Everything uses fictional sample data. No participant data is ever stored.
 6. **Rovo** (optional): open Rovo chat, choose the **Cutover Analyst** agent and ask "Which sites can run the new protocol version today?"
 
 ## Optional: MCP from an external AI client
-A site or org admin turns on external exposure: Atlassian Administration > Apps > Sites > your site > Connected apps > Cutover > enable the tools. Then add `https://mcp.atlassian.com/forge/<app-id>` as a remote MCP server in your client (OAuth sign-in). `docs/skill.md` explains the five tools. Inside Rovo Studio, custom agents can add the Cutover tools without this step.
+A site or org admin turns on external exposure: Atlassian Administration > Apps > Sites > your site > Connected apps > Cutover > enable the tools. Then add `https://mcp.atlassian.com/forge/<app-id>` as a remote MCP server in your client (OAuth sign-in). `docs/skill.md` explains the six tools. Inside Rovo Studio, custom agents can add the Cutover tools without this step.
 
 ## If something looks empty
 - No Cutover item in the project sidebar: make sure the app finished installing, then reload.

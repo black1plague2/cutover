@@ -61,8 +61,8 @@ modules:
       function: createIssuesConsumer
 
   scheduledTrigger:
-    - key: daily-gate-digest
-      function: dailyDigest
+    - key: daily-readiness-sync
+      function: dailySync
       interval: day
 
   rovo:agent:
@@ -82,6 +82,8 @@ modules:
         - list-open-gates
         - explain-change
         - propose-plan
+        - list-affected-visits
+        - chase-task
 
   action:
     - key: list-protocol-changes
@@ -164,6 +166,39 @@ modules:
           required: false
           description: Key of the Jira project that holds the study.
 
+    - key: list-affected-visits
+      name: List affected visits
+      function: actionAffectedVisits
+      actionVerb: GET
+      description: "List booked visit issues at sites that are not yet cleared for the new protocol version, with the open gates that block each one."
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Key of the Jira project that holds the study.
+    - key: chase-task
+      name: Chase a cutover task
+      function: actionChaseTask
+      actionVerb: UPDATE
+      description: "Post one reminder comment, in the user's name, on an open Cutover task that blocks a site. Use only when the user asks to chase or remind about a task."
+      inputs:
+        issueKey:
+          title: Task issue key
+          type: string
+          required: true
+          description: Issue key of an open Cutover task, as returned by list-open-gates.
+        note:
+          title: Extra note
+          type: string
+          required: false
+          description: Optional short note to add to the reminder.
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Key of the Jira project that holds the study.
+
   rovo:mcp:
     - key: cutover-mcp
       name: Cutover
@@ -173,6 +208,7 @@ modules:
         - list-open-gates
         - explain-change
         - propose-plan
+        - list-affected-visits
 
   function:
     - key: resolver
@@ -183,8 +219,8 @@ modules:
       handler: index.onIssueChanged
     - key: createIssuesConsumer
       handler: index.createIssuesConsumer
-    - key: dailyDigest
-      handler: index.dailyDigest
+    - key: dailySync
+      handler: index.dailySync
     - key: actionListChanges
       handler: index.actionListChanges
     - key: actionSiteReadiness
@@ -195,6 +231,10 @@ modules:
       handler: index.actionExplainChange
     - key: actionProposePlan
       handler: index.actionProposePlan
+    - key: actionAffectedVisits
+      handler: index.actionAffectedVisits
+    - key: actionChaseTask
+      handler: index.actionChaseTask
 
 resources:
   - key: board

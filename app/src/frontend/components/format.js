@@ -71,3 +71,11 @@ export function soaCellSentence({ kind, location, before, after }) {
   if (was && nowEmpty) return `${procedure} is no longer done at ${visit}.`;
   return null;
 }
+
+/** Page id from a bare number or a pasted Confluence page URL, else null. */
+export function pageIdFrom(input) {
+  const text = String(input || '').trim();
+  if (/^\d+$/.test(text)) return text;
+  const match = /\/pages\/(?:[a-z0-9-]+\/)?(\d+)(?:[/?#]|$)/i.exec(text);
+  return match ? match[1] : null;
+}

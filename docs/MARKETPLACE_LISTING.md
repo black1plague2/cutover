@@ -35,7 +35,7 @@ Cutover turns the switch into tracked work inside Jira and Confluence:
 * **Human approval.** Cutover proposes the plan; a person approves it before any Jira issue is created.
 * **Site readiness board.** Every site has four gates: ethics approval, consent, training and systems. The board shows which sites are cleared and for how long sites have been on mixed versions.
 * **Visit flag.** A visit issue booked at a site that is not yet cleared shows a warning on the issue itself.
-* **Rovo agent and MCP tools.** Ask "which sites can run v2.0?" in Rovo, or call the same read only tools from an MCP client. They read the same records as the board.
+* **Rovo agent and MCP tools.** Ask "which sites can run v2.0?" in Rovo, or call the same read only tools from an MCP client. They read the same records as the board. The agent can also list visits at risk and, after you confirm, post a reminder on an overdue task.
 
 Cutover stores no participant data and is not a validated GxP system; it tracks operational readiness work.
 
@@ -68,7 +68,7 @@ Screenshot spec: 1840 x 900 px PNG recommended (check form). Taken from the live
 | Data retention / deletion | Data is removed when the app is uninstalled (Forge storage). Users can also clear a study with "Reset study" in the app. |
 | Logging | Forge platform logs only; the app logs no page content or personal data. |
 | Encryption | Handled by Forge hosted storage (in transit and at rest). |
-| Access control | Write actions run only after the app checks the user has Create issues permission in the project; read actions check the user can view the project. Rovo actions re check access as the user. |
+| Access control | Write actions run only after the app checks the user has Create issues permission in the project; read actions check the user can view the project. Rovo actions re check access as the user. The one Rovo action that writes (a reminder comment on an open Cutover task) runs as the user, after Rovo's confirmation, only for users with Create issues, and is not exposed over MCP. |
 | Scopes and why | storage:app (app records), read:jira-work and write:jira-work (create and update plan issues, read visit issues), read:jira-user (permission checks), read:page:confluence, read:space:confluence and read:confluence-content.summary (read protocol page versions; the page update trigger needs the last one), write:page:confluence (the sample study creates its sample protocol page). |
 | Security contact | Garv to fill (an email you are happy to publish) |
 | Vulnerability disclosure | GitHub security advisories on the public repo |

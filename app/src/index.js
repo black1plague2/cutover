@@ -2,6 +2,6 @@
 export { resolverHandler } from './resolvers/index.js';
 export { onPageUpdated } from './triggers/pageUpdated.js';
 export { onIssueChanged } from './triggers/issueChanged.js';
-export { dailyDigest } from './triggers/dailyDigest.js';
+export { dailySync } from './triggers/dailySync.js';
 export { createIssuesConsumer } from './consumers/createIssues.js';
-export { actionListChanges, actionSiteReadiness, actionOpenGates, actionExplainChange, actionProposePlan } from './rovo/actions.js';
+export { actionListChanges, actionSiteReadiness, actionOpenGates, actionExplainChange, actionProposePlan, actionAffectedVisits, actionChaseTask } from './rovo/actions.js';

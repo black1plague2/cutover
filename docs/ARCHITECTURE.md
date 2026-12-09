@@ -51,7 +51,7 @@ docs/skill.md        MCP skill for third-party agents
 4. Consumer creates Jira issues (label `cutover`, `cutover-gate-<gate>`, `site-<id>`, description with clause before/after), stores issueKey.
 5. Issue updated trigger: when a cutover task issue moves to Done category, mark PlanItem done, recompute readiness. Visit issues (label `visit` + `site-<id>`) get flagged if site not cleared (issue property + comment once), unflagged when cleared.
 6. Board: matrix sites x gates, cleared badge, mixed-version day counter, amendment change list.
-7. Rovo agent "Cutover Analyst" actions (read from storage): `list-protocol-changes`, `get-site-readiness`, `list-open-gates`, `explain-change`, `propose-plan`(preview only, no writes). Same handlers exposed via `rovo:mcp`.
+7. Rovo agent "Cutover Analyst" actions (read from storage): `list-protocol-changes`, `get-site-readiness`, `list-open-gates`, `explain-change`, `propose-plan` (preview only, no writes), `list-affected-visits`, and `chase-task` (actionVerb UPDATE: one reminder comment posted as the user after Rovo's confirmation; only open Cutover tasks of the study, only for users with Create issues). The six read actions are also exposed via `rovo:mcp`; `chase-task` is not.
 8. Works fully with Rovo absent.
 
 ## Honest-wording rules

@@ -7,6 +7,7 @@ import * as engine from '../services/engine.js';
 import * as jira from '../services/jira.js';
 import { CHANGE_CLASSES } from '../core/classify.js';
 import { studySummary } from '../core/readiness.js';
+import { evaluateVisit } from '../core/gate.js';
 import { daysBetween } from '../core/util.js';
 import { isConsentError, todayIso } from '../services/common.js';
 
@@ -153,4 +154,44 @@ export const actionProposePlan = action(async ({ study, amendment }) => {
         ? 'This plan is already approved and its tasks exist in Jira.'
         : 'Preview only. Nothing has been created. A person must review and approve the plan on the Cutover board in Jira.',
   };
+});
+
+/** Visits booked at sites that are not yet cleared for the new version, read as the user. */
+export const actionAffectedVisits = action(async ({ study, amendment }) => {
+  if (!amendment) return noAmendment(study);
+  if (amendment.status !== 'approved') return { study: study.name, message: 'The plan is not approved yet, so no visit is gated. Approve the plan on the Cutover board first.' };
+  const readiness = engine.readinessFor(study, amendment);
+  const visits = await jira.searchIssues(`project = "${study.projectKey}" AND labels = "visit"`, { fields: ['labels', 'status', 'summary'], as: 'user' });
+  const affected = visits
+    .map((v) => ({ v, gate: evaluateVisit(v, readiness) }))
+    .filter(({ gate }) => gate.applies && gate.blocked)
+    .map(({ v, gate }) => ({ issueKey: v.key, summary: v.summary, siteId: gate.siteId, blocked: true, openGates: gate.openGates, reason: gate.message }));
+  return { study: study.name, targetVersion: amendment.toVersion, affectedCount: affected.length, visits: affected };
+});
+
+const NOT_POSTED = (message) => ({ posted: false, message });
+
+/**
+ * Posts one reminder comment, as the person asking, on an open Cutover task. Rovo asks the person to confirm before
+ * it runs (actionVerb UPDATE). Only open tasks of this study qualify, and only for people who can create issues.
+ */
+export const actionChaseTask = action(async ({ study, amendment }, payload) => {
+  const issueKey = String(payload.issueKey || '').trim().toUpperCase();
+  if (!issueKey) return NOT_POSTED('Provide the issue key of an open Cutover task, for example from list-open-gates.');
+  if (!amendment || amendment.status !== 'approved') return NOT_POSTED('There is no approved Cutover plan, so there are no tasks to chase.');
+  const item = amendment.planItems.find((p) => p.issueKey === issueKey && !p.excluded);
+  if (!item) return NOT_POSTED(`${issueKey} is not a Cutover task of ${study.name}. I only post reminders on its own tasks.`);
+  if (item.done) return NOT_POSTED(`${issueKey} is already done, so there is nothing to chase.`);
+  if (!(await jira.canEditProject(study.projectKey))) return NOT_POSTED('Only people who can create issues in this project can post Cutover reminders.');
+  const today = todayIso();
+  const late = daysBetween(item.dueDate, today);
+  const due = late > 0 ? `It was due ${item.dueDate}, ${late} day${late === 1 ? '' : 's'} ago.` : `It is due ${item.dueDate}.`;
+  const note = clip(String(payload.note || '').trim(), 300);
+  const body = jira.adfDoc(
+    jira.adfParagraph(jira.adfBold('Cutover reminder: '), `this task keeps site ${item.siteId} from running protocol v${amendment.toVersion} (${item.gate} gate). ${due}`),
+    jira.adfParagraph('Please update the status, or change the due date if the plan has moved.'),
+    ...(note ? [jira.adfParagraph(note)] : []),
+  );
+  await jira.addComment(issueKey, body, { as: 'user' });
+  return { posted: true, issueKey, siteId: item.siteId, gate: item.gate, message: `Posted a reminder on ${issueKey}.` };
 });

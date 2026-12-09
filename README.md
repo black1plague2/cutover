@@ -54,8 +54,8 @@ Full steps for judges: [docs/JUDGE_SETUP.md](docs/JUDGE_SETUP.md).
 * **Jira project page:** the Cutover board with changes, plan, playbook and the site by gate view.
 * **Jira issue panel:** shows a task's protocol change, or warns on a visit at an uncleared site.
 * **Confluence byline:** protocol version and amendment status on the page.
-* **Rovo agent and five actions:** what changed, site readiness, open gates, explain a change, preview a plan.
-* **Rovo MCP server:** the same five tools for a team's own AI agents ([skill file](docs/skill.md)).
+* **Rovo agent and seven actions:** what changed, site readiness, open gates, explain a change, preview a plan, visits at risk, and a reminder on an overdue task that posts only after you confirm.
+* **Rovo MCP server:** the six read only tools for a team's own AI agents ([skill file](docs/skill.md)).
 * **Triggers and a queue:** react to page edits and task updates, and create Jira tasks safely in batches.
 
 ## More detail

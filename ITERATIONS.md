@@ -18,16 +18,31 @@ Never submit on Devpost or the Marketplace without Garv's yes.
 | 3 | Schedule cell change reads "Added: X"; now "ECG is now done at Visit 3." | Design +0.25 | S | ✅ |
 | 4 | Overclaims and stale facts: README wording, runtime in ARCHITECTURE, listing scopes, override wording, residency, internal files linked from README | judge trust | S | ✅ |
 | 5 | Live sweep: visit issue flag, clearing a site, Confluence badge, Rovo chat, MCP call, a manual page edit | Tech +0.5, Presentation +1 | S to M | open (blocked by RAM on 9 Dec) |
-| 6 | Agent that acts: `list-affected-visits` plus one confirmed write (chase comment on an overdue task) | Best Agents +1 | M | open |
-| 7 | Richer sample state: backdated amendment, one gate pre cleared per site | Design, Impact +0.25 | S | open |
+| 6 | Agent that acts: `list-affected-visits` plus one confirmed write (chase comment on an overdue task) | Best Agents +1 | M | ✅ iter 2 |
+| 7 | Richer sample state: backdated amendment, one gate pre cleared per site | Design, Impact +0.25 | S | dropped: backdating would misstate days on mixed versions; judges can close tasks to see a site clear |
 | 8 | Marketplace: production deploy, screenshots, listing submitted by Garv by 12 Dec | Marketplace 1 to 4 | M | open (needs Garv) |
 | 9 | MCP proof: one external client call on video | MCP +1 | S to M | open |
 | 10 | Rename the Jira test project to match CARDIA-2; video fixes (visit flag before 1:30, verify or cut Tufts figure) | Presentation +0.5 | S | open |
-| 11 | Clearer setup flow: space picker above the button, explain the `visit` and `site-sNN` labels on the board, read only status poll | Design | S | open |
-| 12 | Rename `dailyDigest` (it only recomputes readiness, sends nothing) | honesty | S | open |
+| 11 | Clearer setup flow: space picker above the button, explain the `visit` and `site-sNN` labels on the board, read only status poll | Design | S | ✅ iter 2 (page link accepted too); read only poll still open |
+| 12 | Rename `dailyDigest` (it only recomputes readiness, sends nothing) | honesty | S | ✅ iter 2 (`dailySync`) |
 | 13 | Cite a source for the problem in the README | Impact | S | open (Tufts PDF check) |
 
 **Lessons:** see LEARNINGS section below.
+
+**Status iter 1 (9 Dec):** shipped d3451ef; 123 tests; live sweep blocked by RAM.
+
+## Iteration 2 (9 Dec)
+
+Fleet guard: 1.3 GB free, 1 agent, so built inline. Items from the iteration 1 backlog (6, 11, 12; 7 dropped).
+- Rovo: `list-affected-visits` (read, as the user) and `chase-task` (UPDATE: one reminder comment as the user after Rovo's confirmation; only open Cutover tasks; Create issues required; not on MCP). Agent prompt, skill file, README, architecture, judge guide and listing updated.
+- Setup screen: space picker above its button; own page accepts a pasted page link.
+- Board explains the `visit` and `site-sNN` labels.
+- `dailyDigest` renamed `dailySync` (it sends nothing).
+- Tests: 132 (9 new). Lint clean.
+
+**Status iter 2 (9 Dec):** built and deployed to development; live checks of the new actions wait for RAM (retry next round).
+
+**Next round candidates:** live sweep (5), MCP proof (9), project rename and video fixes (10), read only status poll (11), Marketplace prep (8), problem source (13).
 
 ## Learnings
 - Never run `aforge` from sandboxed shells: the CLI deletes its credentials file when `icacls` fails. Use the user's terminal tab.
