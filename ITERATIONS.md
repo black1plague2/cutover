@@ -64,6 +64,12 @@ Still to verify live: issue panel UI (blocked by Jira's first-visit survey, Garv
 
 **Status iter 3 (9 Dec):** shipped ac36954 and deployed; 133 tests. Jira test project renamed "CARDIA-2 Trial Operations (fictional)" (key TRIAL). The stored sample still has the old site names; reset and reload the sample before recording the video.
 
+## Iteration 4, UI audit (9 Dec)
+- Fable audit with impeccable, ui-ux-pro-max and frontend-design: audits/ui/UI_AUDIT.md. Before: 5.8 of 10, 8 high, 12 medium, 9 low findings, no direction change.
+- Built in one batch (commit 293e304): all 8 high (board status as plain text plus one green Cleared, approve bar above the tabs, one labelled checkbox per plan task with the date moved into Edit task, rule sentences shown instead of ids, waiting buttons side by side, dialog errors shown inside the dialog, real field labels, Rovo replies without emoji) and most medium and low (confirm before Remove, days field check, creating progress bar, all cleared state, sentence case byline, plainer errors, shorter copy everywhere).
+- Left to check live: showFlag after saves (F19, not built), byline link target (F27), screen reader names (F28).
+- 133 tests pass, every screen compiles, Forge lint clean. Deployed to development after one retry (the first try lost the network).
+
 ## Learnings
 - Never run `aforge` from sandboxed shells: the CLI deletes its credentials file when `icacls` fails. Use the user's terminal tab.
 - `@forge/resolver` is CommonJS. With `"type": "module"` the Forge bundler hands back the exports object as the default import, so `new Resolver()` crashes only on Forge. Tests with vitest never see it; only a live deploy does.
