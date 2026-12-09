@@ -89,10 +89,10 @@ export const SAMPLE_STUDY = {
 
 /** Fictional sites. */
 export const SAMPLE_SITES = [
-  { id: 'S01', name: 'Boston (fictional site)', country: 'US' },
-  { id: 'S02', name: 'Madrid (fictional site)', country: 'ES' },
-  { id: 'S03', name: 'Melbourne (fictional site)', country: 'AU' },
-  { id: 'S04', name: 'Pune (fictional site)', country: 'IN' },
+  { id: 'S01', name: 'Boston', country: 'US' },
+  { id: 'S02', name: 'Madrid', country: 'ES' },
+  { id: 'S03', name: 'Melbourne', country: 'AU' },
+  { id: 'S04', name: 'Pune', country: 'IN' },
 ];
 
 /** Visit issues to seed in the study project; no participant data. */

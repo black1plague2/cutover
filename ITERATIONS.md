@@ -17,7 +17,7 @@ Never submit on Devpost or the Marketplace without Garv's yes.
 | 2 | Board poll piles up requests while issues are created (chained timeout) | Design +0.5 | S | ✅ |
 | 3 | Schedule cell change reads "Added: X"; now "ECG is now done at Visit 3." | Design +0.25 | S | ✅ |
 | 4 | Overclaims and stale facts: README wording, runtime in ARCHITECTURE, listing scopes, override wording, residency, internal files linked from README | judge trust | S | ✅ |
-| 5 | Live sweep: visit issue flag, clearing a site, Confluence badge, Rovo chat, MCP call, a manual page edit | Tech +0.5, Presentation +1 | S to M | open (blocked by RAM on 9 Dec) |
+| 5 | Live sweep: visit issue flag, clearing a site, Confluence badge, Rovo chat, MCP call, a manual page edit | Tech +0.5, Presentation +1 | S to M | partly ✅ iter 3 (clearing, visit flag comments, Rovo read + confirmed write); byline, page edit, MCP, issue panel UI open |
 | 6 | Agent that acts: `list-affected-visits` plus one confirmed write (chase comment on an overdue task) | Best Agents +1 | M | ✅ iter 2 |
 | 7 | Richer sample state: backdated amendment, one gate pre cleared per site | Design, Impact +0.25 | S | dropped: backdating would misstate days on mixed versions; judges can close tasks to see a site clear |
 | 8 | Marketplace: production deploy, screenshots, listing submitted by Garv by 12 Dec | Marketplace 1 to 4 | M | open (needs Garv) |
@@ -43,6 +43,23 @@ Fleet guard: 1.3 GB free, 1 agent, so built inline. Items from the iteration 1 b
 **Status iter 2 (9 Dec):** built and deployed to development; live checks of the new actions wait for RAM (retry next round).
 
 **Next round candidates:** live sweep (5), MCP proof (9), project rename and video fixes (10), read only status poll (11), Marketplace prep (8), problem source (13).
+
+## Iteration 3 (9 Dec)
+
+Live sweep (2.7 GB free). Verified on one-atlas-vacv:
+- Closing S01's 8 tasks cleared S01 through the Jira trigger alone (no refresh): board showed 1 of 4 cleared, S01 on v2.0.
+- The visit at S01 got the flag comment while blocked and the cleared comment after; gate property set.
+- Rovo: Cutover Analyst answered which sites are cleared and listed the 3 visits at risk with Jira links (list-affected-visits).
+- Rovo: chase-task showed Rovo's confirmation step, then posted the reminder on TRIAL-19 in the user's name with site, gate, due date and the note.
+
+Bugs found and fixed (test first):
+- Visits booked before approval were never flagged (gates were reconciled only when a site's tasks changed). Approval now reconciles every site; a second approve click does not flag twice.
+- Task names read "at S01 (Boston (fictional site))". Sample site names are now plain; the study keeps its fictional label.
+- Screenshots time out when the Chrome window is minimized; the board itself does not freeze (CPU idle, page text reads fine). Use get_page_text when screenshots fail.
+
+Still to verify live: issue panel UI (blocked by Jira's first-visit survey, Garv's to answer), Confluence byline, a manual page edit, an MCP client call.
+
+**Status iter 3 (9 Dec):** 133 tests; deployed after this entry.
 
 ## Learnings
 - Never run `aforge` from sandboxed shells: the CLI deletes its credentials file when `icacls` fails. Use the user's terminal tab.

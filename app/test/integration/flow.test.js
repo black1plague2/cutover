@@ -165,6 +165,17 @@ describe('approve -> queue -> consumer -> readiness', () => {
     expect([...world.issues.values()].filter((i) => i.labels.includes('cutover'))).toHaveLength(5);
   });
 
+  it('flags every visit already booked at an uncleared site as soon as the plan is approved', async () => {
+    await toApproved();
+    for (const site of ['S01', 'S02', 'S03', 'S04']) {
+      expect(visitIssue(site).props['cutover-gate']).toMatchObject({ blocked: true, siteId: site });
+      expect(visitIssue(site).comments).toHaveLength(1);
+    }
+    await call('approvePlan'); // a second click resumes creation and must not flag twice
+    await drainQueue();
+    expect(visitIssue('S02').comments).toHaveLength(1);
+  });
+
   it('marks a site cleared when its last task is done (trigger) and posts the cleared comment once', async () => {
     await toApproved();
     // visit issue at S01 is flagged while S01 is blocked

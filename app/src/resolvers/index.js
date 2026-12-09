@@ -277,6 +277,9 @@ define('approvePlan', async ({ pk, ctx }) => {
     if (!ctx.accountId) throw new UserError('Could not tell who is approving. Reload and try again.');
     approved = { ...amendment, status: 'approved', approvedAt: new Date().toISOString(), approvedBy: ctx.accountId, planItems };
     await store.saveAmendment(pk, approved);
+    // Visits already booked must show the gate now, not only after a site's tasks change.
+    const study = await store.getStudy(pk);
+    await engine.reconcileGates(study, engine.readinessFor(study, approved), study.sites.map((s) => s.id));
   }
   const queued = await enqueue(pk, approved); // on a second click this resumes creation for tasks without an issue
   const board = await engine.buildBoard(pk);
