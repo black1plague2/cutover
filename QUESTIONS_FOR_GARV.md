@@ -32,3 +32,8 @@ Questions and actions only you can do. Newest at the bottom.
 - Marketplace bonus: **go for it.** I prepare the listing pack (docs/MARKETPLACE_LISTING.md); Garv reviews and submits it himself. (answered)
 - Forge login + site provision: Garv doing it now. (in progress)
 - **Still open:** the video's closing line in your own words (docs/VIDEO_SCRIPT.md, last row).
+
+## Video (9 Dec)
+- Voice for the narration: the default is a free local voice (HyperFrames tts / Kokoro). If you want a paid voice service (for example ElevenLabs), say which one; nothing paid is used without your yes.
+- Music: a royalty-free track from a free library (for example YouTube Audio Library or Pixabay). OK to download one?
+- Still open: your closing line.

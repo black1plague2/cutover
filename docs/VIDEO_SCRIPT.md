@@ -19,3 +19,22 @@ Voice: Garv, plain English, fast. No dead air (cut any pause over 0.5 s).
 | 4:00-4:15 | Closing card: name, category, bonus prizes. | "Cutover: shorter mixed-version windows, fewer deviations. I'm Garv; I build clinical and neurorehab software." (Garv to adjust this line in his own words.) |
 
 Checks before recording: stat figures re-verified against the paper PDF; sample study loaded fresh; Rovo available on the demo site; MCP external exposure enabled on the recording site.
+
+## Production standard (Garv, 9 Dec)
+
+The script above becomes a produced video, not a screen read:
+1. **Skills:** hyperframes, hyperframes-cli, gsap, hyperframes-registry, media-use, storytelling. Use brag and website-to-hyperframes as polish references.
+2. **Visuals:**
+   - Hook in the first 5 s: a site running the wrong protocol version.
+   - Real footage from one-atlas-vacv, framed inside animated scenes.
+   - An animated flow: amendment, then site clearance, then the Rovo reminder.
+   - Kinetic type, UI zooms and callouts, transitions, word-synced captions, and branded title and end cards.
+   - Stay within the length limit above.
+3. **Audio:**
+   - Natural voiceover: a 15 s sample in 3 voices for Garv to pick.
+   - Garv's own closing line.
+   - Royalty-free music ducked under the voice, subtle SFX, normalised to about -14 LUFS.
+4. **Audit before showing Garv:** frames every 2 s, loudnorm stats, a Fable critic pass and at least 2 iterations. Nothing is uploaded without his yes.
+5. **RAM:** run agent-fleet-guard first; never render while another session renders.
+
+Before recording, reset and reload the sample so the site names are plain.
