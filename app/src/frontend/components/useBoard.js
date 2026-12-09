@@ -36,6 +36,7 @@ export function useBoard() {
   const run = useCallback(
     async (name, payload) => {
       setBusy(name);
+      setError(null);
       if (name === 'approvePlan') setAttempt((n) => n + 1); // restart the creation poll after a (re)try
       const result = await call(name, payload);
       setBusy(null);

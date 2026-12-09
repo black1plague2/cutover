@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Button, Checkbox, DatePicker, DynamicTable, Heading, Label, Stack, Text, Textfield } from '@forge/react';
 import { Dialog } from './Dialog';
+import { flagResult } from './flags';
 import { Muted } from './Notices';
 import { formatDate, humanize } from './format';
 
@@ -44,7 +45,10 @@ export function PlanTab({ items, sites, run, busy }) {
         cells: [
           {
             key: 'task',
-            content: <Checkbox isChecked={!item.excluded} label={item.summary} onChange={(event) => update(item.id, { excluded: !event.target.checked })} />,
+            content: <Checkbox isChecked={!item.excluded} label={item.summary} onChange={async (event) => {
+                  const keep = event.target.checked;
+                  flagResult(await update(item.id, { excluded: !keep }), keep ? 'Task added back' : 'Task left out');
+                }} />,
           },
           { key: 'gate', content: <Plain>{humanize(item.gate)}</Plain> },
           { key: 'due', content: <Plain>{formatDate(item.dueDate)}</Plain> },

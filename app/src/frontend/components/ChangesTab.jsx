@@ -1,6 +1,7 @@
 import React from 'react';
 import { DynamicTable, Select, Stack, Text } from '@forge/react';
 import { ChangeText } from './ChangeText';
+import { flagResult } from './flags';
 import { Muted } from './Notices';
 import { humanize } from './format';
 
@@ -38,7 +39,7 @@ export function ChangesTab({ amendment, classes, run }) {
               spacing="compact"
               options={options}
               value={options.find((option) => option.value === change.class) ?? null}
-              onChange={(option) => run('setChangeClass', { changeId: change.id, class: option.value })}
+              onChange={async (option) => flagResult(await run('setChangeClass', { changeId: change.id, class: option.value }), 'Plan updated')}
             />
             <Text size="small" color="color.text.subtle">
               {change.classSource === 'user' ? 'Set by you' : change.ruleDescription || 'Default type'}
