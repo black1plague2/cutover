@@ -1,0 +1,1 @@
+Site two just ran Visit 3 on the old protocol. The amendment was approved weeks ago, but nobody told the site. Cutover turns every protocol change into tasks for every site, and shows exactly which sites are cleared to run the new version.

@@ -1,0 +1,4 @@
+audio/*.wav
+!audio/sfx/*.wav
+.hyperframes/
+renders/

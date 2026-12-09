@@ -34,6 +34,8 @@ Questions and actions only you can do. Newest at the bottom.
 - **Still open:** the video's closing line in your own words (docs/VIDEO_SCRIPT.md, last row).
 
 ## Video (9 Dec)
-- Voice for the narration: the default is a free local voice (HyperFrames tts / Kokoro). If you want a paid voice service (for example ElevenLabs), say which one; nothing paid is used without your yes.
-- Music: a royalty-free track from a free library (for example YouTube Audio Library or Pixabay). OK to download one?
-- Still open: your closing line.
+The video is being built now in `video/` (HyperFrames + GSAP, 12 scenes, 11 shader transitions; see video/EFFECTS_CHECKLIST.md). Three downloads need your yes:
+1. **Voice for the 3 samples.** Option A (recommended): Kokoro, a free local voice model (about 340 MB download, runs offline). Option B: Microsoft Edge neural voices through the free `edge-tts` tool (no account, but the script text is sent to Microsoft). Option C: you record the narration yourself. Say A, B or C.
+2. **Music.** OK to download one royalty-free track (YouTube Audio Library or Pixabay, licence saved in video/audio/LICENSES.md)?
+3. **Fonts.** OK to download Newsreader and IBM Plex Sans from Google Fonts (free OFL licence, under 1 MB)? Without them the video uses Montserrat and IBM Plex Mono, which are built in.
+- Still open: your closing line (it goes on the end card at 3:00).
