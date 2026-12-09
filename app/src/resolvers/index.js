@@ -316,7 +316,7 @@ define(
         kind: 'task',
         item: { id: item.id, summary: item.summary, gate: item.gate, siteId: item.siteId, role: item.role, dueDate: item.dueDate, done: item.done, issueKey: key },
         amendment: { id: amendment.id, fromVersion: amendment.fromVersion, toVersion: amendment.toVersion, status: amendment.status },
-        changes: changes.map((c) => ({ id: c.id, section: c.section, sectionTitle: c.sectionTitle, location: c.location, class: c.class, ruleDescription: c.ruleDescription, before: c.before, after: c.after })),
+        changes: changes.map((c) => ({ id: c.id, kind: c.kind, section: c.section, sectionTitle: c.sectionTitle, location: c.location, class: c.class, ruleDescription: c.ruleDescription, before: c.before, after: c.after })),
         siteReadiness: readiness.find((r) => r.siteId === item.siteId) || null,
       };
     }

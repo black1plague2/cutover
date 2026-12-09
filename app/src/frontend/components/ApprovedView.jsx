@@ -20,7 +20,7 @@ function WhatChanged({ changes }) {
         changes.map((change) => (
           <Stack key={change.id} space="space.050">
             <Text weight="bold">{[change.sectionTitle || change.section, change.location].filter(Boolean).join(', ')}</Text>
-            <ChangeText before={change.before} after={change.after} />
+            <ChangeText before={change.before} after={change.after} kind={change.kind} location={change.location} />
           </Stack>
         ))}
     </Stack>

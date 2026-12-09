@@ -30,7 +30,7 @@ Protocol amendments are routine in clinical research, and every site has to swit
 Cutover turns the switch into tracked work inside Jira and Confluence:
 
 * **Clause and table diff.** Cutover compares the old and new protocol page section by section and cell by cell in the Schedule of Activities. It does not guess with AI; the same input always gives the same result.
-* **Explained classification.** Each change is sorted into eligibility, visit schedule, procedure, safety reporting, consent or administrative, with the rule shown. Anyone can override it.
+* **Explained classification.** Each change is sorted into eligibility, visit schedule, procedure, safety reporting, consent or administrative, with the rule shown. Anyone who can create issues in the project can override it.
 * **Editable playbook.** Your team decides which tasks each kind of change needs at each site.
 * **Human approval.** Cutover proposes the plan; a person approves it before any Jira issue is created.
 * **Site readiness board.** Every site has four gates: ethics approval, consent, training and systems. The board shows which sites are cleared and for how long sites have been on mixed versions.
@@ -64,12 +64,12 @@ Screenshot spec: 1840 x 900 px PNG recommended (check form). Taken from the live
 | Does the app use outside AI or LLMs? | No. The Rovo agent runs on Atlassian Rovo; the diff and classification are deterministic code. |
 | Personal data processed | Atlassian account IDs only as returned by Jira (issue assignee / reporter fields read in place). No participant or health data is requested or stored. |
 | What end user data is stored | Study setup (page id, project key, site list), the computed amendment diff, the plan items and their Jira issue keys, the editable playbook. |
-| Data residency | Supported through Forge hosted storage (no egress). |
+| Data residency | Forge hosted storage only, no egress. Atlassian marked this version eligible for Runs on Atlassian (deploy, 9 Dec). Confirm the residency answer in the form before submitting. |
 | Data retention / deletion | Data is removed when the app is uninstalled (Forge storage). Users can also clear a study with "Reset study" in the app. |
 | Logging | Forge platform logs only; the app logs no page content or personal data. |
 | Encryption | Handled by Forge hosted storage (in transit and at rest). |
 | Access control | Write actions run only after the app checks the user has Create issues permission in the project; read actions check the user can view the project. Rovo actions re check access as the user. |
-| Scopes and why | storage:app (app records), read:jira-work and write:jira-work (create and update plan issues, read visit issues), read:jira-user (permission checks), read:page:confluence and read:space:confluence (read protocol page versions), write:page:confluence (the sample study creates its sample protocol page). |
+| Scopes and why | storage:app (app records), read:jira-work and write:jira-work (create and update plan issues, read visit issues), read:jira-user (permission checks), read:page:confluence, read:space:confluence and read:confluence-content.summary (read protocol page versions; the page update trigger needs the last one), write:page:confluence (the sample study creates its sample protocol page). |
 | Security contact | Garv to fill (an email you are happy to publish) |
 | Vulnerability disclosure | GitHub security advisories on the public repo |
 

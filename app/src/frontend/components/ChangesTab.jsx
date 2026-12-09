@@ -22,7 +22,7 @@ export function ChangesTab({ amendment, classes, run }) {
     cells: [
       { key: 'section', content: <Text>{change.sectionTitle || change.section || '-'}</Text> },
       { key: 'location', content: <Text>{change.location || '-'}</Text> },
-      { key: 'change', content: <ChangeText before={change.before} after={change.after} /> },
+      { key: 'change', content: <ChangeText before={change.before} after={change.after} kind={change.kind} location={change.location} /> },
       {
         key: 'class',
         content: (

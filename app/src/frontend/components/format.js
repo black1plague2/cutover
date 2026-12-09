@@ -56,3 +56,18 @@ export function diffWords(before, after) {
   while (end < a.length - start && end < b.length - start && a[a.length - 1 - end] === b[b.length - 1 - end]) end += 1;
   return { before: segments(a, start, end), after: segments(b, start, end) };
 }
+
+const MARK = /^(x|✓|✔|yes)$/i;
+
+/** Plain sentence for a Schedule of Activities cell that was ticked or cleared, or null for any other change. */
+export function soaCellSentence({ kind, location, before, after }) {
+  if (kind !== 'soa-cell' || !location || !location.includes(' / ')) return null;
+  const [visit, procedure] = location.split(' / ');
+  const was = MARK.test(String(before || '').trim());
+  const now = MARK.test(String(after || '').trim());
+  const wasEmpty = !String(before || '').trim();
+  const nowEmpty = !String(after || '').trim();
+  if (wasEmpty && now) return `${procedure} is now done at ${visit}.`;
+  if (was && nowEmpty) return `${procedure} is no longer done at ${visit}.`;
+  return null;
+}

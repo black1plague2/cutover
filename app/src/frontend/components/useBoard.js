@@ -55,16 +55,25 @@ export function useBoard() {
   useEffect(() => {
     setStalled(false);
     if (!pending) return undefined;
+    // Chained timeouts, not setInterval: the next refresh is scheduled only after the previous one answers,
+    // so slow responses while the queue is creating issues never pile up.
     const startedAt = Date.now();
-    const timer = setInterval(() => {
+    let stopped = false;
+    let timer;
+    const tick = async () => {
+      if (stopped) return;
       if (Date.now() - startedAt >= POLL_LIMIT_MS) {
-        clearInterval(timer);
         setStalled(true);
         return;
       }
-      call('refreshStatus');
-    }, POLL_MS);
-    return () => clearInterval(timer);
+      await call('refreshStatus');
+      if (!stopped) timer = setTimeout(tick, POLL_MS);
+    };
+    timer = setTimeout(tick, POLL_MS);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
   }, [pending, call, attempt]);
 
   return { board, error, busy, run, creating: { pending, created, total: items.length, stalled } };

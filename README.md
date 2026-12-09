@@ -28,11 +28,11 @@ flowchart LR
 
 ## Why it is different
 
-* It reads the protocol like a checklist, clause by clause and cell by cell, so nothing hides inside a long page.
+* It reads the protocol like a checklist, clause by clause and cell by cell, so a small edit deep in a long page still shows up.
 * It explains itself: every change shows the rule that sorted it, and a person can override it.
 * Nothing happens without a person: Cutover proposes the plan, someone approves it.
 * The gate follows the work: a visit booked at a site that isn't cleared gets flagged on the issue itself.
-* Chat and board never disagree, because the Rovo agent and the MCP tools read the same stored records.
+* Chat and board give the same answer, because the Rovo agent and the MCP tools read the same stored records.
 * Everything stays inside Atlassian. No outside servers, no outside AI, and no participant data at all.
 
 ## Who it is for
@@ -62,7 +62,6 @@ Full steps for judges: [docs/JUDGE_SETUP.md](docs/JUDGE_SETUP.md).
 
 * [Architecture and data model](docs/ARCHITECTURE.md)
 * [Resolver reference](docs/RESOLVERS.md)
-* [Security review](audits/security-2026-12-09.md)
-* [Video script](docs/VIDEO_SCRIPT.md)
+* [Privacy policy](docs/PRIVACY.md)
 
 Cutover is decision support for operations teams. It does not give medical advice and makes no claim of regulatory validation.

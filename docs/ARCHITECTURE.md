@@ -3,7 +3,7 @@
 Source of truth for the build lanes. Product spec: FABLE_AUDIT.md section B. Keep it Runs-on-Atlassian: no `remotes`, no external fetch, no `llm` module.
 
 ## Stack
-- Forge app, runtime `nodejs22.x`, ES modules.
+- Forge app, runtime `nodejs24.x`, ES modules.
 - UI: **UI Kit** (`@forge/react`) everywhere, so it looks native and stays Runs-on-Atlassian. Matrix = `DynamicTable` with `Lozenge` cells.
 - Storage: Forge KVS (`@forge/kvs`) with custom entities (no SQL migrations to manage).
 - Async: `@forge/events` queue + `consumer` for issue creation (batch of 5 per event, idempotent by plan item id).
