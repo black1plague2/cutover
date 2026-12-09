@@ -17,12 +17,12 @@ Never submit on Devpost or the Marketplace without Garv's yes.
 | 2 | Board poll piles up requests while issues are created (chained timeout) | Design +0.5 | S | ✅ |
 | 3 | Schedule cell change reads "Added: X"; now "ECG is now done at Visit 3." | Design +0.25 | S | ✅ |
 | 4 | Overclaims and stale facts: README wording, runtime in ARCHITECTURE, listing scopes, override wording, residency, internal files linked from README | judge trust | S | ✅ |
-| 5 | Live sweep: visit issue flag, clearing a site, Confluence badge, Rovo chat, MCP call, a manual page edit | Tech +0.5, Presentation +1 | S to M | partly ✅ iter 3 (clearing, visit flag comments, Rovo read + confirmed write); byline, page edit, MCP, issue panel UI open |
+| 5 | Live sweep: visit issue flag, clearing a site, Confluence badge, Rovo chat, MCP call, a manual page edit | Tech +0.5, Presentation +1 | S to M | mostly ✅ iter 3 (clearing, visit flags, Rovo read + confirmed write, byline, manual page edit); issue panel UI and MCP need Garv |
 | 6 | Agent that acts: `list-affected-visits` plus one confirmed write (chase comment on an overdue task) | Best Agents +1 | M | ✅ iter 2 |
 | 7 | Richer sample state: backdated amendment, one gate pre cleared per site | Design, Impact +0.25 | S | dropped: backdating would misstate days on mixed versions; judges can close tasks to see a site clear |
 | 8 | Marketplace: production deploy, screenshots, listing submitted by Garv by 12 Dec | Marketplace 1 to 4 | M | open (needs Garv) |
 | 9 | MCP proof: one external client call on video | MCP +1 | S to M | open |
-| 10 | Rename the Jira test project to match CARDIA-2; video fixes (visit flag before 1:30, verify or cut Tufts figure) | Presentation +0.5 | S | open |
+| 10 | Rename the Jira test project to match CARDIA-2; video fixes (visit flag before 1:30, verify or cut Tufts figure) | Presentation +0.5 | S | project renamed ✅ iter 3; video fixes open |
 | 11 | Clearer setup flow: space picker above the button, explain the `visit` and `site-sNN` labels on the board, read only status poll | Design | S | ✅ iter 2 (page link accepted too); read only poll still open |
 | 12 | Rename `dailyDigest` (it only recomputes readiness, sends nothing) | honesty | S | ✅ iter 2 (`dailySync`) |
 | 13 | Cite a source for the problem in the README | Impact | S | open (Tufts PDF check) |
@@ -57,9 +57,12 @@ Bugs found and fixed (test first):
 - Task names read "at S01 (Boston (fictional site))". Sample site names are now plain; the study keeps its fictional label.
 - Screenshots time out when the Chrome window is minimized; the board itself does not freeze (CPU idle, page text reads fine). Use get_page_text when screenshots fail.
 
-Still to verify live: issue panel UI (blocked by Jira's first-visit survey, Garv's to answer), Confluence byline, a manual page edit, an MCP client call.
+- Confluence byline on the protocol page: "v2.0 · 1 of 4 sites cleared" with an Open Cutover board link.
+- Manual page edit (an inclusion criterion reworded through the Confluence API): the page trigger parked it; the board showed "A newer protocol version (page version 3) was published" with Analyse now, and the approved cutover stayed intact.
 
-**Status iter 3 (9 Dec):** 133 tests; deployed after this entry.
+Still to verify live: issue panel UI (blocked by Jira's first-visit survey, Garv's to answer) and an MCP client call (needs the site admin toggle for external MCP exposure, Garv's call).
+
+**Status iter 3 (9 Dec):** shipped ac36954 and deployed; 133 tests. Jira test project renamed "CARDIA-2 Trial Operations (fictional)" (key TRIAL). The stored sample still has the old site names; reset and reload the sample before recording the video.
 
 ## Learnings
 - Never run `aforge` from sandboxed shells: the CLI deletes its credentials file when `icacls` fails. Use the user's terminal tab.
