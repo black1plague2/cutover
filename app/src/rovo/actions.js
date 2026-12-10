@@ -19,7 +19,9 @@ const clip = (s, n = 600) => (s && s.length > n ? `${s.slice(0, n)}...` : s || '
 
 async function load(payload) {
   const wanted = String(payload?.projectKey || payload?.context?.jira?.projectKey || '').trim().toUpperCase() || null;
-  const study = await engine.findStudy(wanted);
+  // The model often guesses a key from the study name ("CARDIA2"). A key with no study falls back to the latest
+  // study; the access check below still guards it and every answer names the study it is about.
+  const study = (await engine.findStudy(wanted)) || (wanted ? await engine.findStudy(null) : null);
   if (!study) return { stop: NO_STUDY };
   let allowed = false;
   try {

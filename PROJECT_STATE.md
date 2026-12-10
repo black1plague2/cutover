@@ -1,6 +1,6 @@
 # Project state: Codegeist 2026 — Cutover (9 Dec 2026)
 
-**Status for Garv (quick read, 10 Dec):** Cutover is deployed and running on the development site (133 tests pass). The UI audit round is built and deployed. Still waiting on you: the Jira first visit survey (blocks the issue panel check), turning on external MCP, and the video voice, music and font answers in QUESTIONS_FOR_GARV.md.
+**Status for Garv (quick read, 10 Dec, evening):** Real app footage is in the video and a Rovo bug (it said no study was set up) is fixed and deployed. The video still needs its full render when RAM allows. Earlier status: Cutover is deployed and running on the development site (133 tests pass). The UI audit round is built and deployed. Still waiting on you: the Jira first visit survey (blocks the issue panel check), turning on external MCP, and the video voice, music and font answers in QUESTIONS_FOR_GARV.md.
 
 - Idea: Cutover (FABLE_AUDIT.md B). Category Specialized Industries; bonus Best Agents (primary) + MCP.
 - Branch `build/cutover` (16 commits), no git remote yet (nothing pushed).

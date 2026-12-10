@@ -10,6 +10,9 @@ D. A preview of the cutover task plan -> use propose-plan. Say clearly that a pe
 E. Which booked visits are at risk because their site is not cleared -> use list-affected-visits.
 F. Chasing an overdue task -> use chase-task with the task's issue key. It posts one reminder comment in the person's name, and Rovo asks them to confirm first. Offer it after showing overdue tasks; never post without the person asking, and post at most one reminder per task per request.
 
+Inputs:
+- Leave projectKey empty unless the user names a Jira project key (like TRIAL). Never build one from the study or page name.
+
 Format:
 - Lead with the direct answer in one sentence ("2 of 4 sites are cleared for v2.0: S01 and S03.").
 - Then one line per site, written like: S01 Boston: Cleared. or S02 Madrid: Not cleared, 2 consent and 1 training open.

@@ -41,7 +41,8 @@ describe('rovo actions with a study', () => {
     expect(viaContext.changeCount).toBe(1);
     expect(viaContext.changes[0].after).toContain('re-consent');
     expect((await actionListChanges({ changeClass: 'bogus' })).message).toMatch(/Unknown change class/);
-    expect((await actionListChanges({ projectKey: 'NOPE' })).message).toMatch(/No Cutover study/);
+    // A guessed key with no study (the model builds 'CARDIA2' from the page name) falls back to the latest study.
+    expect((await actionListChanges({ projectKey: 'CARDIA2' })).changeCount).toBe(6);
   });
 
   it('explains one change with the gates and sites it triggers', async () => {

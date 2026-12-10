@@ -9,6 +9,14 @@
 - Open questions for Garv:
 - Branches / worktrees / last commit:
 
+## 2026-12-10 video footage and Rovo fix
+- Done: captured real app stills in Chrome for video shots 01 to 05 and 07, retuned the camera moves; fixed Rovo answering "No Cutover study is set up" when the model guessed a project key from the page name (falls back to the latest study, prompt says leave the key empty).
+- State of build: working, Rovo fix deployed to development and checked live (lists 4 sites and 4 visits at risk). Sample study was reset and approved again, so 32 new tasks exist in TRIAL and the protocol page now has a suffix in its title.
+- Tests: Rovo suites 14 pass, lint clean.
+- Next steps: full video render and -14 LUFS master when about 4 GB RAM is free; Fable checkpoint audit before submit.
+- Open questions for Garv: Jira first visit survey (blocks shot 06 and the issue panel check), external MCP toggle.
+- Branch: build/cutover.
+
 ## 2026-12-10 iteration 4 (UI round)
 - Done: UI audit fixes built, deployed and audited by Opus (audits/iter-4.md: 0 high, 0 medium).
 - State of build: working, deployed to development; board verified live by page text.

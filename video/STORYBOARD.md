@@ -39,11 +39,11 @@ Re-timed 10 Dec to the real voice: the cut is 123.6 s. Scene starts: hook 0, pro
 - SFX (generated locally, no download): whoosh on every transition, soft UI click on each callout, riser before beats 3, 9 and 11, a low hit on the hook slam.
 - Master: about -14 LUFS integrated, true peak under -1 dBTP.
 
-## Footage shot list (capture at full resolution when RAM allows)
-1. Cutover setup screen with the sample study loaded (captured, half resolution draft).
-2. Confluence protocol page after "Publish sample amendment", byline open.
-3. Changes tab with the 6 changes and rule chips.
-4. Plan tab before approval.
-5. Board after approval, then after S01's tasks close.
-6. Visit issue TRIAL-2 with the gate comment.
-7. Rovo chat: readiness answer, chase-task confirm, posted comment.
+## Footage shot list (captured 10 Dec in Chrome, 1489 x 812 stills)
+1. Setup screen with the Clinical Operations space picked. Done.
+2. Confluence protocol page with the Cutover byline open, joined to the Schedule of Activities below it so the camera can pan. Done.
+3. Changes tab with all 6 changes and their rule lines. Done.
+4. Plan tab before approval. Done.
+5. Board after approval, 0 of 4 sites cleared. Done.
+6. Visit issue TRIAL-2 with the gate panel. Not captured: Jira shows its first visit survey, which is Garv's to answer. The video shows this as a card instead.
+7. Rovo answer: all 4 sites and the 4 visits at risk. Done. The reminder confirm step was not posted, so the reminder is a card in the video.
