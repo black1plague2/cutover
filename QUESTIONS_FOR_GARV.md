@@ -39,3 +39,9 @@ The video is being built now in `video/` (HyperFrames + GSAP, 12 scenes, 11 shad
 2. **Music.** OK to download one royalty-free track (YouTube Audio Library or Pixabay, licence saved in video/audio/LICENSES.md)?
 3. **Fonts.** OK to download Newsreader and IBM Plex Sans from Google Fonts (free OFL licence, under 1 MB)? Without them the video uses Montserrat and IBM Plex Mono, which are built in.
 - Still open: your closing line (it goes on the end card at 3:00).
+
+## Answers 10 Dec (Garv, in chat)
+- Voice: **Kokoro, local** (about 340 MB download OK). Make the 15 s sample first. (answered)
+- Music: **yes, download one royalty-free track**, licence saved in video/audio/LICENSES.md. (answered)
+- Fonts: **yes, download Newsreader and IBM Plex Sans** (OFL). (answered)
+- Closing line: **keep the current line** in docs/VIDEO_SCRIPT.md. (answered)
