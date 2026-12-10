@@ -75,3 +75,5 @@ Still to verify live: issue panel UI (blocked by Jira's first-visit survey, Garv
 - `@forge/resolver` is CommonJS. With `"type": "module"` the Forge bundler hands back the exports object as the default import, so `new Resolver()` crashes only on Forge. Tests with vitest never see it; only a live deploy does.
 - Any catch-all error wrapper must rethrow `NEEDS_AUTHENTICATION_ERR`, or the per-user Allow access prompt can never appear.
 - Chrome on this laptop stalls on Jira pages when free RAM drops under ~1 GB; check RAM before a live sweep.
+- (10 Dec) A dialog that reads a shared board error must show it only after its own confirm, or old errors appear the moment it opens.
+- (10 Dec) Under low RAM, read the live board with `document.body.innerText` after a 25 s wait; screenshots and find time out. Deploys can take 15 minutes and the lint step can time out; rerun with `--no-verify` and lint on its own.
