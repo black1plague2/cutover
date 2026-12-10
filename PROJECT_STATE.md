@@ -1,6 +1,6 @@
 # Project state: Codegeist 2026 — Cutover (9 Dec 2026)
 
-**Status for Garv (quick read):** The whole app is written and tested offline (118 automated tests pass), reviewed and security-audited with every finding fixed. It has **not run on a real Atlassian site yet**, because deploying needs your Forge login (see QUESTIONS_FOR_GARV.md, items 2 and 3). That's the one blocker.
+**Status for Garv (quick read, 10 Dec):** Cutover is deployed and running on the development site (133 tests pass). The UI audit round is built and deployed. Still waiting on you: the Jira first visit survey (blocks the issue panel check), turning on external MCP, and the video voice, music and font answers in QUESTIONS_FOR_GARV.md.
 
 - Idea: Cutover (FABLE_AUDIT.md B). Category Specialized Industries; bonus Best Agents (primary) + MCP.
 - Branch `build/cutover` (16 commits), no git remote yet (nothing pushed).
@@ -16,6 +16,17 @@
 | 5 Build | code complete offline; deploy blocked on login | code review 6 findings fixed; security audit 1 high + 1 medium fixed (audits/) ; UI self-audit audits/ui-iter-1.md (3 medium open, UI Kit limits) |
 | 6 Video | script drafted (docs/VIDEO_SCRIPT.md) | |
 | 7 Tracker | TRACKER.md + Notion updated | |
+
+## Iteration 4 criteria (UI round, 10 Dec)
+Goal: every Cutover screen follows Garv's UI rules and the audit's high fixes, without breaking the installed app.
+- [x] All 8 high fixes from audits/ui/UI_AUDIT.md built (F01 to F08)
+- [x] Medium fixes built or written down with a reason (F09 to F20)
+- [x] Visible text: no hyphens (except the literal Jira label), no "demo" or "MVP", sentence case, plain words
+- [x] Every input has a real label; dialogs show their own errors; nothing depends on colour alone
+- [x] Only components and props the installed UI Kit supports
+- [x] 133+ tests pass, every screen compiles, `aforge lint` clean, deployed to development
+- [~] Live check (board done; draft and setup screens need RAM for screenshots) of the board, draft and setup screens after deploy (BRIEF: working app on a dev site)
+- [x] Opus audit in audits/iter-4.md has 0 high and 0 medium open
 
 ## L2 acceptance checklist
 - [x] Core: parse, diff, classify, plan, readiness, gate (unit tested)

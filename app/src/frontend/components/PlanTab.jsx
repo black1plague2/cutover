@@ -7,11 +7,11 @@ import { formatDate, humanize } from './format';
 
 const head = {
   cells: [
-    { key: 'task', content: 'Task', width: 52 },
+    { key: 'task', content: 'Task', width: 50 },
     { key: 'gate', content: 'Gate', width: 12 },
     { key: 'due', content: 'Due', width: 14 },
     { key: 'role', content: 'Role', width: 16 },
-    { key: 'edit', content: 'Actions', width: 6 },
+    { key: 'edit', content: 'Actions', width: 8 },
   ],
 };
 
