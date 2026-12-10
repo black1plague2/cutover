@@ -1,0 +1,1 @@
+All of it runs on Forge. No data leaves Atlassian, and the same read only tools are open to your own agents through MCP.

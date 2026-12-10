@@ -1,0 +1,1 @@
+When someone edits the protocol page, Cutover compares the two versions clause by clause and cell by cell. Six changes, each classified by a visible rule. No AI guesswork, and you can override any of them.

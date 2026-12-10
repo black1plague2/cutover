@@ -1,0 +1,1 @@
+Every protocol amendment opens a window where sites run different versions. Today that cutover lives in spreadsheets and PDF checklists, and that's where deviations come from.

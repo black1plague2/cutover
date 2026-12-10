@@ -1,0 +1,1 @@
+From a playbook, it proposes the work for every site: ethics, consent, training, systems. Only after a person approves are 32 Jira tasks created, each citing the clause that changed.

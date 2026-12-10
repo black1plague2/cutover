@@ -1,0 +1,1 @@
+It's a Forge app inside Jira and Confluence, for the study teams who already run their trials there. Everything here is fictional sample data.

@@ -4,3 +4,4 @@ audio/*.wav
 renders/
 audio/music/
 audio/samples/
+audio/vo/*.wav

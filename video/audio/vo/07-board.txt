@@ -1,0 +1,1 @@
+The board shows which version each site may run. And the gate follows the work: a visit booked at a site that isn't cleared gets flagged right on the Jira issue.

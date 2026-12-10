@@ -96,7 +96,7 @@
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="192">
+<div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="123.6">
 
   <!-- 1. HOOK -->
   <div id="s-hook" class="scene">
@@ -114,7 +114,7 @@
     <div class="glow amber" id="prob-glow" style="left:900px; top:200px;"></div>
     <div class="scene-content" style="padding-top:110px;">
       <div class="kicker" id="prob-k">Every protocol amendment</div>
-      <div class="h2" id="prob-h">opens a <span class="mh"><span class="mh-bar" id="prob-hl1"></span><span class="mh-text">mixed-version window</span></span>.</div>
+      <div class="h2" id="prob-h">opens a <span class="mh"><span class="mh-bar" id="prob-hl1"></span><span class="mh-text">mixed version window</span></span>.</div>
       <div class="lanes" id="prob-lanes">
         <div class="lane"><div class="name">S01 Boston</div><div class="track"><div class="v1" style="width:24%">v1.0</div><div class="v2" style="width:76%">v2.0</div></div></div>
         <div class="lane"><div class="name">S02 Madrid</div><div class="track"><div class="v1" style="width:63%">v1.0</div><div class="v2" style="width:37%">v2.0</div></div></div>
@@ -159,7 +159,7 @@
       <div class="viewport"><div class="cam" id="diff-cam2"><img src="footage/03-changes.jpg" alt="" /></div></div>
     </div>
     <div class="callout" id="diff-c1" style="left:120px; top:70px;"><span class="mono green" id="diff-count">0</span> changes found</div>
-    <div class="callout" id="diff-c2" style="right:110px; top:120px;"><span class="mh"><span class="mh-burst" id="diff-burst"></span><span class="mh-text">Rule-based. No AI guesswork.</span></span></div>
+    <div class="callout" id="diff-c2" style="right:110px; top:120px;"><span class="mh"><span class="mh-burst" id="diff-burst"></span><span class="mh-text">Rules, not AI guesswork.</span></span></div>
   </div>
 
   <!-- 6. PLAN -->
@@ -249,7 +249,7 @@
         <div class="tile">Triggers<small>page and issue events</small></div>
         <div class="tile">Async queue<small>safe task creation</small></div>
         <div class="tile">Rovo agent<small>7 actions</small></div>
-        <div class="tile">MCP server<small>6 read-only tools</small></div>
+        <div class="tile">MCP server<small>6 read only tools</small></div>
         <div class="tile">Forge storage<small>no external AI</small></div>
       </div>
     </div>
@@ -260,7 +260,8 @@
     <div class="glow" id="end-glow" style="left:260px; top:-160px;"></div>
     <div class="scene-content" style="justify-content:center; align-items:center; text-align:center;">
       <div class="h1" id="end-logo" style="font-size:180px;">Cutover</div>
-      <div class="body" id="end-line" style="font-size:40px;">Closing line in Garv's own words goes here.</div>
+      <div class="body" id="end-line" style="font-size:40px;">Shorter mixed version windows. Fewer deviations.</div>
+      <div class="body" id="end-who" style="font-size:28px; color:#9FB0C3;">I'm Garv. I build clinical and neurorehab software.</div>
       <div class="kicker" id="end-k">Codegeist 2026 · Built on Atlassian Forge</div>
     </div>
   </div>
@@ -270,21 +271,25 @@
   <div id="captions"></div>
 
   <!-- audio: narration, music bed, sfx (files listed in EFFECTS_CHECKLIST.md) -->
-  <audio id="a-voice" data-start="0" data-duration="192" data-track-index="10" src="audio/narration.wav" data-volume="1"></audio>
-  <audio id="a-music" data-start="0" data-duration="192" data-track-index="11" src="audio/music-ducked.wav" data-volume="1"></audio>
-  <audio id="a-sfx" data-start="0" data-duration="192" data-track-index="12" src="audio/sfx-track.wav" data-volume="1"></audio>
+  <audio id="a-voice" data-start="0" data-duration="123.6" data-track-index="10" src="audio/narration.wav" data-volume="1"></audio>
+  <audio id="a-music" data-start="0" data-duration="123.6" data-track-index="11" src="audio/music-ducked.wav" data-volume="1"></audio>
+  <audio id="a-sfx" data-start="0" data-duration="123.6" data-track-index="12" src="audio/sfx-track.wav" data-volume="1"></audio>
 </div>
 
 <script>
   window.__timelines = window.__timelines || {};
   var tl = gsap.timeline({ paused: true });
-  var DUR = 192;
+  var DUR = 123.6;
 
   // scene windows (seconds) and the transition that ends each one
   var S = {
-    hook: 0, problem: 6.6, title: 23.6, setup: 29.6, diff: 43.6, plan: 65.6,
-    flow: 85.6, board: 103.6, clear: 125.6, rovo: 139.6, forge: 165.6, end: 179.6
+    hook: 0.0, problem: 7.0, title: 19.6, setup: 24.1, diff: 34.6, plan: 50.1, flow: 64.3, board: 74.3, clear: 85.5, rovo: 93.0, forge: 105.2, end: 115.6
   };
+  // per scene time scale from the 10 Dec re-time (tools/retime.py)
+  var K = {
+    hook: 1.0606, problem: 0.7412, title: 0.75, setup: 0.75, diff: 0.7045, plan: 0.71, flow: 0.5556, board: 0.5091, clear: 0.5357, rovo: 0.4692, forge: 0.7429, end: 0.6452
+  };
+  var k = 1;
 
   // ---------- helpers ----------
   function words(sel, at, opts) {
@@ -330,77 +335,77 @@
   function pop(sel, at, ease) { tl.from(sel, { scale: 0.6, opacity: 0, duration: 0.5, ease: ease || "back.out(1.8)" }, at); }
 
   // ---------- 1. hook ----------
-  var t = S.hook;
-  tl.from("#hook-k", { x: -60, opacity: 0, duration: 0.45, ease: "power3.out" }, t + 0.15);
-  words("#hook-h .word", t + 0.35);
-  tl.from("#hook-v", { scale: 2.4, opacity: 0, duration: 0.35, ease: "expo.in" }, t + 1.3);
-  tl.to("#hook-v", { x: 6, duration: 0.05, yoyo: true, repeat: 7, ease: "none" }, t + 1.7);
-  tl.from("#hook-sub", { y: 30, opacity: 0, duration: 0.5, ease: "power2.out" }, t + 2.4);
-  counter("hook-count", 41, t + 2.5, 1.6);
+  var t = S.hook; k = K.hook;
+  tl.from("#hook-k", { x: -60, opacity: 0, duration: 0.45, ease: "power3.out" }, t + 0.15 * k);
+  words("#hook-h .word", t + 0.35 * k);
+  tl.from("#hook-v", { scale: 2.4, opacity: 0, duration: 0.35, ease: "expo.in" }, t + 1.3 * k);
+  tl.to("#hook-v", { x: 6, duration: 0.05, yoyo: true, repeat: 7, ease: "none" }, t + 1.7 * k);
+  tl.from("#hook-sub", { y: 30, opacity: 0, duration: 0.5, ease: "power2.out" }, t + 2.4 * k);
+  counter("hook-count", 41, t + 2.5 * k, 1.6);
   drift("#hook-ghost", t, 6.6, -220);
-  ambient("#hook-h", t + 2.2, 4);
+  ambient("#hook-h", t + 2.2 * k, 4);
 
   // ---------- 2. problem ----------
-  t = S.problem;
-  tl.from("#prob-k", { y: -30, opacity: 0, duration: 0.45, ease: "power3.out" }, t + 0.5);
-  words("#prob-h", t + 0.7, { y: 50, stagger: 0 });
-  sweep("prob-hl1", t + 1.6);
-  tl.from("#prob-lanes .lane", { x: -80, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.18 }, t + 2.4);
-  tl.from("#prob-lanes .v1", { scaleX: 0, duration: 1.4, ease: "power2.inOut", stagger: 0.18 }, t + 3.0);
-  tl.from("#prob-lanes .v2", { scaleX: 0, duration: 1.0, ease: "power2.out", stagger: 0.25 }, t + 4.6);
-  tl.from("#prob-band", { scaleY: 0, opacity: 0, duration: 0.6, ease: "expo.out" }, t + 6.2);
-  tl.to("#prob-band", { opacity: 0.55, duration: 0.6, yoyo: true, repeat: 7, ease: "sine.inOut" }, t + 7);
-  tl.from("#prob-b", { y: 40, opacity: 0, duration: 0.55, ease: "power2.out" }, t + 9.5);
-  sweep("prob-hl2", t + 11.2);
-  scribble("prob-scr", t + 13.6);
-  ambient("#prob-lanes", t + 6, 10);
+  t = S.problem; k = K.problem;
+  tl.from("#prob-k", { y: -30, opacity: 0, duration: 0.45, ease: "power3.out" }, t + 0.5 * k);
+  words("#prob-h", t + 0.7 * k, { y: 50, stagger: 0 });
+  sweep("prob-hl1", t + 1.6 * k);
+  tl.from("#prob-lanes .lane", { x: -80, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.18 }, t + 2.4 * k);
+  tl.from("#prob-lanes .v1", { scaleX: 0, duration: 1.4, ease: "power2.inOut", stagger: 0.18 }, t + 3.0 * k);
+  tl.from("#prob-lanes .v2", { scaleX: 0, duration: 1.0, ease: "power2.out", stagger: 0.25 }, t + 4.6 * k);
+  tl.from("#prob-band", { scaleY: 0, opacity: 0, duration: 0.6, ease: "expo.out" }, t + 6.2 * k);
+  tl.to("#prob-band", { opacity: 0.55, duration: 0.6, yoyo: true, repeat: 7, ease: "sine.inOut" }, t + 7 * k);
+  tl.from("#prob-b", { y: 40, opacity: 0, duration: 0.55, ease: "power2.out" }, t + 9.5 * k);
+  sweep("prob-hl2", t + 11.2 * k);
+  scribble("prob-scr", t + 13.6 * k);
+  ambient("#prob-lanes", t + 6 * k, 10);
 
   // ---------- 3. title ----------
-  t = S.title;
-  tl.from("#title-rule", { scaleX: 0, duration: 0.9, ease: "expo.inOut" }, t + 0.5);
-  tl.from("#title-logo .ch", { x: function (i) { return (i - 3) * 70; }, opacity: 0, filter: "blur(14px)", duration: 1.0, ease: "expo.out", stagger: 0.04 }, t + 0.7);
-  tl.from("#title-tag", { y: 30, opacity: 0, duration: 0.55, ease: "power3.out" }, t + 1.6);
-  ring("title-ring", t + 2.4);
-  ambient("#title-logo", t + 2, 4, 4);
+  t = S.title; k = K.title;
+  tl.from("#title-rule", { scaleX: 0, duration: 0.9, ease: "expo.inOut" }, t + 0.5 * k);
+  tl.from("#title-logo .ch", { x: function (i) { return (i - 3) * 70; }, opacity: 0, filter: "blur(14px)", duration: 1.0, ease: "expo.out", stagger: 0.04 }, t + 0.7 * k);
+  tl.from("#title-tag", { y: 30, opacity: 0, duration: 0.55, ease: "power3.out" }, t + 1.6 * k);
+  ring("title-ring", t + 2.4 * k);
+  ambient("#title-logo", t + 2 * k, 4, 4);
 
   // ---------- 4. setup ----------
-  t = S.setup;
-  browserIn("setup-browser", t + 0.4);
+  t = S.setup; k = K.setup;
+  browserIn("setup-browser", t + 0.4 * k);
   camera("setup-cam", t, [[0, 1, 0, 0], [5, 1.0, 0, 0], [10, 1.55, -300, -330], [14, 1.6, -320, -350]]);
-  pop("#setup-c1", t + 2.0, "back.out(1.4)");
-  pop("#setup-c2", t + 7.5);
-  ambient("#setup-c1", t + 3, 10);
+  pop("#setup-c1", t + 2.0 * k, "back.out(1.4)");
+  pop("#setup-c2", t + 7.5 * k);
+  ambient("#setup-c1", t + 3 * k, 10);
 
   // ---------- 5. diff ----------
-  t = S.diff;
-  browserIn("diff-browser", t + 0.4, { x: -200, y: 0, rotationY: 12 });
+  t = S.diff; k = K.diff;
+  browserIn("diff-browser", t + 0.4 * k, { x: -200, y: 0, rotationY: 12 });
   camera("diff-cam", t, [[0, 1, 0, 0], [7, 1.15, -60, -500], [12, 1.25, -100, -760], [22, 1.25, -100, -760]]);
-  browserIn("diff-browser2", t + 7.2, { x: 260, y: 60, rotationY: -14 });
-  camera("diff-cam2", t + 7.2, [[0, 1, 0, 0], [8, 1.3, -120, -160], [14.8, 1.35, -140, -260]]);
-  tl.to("#diff-browser", { x: -40, duration: 14, ease: "none" }, t + 7.2);           // parallax: far layer slow
-  tl.to("#diff-browser2", { x: -110, duration: 14, ease: "none" }, t + 8.1);         // near layer faster
-  pop("#diff-c1", t + 8.4);
-  counter("diff-count", 6, t + 8.6, 1.4);
-  pop("#diff-c2", t + 12.5, "power4.out");
-  burst("diff-burst", t + 13.0);
+  browserIn("diff-browser2", t + 7.2 * k, { x: 260, y: 60, rotationY: -14 });
+  camera("diff-cam2", t + 7.2 * k, [[0, 1, 0, 0], [8, 1.3, -120, -160], [14.8, 1.35, -140, -260]]);
+  tl.to("#diff-browser", { x: -40, duration: 14, ease: "none" }, t + 7.2 * k);           // parallax: far layer slow
+  tl.to("#diff-browser2", { x: -110, duration: 14, ease: "none" }, t + 8.1 * k);         // near layer faster
+  pop("#diff-c1", t + 8.4 * k);
+  counter("diff-count", 6, t + 8.6 * k, 1.4);
+  pop("#diff-c2", t + 12.5 * k, "power4.out");
+  burst("diff-burst", t + 13.0 * k);
 
   // ---------- 6. plan ----------
-  t = S.plan;
-  browserIn("plan-browser", t + 0.4, { y: 0, x: 220, rotationY: -10 });
+  t = S.plan; k = K.plan;
+  browserIn("plan-browser", t + 0.4 * k, { y: 0, x: 220, rotationY: -10 });
   camera("plan-cam", t, [[0, 1.1, 0, 0], [8, 1.25, -120, -260], [16, 1.25, -160, -620], [20, 1.3, -180, -700]]);
-  pop("#plan-c1", t + 9.6);
-  counter("plan-count", 32, t + 9.8, 1.8);
-  pop("#plan-c2", t + 12.5, "power3.out");
-  sweep("plan-hl", t + 13.2);
-  ambient("#plan-c1", t + 11, 8);
+  pop("#plan-c1", t + 9.6 * k);
+  counter("plan-count", 32, t + 9.8 * k, 1.8);
+  pop("#plan-c2", t + 12.5 * k, "power3.out");
+  sweep("plan-hl", t + 13.2 * k);
+  ambient("#plan-c1", t + 11 * k, 8);
 
   // ---------- 7. flow ----------
-  t = S.flow;
-  tl.from("#flow-k", { x: -50, opacity: 0, duration: 0.45, ease: "power3.out" }, t + 0.5);
+  t = S.flow; k = K.flow;
+  tl.from("#flow-k", { x: -50, opacity: 0, duration: 0.45, ease: "power3.out" }, t + 0.5 * k);
   (function () {
     var p = document.getElementById("flow-path"), L = p.getTotalLength();
     p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
-    tl.to(p, { strokeDashoffset: 0, duration: 9, ease: "none" }, t + 1.2);
+    tl.to(p, { strokeDashoffset: 0, duration: 9, ease: "none" }, t + 1.2 * k);
     var at = [1.0, 3.1, 5.3, 7.5, 9.8];
     ["#fn1", "#fn2", "#fn3", "#fn4", "#fn5"].forEach(function (n, i) {
       tl.from(n, { scale: 0.4, opacity: 0, y: 30, duration: 0.55, ease: i % 2 ? "back.out(1.6)" : "expo.out" }, t + at[i]);
@@ -408,55 +413,56 @@
     });
   })();
   drift("#flow-ghost", t, 18, 160);
-  ambient(".node", t + 11, 7, 5);
+  ambient(".node", t + 11 * k, 7, 5);
 
   // ---------- 8. board ----------
-  t = S.board;
-  browserIn("board-browser", t + 0.4);
+  t = S.board; k = K.board;
+  browserIn("board-browser", t + 0.4 * k);
   camera("board-cam", t, [[0, 1, 0, 0], [6, 1.0, 0, 0], [12, 1.6, -260, -380], [22, 1.65, -280, -400]]);
-  tl.to("#board-browser", { x: -30, y: -10, duration: 21, ease: "none" }, t + 1.3);   // far layer
-  pop("#board-c1", t + 2.0, "power3.out");
-  tl.from("#board-card", { y: 220, rotation: 4, opacity: 0, duration: 0.8, ease: "expo.out" }, t + 12.5);
-  tl.to("#board-card", { x: -40, y: -20, duration: 8.5, ease: "none" }, t + 13.3);     // near layer
-  ring("board-ring", t + 14.4);
+  tl.to("#board-browser", { x: -30, y: -10, duration: 21, ease: "none" }, t + 1.3 * k);   // far layer
+  pop("#board-c1", t + 2.0 * k, "power3.out");
+  tl.from("#board-card", { y: 220, rotation: 4, opacity: 0, duration: 0.8, ease: "expo.out" }, t + 12.5 * k);
+  tl.to("#board-card", { x: -40, y: -20, duration: 8.5, ease: "none" }, t + 13.3 * k);     // near layer
+  ring("board-ring", t + 14.4 * k);
 
   // ---------- 9. clear ----------
-  t = S.clear;
-  tl.from("#clear-k", { y: -30, opacity: 0, duration: 0.45, ease: "power3.out" }, t + 0.5);
-  tl.from(".site", { y: 90, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.12 }, t + 0.7);
-  tl.from("#clear-h", { y: 40, opacity: 0, duration: 0.5, ease: "power2.out" }, t + 1.6);
-  tl.to(".tb", { backgroundColor: "#3DD68C", borderColor: "#3DD68C", duration: 0.25, ease: "power2.out", stagger: 0.55 }, t + 3.2);
-  tl.to("#site1", { borderColor: "#3DD68C", scale: 1.06, duration: 0.35, ease: "back.out(2.4)" }, t + 5.6);
-  tl.to("#site1", { scale: 1, duration: 0.4, ease: "power2.out" }, t + 5.95);
-  tl.set("#site1-st", { textContent: "Cleared for v2.0" }, t + 5.6);
-  tl.to("#site1-st", { color: "#3DD68C", duration: 0.2 }, t + 5.6);
-  counter("clear-count", 1, t + 5.7, 0.4);
-  ambient(".s-other", t + 2, 11, 4);
+  t = S.clear; k = K.clear;
+  tl.from("#clear-k", { y: -30, opacity: 0, duration: 0.45, ease: "power3.out" }, t + 0.5 * k);
+  tl.from(".site", { y: 90, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.12 }, t + 0.7 * k);
+  tl.from("#clear-h", { y: 40, opacity: 0, duration: 0.5, ease: "power2.out" }, t + 1.6 * k);
+  tl.to(".tb", { backgroundColor: "#3DD68C", borderColor: "#3DD68C", duration: 0.25, ease: "power2.out", stagger: 0.55 }, t + 3.2 * k);
+  tl.to("#site1", { borderColor: "#3DD68C", scale: 1.06, duration: 0.35, ease: "back.out(2.4)" }, t + 5.6 * k);
+  tl.to("#site1", { scale: 1, duration: 0.4, ease: "power2.out" }, t + 5.95 * k);
+  tl.set("#site1-st", { textContent: "Cleared for v2.0" }, t + 5.6 * k);
+  tl.to("#site1-st", { color: "#3DD68C", duration: 0.2 }, t + 5.6 * k);
+  counter("clear-count", 1, t + 5.7 * k, 0.4);
+  ambient(".s-other", t + 2 * k, 11, 4);
 
   // ---------- 10. rovo ----------
-  t = S.rovo;
-  browserIn("rovo-browser", t + 0.4, { x: -220, y: 0, rotationY: 10 });
+  t = S.rovo; k = K.rovo;
+  browserIn("rovo-browser", t + 0.4 * k, { x: -220, y: 0, rotationY: 10 });
   camera("rovo-cam", t, [[0, 1, 0, 0], [9, 1.2, -60, -200], [16, 1.45, -200, -520], [26, 1.5, -220, -560]]);
-  pop("#rovo-c1", t + 12.0, "power3.out");
-  sweep("rovo-hl", t + 12.7);
-  tl.from("#rovo-card", { y: 260, opacity: 0, duration: 0.8, ease: "expo.out" }, t + 17.5);
-  ambient("#rovo-card", t + 18.5, 7, 5);
+  pop("#rovo-c1", t + 12.0 * k, "power3.out");
+  sweep("rovo-hl", t + 12.7 * k);
+  tl.from("#rovo-card", { y: 260, opacity: 0, duration: 0.8, ease: "expo.out" }, t + 17.5 * k);
+  ambient("#rovo-card", t + 18.5 * k, 7, 5);
 
   // ---------- 11. forge ----------
-  t = S.forge;
-  tl.from("#forge-k", { x: -50, opacity: 0, duration: 0.45, ease: "power3.out" }, t + 0.5);
-  words("#forge-h", t + 0.7, { stagger: 0 });
-  tl.from("#forge-grid .tile", { scale: 0.7, opacity: 0, y: 40, duration: 0.45, ease: "back.out(1.5)", stagger: { each: 0.12, from: "center" } }, t + 1.6);
-  ring("forge-ring", t + 6.2);
-  ambient("#forge-grid", t + 3, 10, 4);
+  t = S.forge; k = K.forge;
+  tl.from("#forge-k", { x: -50, opacity: 0, duration: 0.45, ease: "power3.out" }, t + 0.5 * k);
+  words("#forge-h", t + 0.7 * k, { stagger: 0 });
+  tl.from("#forge-grid .tile", { scale: 0.7, opacity: 0, y: 40, duration: 0.45, ease: "back.out(1.5)", stagger: { each: 0.12, from: "center" } }, t + 1.6 * k);
+  ring("forge-ring", t + 6.2 * k);
+  ambient("#forge-grid", t + 3 * k, 10, 4);
 
   // ---------- 12. end (only scene with exits) ----------
-  t = S.end;
-  tl.from("#end-logo", { y: 60, opacity: 0, duration: 0.8, ease: "expo.out" }, t + 0.6);
-  tl.from("#end-line", { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" }, t + 1.4);
-  tl.from("#end-k", { opacity: 0, y: 24, duration: 0.7, ease: "power2.out" }, t + 2.2);
-  ambient("#end-logo", t + 2, 7, 4);
-  tl.to(["#end-logo", "#end-line", "#end-k"], { opacity: 0, y: -20, duration: 0.8, ease: "power2.in", stagger: 0.1 }, DUR - 1.4);
+  t = S.end; k = K.end;
+  tl.from("#end-logo", { y: 60, opacity: 0, duration: 0.8, ease: "expo.out" }, t + 0.6 * k);
+  tl.from("#end-line", { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" }, t + 1.4 * k);
+  tl.from("#end-who", { x: -40, opacity: 0, duration: 0.6, ease: "sine.out" }, t + 2.0 * k);
+  tl.from("#end-k", { opacity: 0, y: 24, duration: 0.7, ease: "power2.out" }, t + 2.6 * k);
+  ambient("#end-logo", t + 2 * k, 7, 4);
+  tl.to(["#end-logo", "#end-line", "#end-who", "#end-k"], { opacity: 0, y: -20, duration: 0.8, ease: "power2.in", stagger: 0.1 }, DUR - 1.4);
 
   // ---------- grade: grain jitter ----------
   tl.to("#grain", { x: 23, y: -17, duration: 0.1, ease: "steps(1)", yoyo: true, repeat: Math.max(0, Math.floor(DUR / 0.1) - 1) }, 0);
