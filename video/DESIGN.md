@@ -19,7 +19,7 @@ One accent (green). Amber is semantic only (blocked, wrong version). No pure bla
 ## Typography
 - Display and body: Montserrat 400 to 800 (built into the renderer)
 - Numbers, versions, kickers: IBM Plex Mono 500, tabular-nums (built in)
-- Preferred if Garv OKs a small font download (Google Fonts, OFL licence): Newsreader for headlines, IBM Plex Sans for body.
+- In use (Garv OK 10 Dec): Newsreader for headlines, IBM Plex Sans for body, IBM Plex Mono for data. Files in fonts/ (OFL).
 
 ## Grade
 One look on every scene: a warm-to-cool split (slight teal shadows, neutral highlights), 4% film grain overlay, a soft vignette. Footage gets the same `filter: contrast(1.04) saturate(0.92)` so screenshots match the canvas.
