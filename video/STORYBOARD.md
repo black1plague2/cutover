@@ -1,7 +1,7 @@
 # Cutover video storyboard (target 3:10, limit under 5:00)
 
 1920x1080, 30 fps. All data is fictional (said on screen in beat 4).
-Times are planned; they are re-timed to the real voiceover once it is recorded (captions come from `hyperframes transcribe`).
+Re-timed 10 Dec to the real voice: the cut is 123.6 s. Scene starts: hook 0, problem 7.0, title 19.6, setup 24.1, diff 34.6, plan 50.1, flow 64.3, board 74.3, clear 85.5, rovo 93.0, forge 105.2, end 115.6 (from `tools/retime.py`). The times in the table are the original plan.
 
 | # | Time | Scene id | Visual | Voice (draft) | Effects |
 |---|---|---|---|---|---|

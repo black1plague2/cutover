@@ -1,8 +1,10 @@
 # Cutover demo script (target 3:30, hard limit 4:50)
 
+> Update 10 Dec: the built video is 2:04 (123.6 s). The spoken lines in use live in `video/narration/script.json`, voiced by Kokoro af_heart (Garv's pick). The closing card shows Garv's line; the voice speaks only its first sentence. The table below is the original long plan.
+
 Rules from the organisers' 8 Dec update: under 5 min, show the real app inside Jira/Confluence, call out Forge use and bonus features, public on YouTube. No copyrighted music. All data is fictional (say so on screen once).
 
-Voice: Garv, plain English, fast. No dead air (cut any pause over 0.5 s).
+Voice: Kokoro af_heart (Garv picked it 10 Dec), plain English, fast. No dead air (cut any pause over 0.5 s).
 
 | Time | Screen | Voice-over (draft) |
 |---|---|---|
