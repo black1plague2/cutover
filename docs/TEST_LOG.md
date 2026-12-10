@@ -1,5 +1,9 @@
 # Test log
 
+## 11 Dec, issue panel and MCP check
+- Live: TRIAL-2 Cutover panel shows "Site S02 is not cleared for protocol v2.0", still open Ethics, Consent, Training, Systems, and 8 task links (TRIAL-90, 91, 97 to 101, 70). Issue panel verified.
+- Live, read only: Connected apps > cutover (DEV, 2.7.0) > Details > Tools: "Expose tools to MCP-compatible apps: Enabled". No external client call made (needs an OAuth sign in by Garv).
+
 ## 10 Dec, full video render
 - Render: 123.6 s, 1920x1080, 30 fps, exit 0.
 - Loudness after master: -14.12 LUFS, true peak -1.35 dBTP (target -14, under -1).

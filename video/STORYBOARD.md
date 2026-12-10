@@ -45,5 +45,5 @@ Re-timed 10 Dec to the real voice: the cut is 123.6 s. Scene starts: hook 0, pro
 3. Changes tab with all 6 changes and their rule lines. Done.
 4. Plan tab before approval. Done.
 5. Board after approval, 0 of 4 sites cleared. Done.
-6. Visit issue TRIAL-2 with the gate panel. Not captured: Jira shows its first visit survey, which is Garv's to answer. The video shows this as a card instead.
+6. Visit issue TRIAL-2 with the gate panel. Captured 11 Dec as footage/06-issue.jpg (panel: Site S02 is not cleared for protocol v2.0, 8 open tasks). Not yet in index.html: the video still shows a card here until the next render.
 7. Rovo answer: all 4 sites and the 4 visits at risk. Done. The reminder confirm step was not posted, so the reminder is a card in the video.

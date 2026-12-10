@@ -1,5 +1,9 @@
 # Work log
 
+## 11 Dec, issue panel and MCP check
+- Garv answered the Jira first visit survey and turned on MCP exposure. Captured shot 06 on TRIAL-2 (two screenshots joined, scrollbar cropped) and confirmed the MCP setting read only.
+- Admin menu has moved: org admin now groups MCP under Connectors; the per app switch is on the site's Connected apps > View app details > Details tab, Tools section. JUDGE_SETUP.md updated with the real label.
+
 ## 10 Dec, full video render
 - Closed Chrome to free memory, rendered with one worker (2.2 GB free was enough), then mastered the audio to -14 LUFS and re-encoded at CRF 18 for a 109 MB file.
 

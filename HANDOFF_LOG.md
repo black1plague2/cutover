@@ -9,6 +9,12 @@
 - Open questions for Garv:
 - Branches / worktrees / last commit:
 
+## 2026-12-11 issue panel and MCP check
+- Done: after Garv answered the Jira survey, checked the Cutover issue panel live on TRIAL-2 (S02 not cleared for v2.0, lists 8 open tasks) and saved shot 06 (video/footage/06-issue.jpg, not wired in yet). Read only check in admin: Cutover Details tab shows "Expose tools to MCP-compatible apps: Enabled" (development install, version 2.7.0).
+- State of build: working, nothing changed on the site.
+- Next steps: wire shot 06 and paint out the plan cursor in one re render (waits on Garv's yes); an external MCP client call needs Garv's OAuth sign in; Fable audit before submit.
+- Branch: build/cutover.
+
 ## 2026-12-10 full video render
 - Done: rendered the full video and mastered it to -14.1 LUFS, true peak -1.35 dBTP (video/renders/cutover.mp4, 109 MB, not in git).
 - State of build: working, no app code changed.
