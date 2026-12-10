@@ -43,8 +43,8 @@ Study managers and clinical operations leads at research organisations, site net
 
 1. Install Cutover on your Atlassian site with the installation link and connect Confluence.
 2. Open a Jira project and click **Cutover** in the sidebar.
-3. Click **Load sample study** (a fictional trial with four sites), then **Publish sample amendment v2.0**.
-4. Review the changes and the plan, then click **Approve plan & create tasks**.
+3. Click **Load sample study** (a fictional trial with four sites), then **Publish sample v2.0**.
+4. Review the changes and the plan, then click **Approve plan**.
 5. Close a site's tasks and watch it turn **Cleared**. Ask the **Cutover Analyst** in Rovo chat which sites can run the new version.
 
 Full steps for judges: [docs/JUDGE_SETUP.md](docs/JUDGE_SETUP.md).

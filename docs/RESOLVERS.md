@@ -33,7 +33,7 @@ PlanItem = { id, amendmentId, siteId, gate, templateId, summary, description, ro
 SiteReadiness = { siteId, siteName, runningVersion, targetVersion, cleared, gates:{ethics,consent,training,systems:'n/a'|'open'|'done'},
                   openGates:string[], openCount, mixedVersionDays }
 ```
-`state` drives the screen: `empty` -> setup card (sample or link page); `tracking` -> study exists, no amendment yet (offer "Publish sample amendment" for sample studies, "Analyse latest" otherwise); `draft` -> plan review; `approved` -> matrix board.
+`state` drives the screen: `empty` -> setup card (sample or link page); `tracking` -> study exists, no amendment yet (offer "Publish sample v2.0" for sample studies and "Check for a new version" for any study); `draft` -> plan review; `approved` -> matrix board.
 
 ## Resolvers
 | Name | Payload | Returns |

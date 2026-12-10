@@ -40,12 +40,12 @@ Cutover turns the switch into tracked work inside Jira and Confluence:
 Cutover stores no participant data and is not a validated GxP system; it tracks operational readiness work.
 
 ### Highlights (3, each needs a screenshot)
-1. **Every change, sorted and explained.** Title: "Know exactly what changed". Screenshot: amendment review screen with the change list and rule chips.
+1. **Every change, sorted and explained.** Title: "Know exactly what changed". Screenshot: Changes tab with each change, its type and the plain rule sentence under it.
 2. **One board for every site.** Title: "See who is cleared". Screenshot: site by gate board with a cleared site and a blocked site.
 3. **Ask Rovo.** Title: "Ask in plain words". Screenshot: Rovo chat answering "which sites are still blocked for v2.0?".
 
 Extra screenshots: plan review before approval; issue panel visit flag; Confluence byline badge; playbook editor.
-Screenshot spec: 1840 x 900 px PNG recommended (check form). Taken from the live install on the dev site after deploy; none exist yet.
+Screenshot spec: 1840 x 900 px PNG recommended (check form). Take them from the live install after the 10 Dec UI round (new status words, approve bar above the tabs); none exist yet because Chrome capture fails under low RAM.
 
 ## Links
 | Field | Value |
