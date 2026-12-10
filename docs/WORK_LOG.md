@@ -1,5 +1,8 @@
 # Work log
 
+## 10 Dec, full video render
+- Closed Chrome to free memory, rendered with one worker (2.2 GB free was enough), then mastered the audio to -14 LUFS and re-encoded at CRF 18 for a 109 MB file.
+
 ## 10 Dec, video footage and Rovo fix
 - Captured Chrome stills for shots 01 to 05 and 07; joined the Confluence page top and its Schedule of Activities into one tall image; retuned all six camera moves; painted out two cursors.
 - Live Rovo check found the agent passing a guessed key ("CARDIA2"), which returned "No Cutover study is set up". Fixed in src/rovo/actions.js and the agent prompt; deployed.

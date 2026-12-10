@@ -1,5 +1,11 @@
 # Test log
 
+## 10 Dec, full video render
+- Render: 123.6 s, 1920x1080, 30 fps, exit 0.
+- Loudness after master: -14.12 LUFS, true peak -1.35 dBTP (target -14, under -1).
+- silencedetect (-40 dB, 0.5 s): no silent stretches.
+- Frames at 13 transition points and 5 post-cut points: shaders render, footage and captions show. One low finding: cursor in the plan shot near 50 s.
+
 ## 10 Dec, video footage and Rovo fix
 - `npx vitest run test/integration/rovo.test.js test/integration/rovo-acting.test.js`: 14 passed (unknown key test now expects the fallback).
 - Live: Rovo in Confluence answered with all 4 sites and 4 visits at risk after the deploy. Byline popup shows "v2.0, 0 of 4 sites cleared, Open Cutover board" (F27 verified).

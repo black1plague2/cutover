@@ -9,6 +9,14 @@
 - Open questions for Garv:
 - Branches / worktrees / last commit:
 
+## 2026-12-10 full video render
+- Done: rendered the full video and mastered it to -14.1 LUFS, true peak -1.35 dBTP (video/renders/cutover.mp4, 109 MB, not in git).
+- State of build: working, no app code changed.
+- Tests: render checks in TEST_LOG.
+- Next steps: paint the cursor out of footage/04-plan.jpg at the next render; Marketplace listing images; Fable checkpoint audit before submit.
+- Open questions for Garv: Jira first visit survey (shot 06), external MCP toggle.
+- Branch: build/cutover.
+
 ## 2026-12-10 video footage and Rovo fix
 - Done: captured real app stills in Chrome for video shots 01 to 05 and 07, retuned the camera moves; fixed Rovo answering "No Cutover study is set up" when the model guessed a project key from the page name (falls back to the latest study, prompt says leave the key empty).
 - State of build: working, Rovo fix deployed to development and checked live (lists 4 sites and 4 visits at risk). Sample study was reset and approved again, so 32 new tasks exist in TRIAL and the protocol page now has a suffix in its title.
