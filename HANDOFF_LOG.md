@@ -9,6 +9,9 @@
 - Open questions for Garv:
 - Branches / worktrees / last commit:
 
+## 2026-12-11 deck, iteration 2
+- Slides 09 and 10 regenerated; deck rebuilt. Audit: 0 high, 0 medium, 6 low accepted (audits/deck-iter-1.md). Deck is done unless production screenshots replace the Dev tagged ones.
+
 ## 2026-12-11 deck, direction B
 - Garv picked B (cut paper) and generated the 10 slides in ChatGPT from deck/prompts/B/CHAT_PROMPTS.md. Saved to deck/slides/, built deck/Cutover.pptx and deck/Cutover.pdf.
 - Audit audits/deck-iter-1.md: 0 high, 2 medium (robot icon on slide 09; unmeasured 'Fewer deviations' on slide 10), 6 low. Waiting on Garv for D1 and D2.
