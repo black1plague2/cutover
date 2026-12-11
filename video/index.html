@@ -170,7 +170,7 @@
       <div class="viewport"><div class="cam" id="plan-cam"><img src="footage/04-plan.jpg" alt="" /></div></div>
     </div>
     <div class="callout" id="plan-c1" style="left:110px; top:70px;"><span class="mono green" id="plan-count">0</span> Jira tasks</div>
-    <div class="callout warn" id="plan-c2" style="right:110px; bottom:110px;">Created <span class="mh"><span class="mh-bar" id="plan-hl"></span><span class="mh-text">only after a person approves</span></span></div>
+    <div class="callout warn" id="plan-c2" style="right:110px; top:70px;">Created <span class="mh"><span class="mh-bar" id="plan-hl"></span><span class="mh-text">only after a person approves</span></span></div>
   </div>
 
   <!-- 7. FLOW -->
@@ -197,10 +197,8 @@
       <div class="bar"><i></i><i></i><i></i><div class="url">Cutover · Readiness board</div></div>
       <div class="viewport"><div class="cam" id="board-cam"><img src="footage/05-board.jpg" alt="" /></div></div>
     </div>
-    <div class="card" id="board-card" style="right:90px; bottom:210px;">
-      <div class="flag">Cutover gate</div>
-      <div class="who">TRIAL-2 · Visit 3 at S02 Madrid</div>
-      Site S02 is not cleared for protocol <span class="mh"><span class="mh-text">v2.0</span><span class="mh-ring amber" id="board-ring"></span></span>. Open: ethics, consent, training, systems.
+    <div class="card" id="board-card" style="right:90px; bottom:180px; width:430px; height:656px; padding:0; overflow:hidden;">
+      <img id="board-issue" src="footage/06-issue.jpg" alt="" style="display:block; width:100%; height:100%; object-fit:cover; transform-origin:50% 20%;" />
     </div>
     <div class="callout warn" id="board-c1" style="left:110px; top:70px;">The gate follows the work</div>
   </div>
@@ -423,7 +421,7 @@
   pop("#board-c1", t + 2.0 * k, "power3.out");
   tl.from("#board-card", { y: 220, rotation: 4, opacity: 0, duration: 0.8, ease: "expo.out" }, t + 12.5 * k);
   tl.to("#board-card", { x: -40, y: -20, duration: 8.5, ease: "none" }, t + 13.3 * k);     // near layer
-  ring("board-ring", t + 14.4 * k);
+  tl.fromTo("#board-issue", { scale: 1 }, { scale: 1.08, duration: 8.5, ease: "sine.inOut" }, t + 13.3 * k);   // slow push in on the issue panel
 
   // ---------- 9. clear ----------
   t = S.clear; k = K.clear;

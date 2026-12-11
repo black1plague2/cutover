@@ -1,5 +1,10 @@
 # Work log
 
+## 11 Dec, video re-render
+- Put the real issue panel screenshot into the board scene in place of the made up card, with a slow push in.
+- Painted out the mouse pointers (plan and changes shots) and every scrollbar in the footage; moved the plan callout off the captions.
+- Three renders with one worker, each mastered to -14 LUFS and checked frame by frame.
+
 ## 11 Dec, issue panel and MCP check
 - Garv answered the Jira first visit survey and turned on MCP exposure. Captured shot 06 on TRIAL-2 (two screenshots joined, scrollbar cropped) and confirmed the MCP setting read only.
 - Admin menu has moved: org admin now groups MCP under Connectors; the per app switch is on the site's Connected apps > View app details > Details tab, Tools section. JUDGE_SETUP.md updated with the real label.

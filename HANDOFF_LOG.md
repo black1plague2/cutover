@@ -9,6 +9,13 @@
 - Open questions for Garv:
 - Branches / worktrees / last commit:
 
+## 2026-12-11 video re-render (shot 06, no pointers or scrollbars)
+- Done: real issue screenshot (footage/06-issue.jpg) replaces the made up gate card in the board scene, with a slow push in. Pointers painted out of 03-changes and 04-plan; browser scrollbars painted out of every Chrome still; the inner Confluence scrollbar painted out of 07-rovo. The plan callout moved to the top right so it no longer sits on the captions.
+- Video audit (Opus, 3 renders, cap 3): render 3 of 3: 123.6 s (2:03.6), -14.1 LUFS, true peak -1.4 dBFS, no silence over 0.5 s at -40 dB, 109 MB; shot 06 lands at about 80.7 s on "flagged right on the Jira issue"; no browser or inner scrollbars and no pointers in the plan or changes shots. One low finding left: a mouse pointer over the Rovo text box near 99 s. It is now painted out of footage/07-rovo.jpg, but the cap is reached, so it shows in this render until Garv approves a 4th render.
+- Files: video/renders/cutover.mp4 (master), video/renders/cutover-preview.mp4 (720p for phone); both kept out of git.
+- Next steps: Marketplace listing images, F28 (NVDA), Fable checkpoint audit before submit.
+- Branch: build/cutover.
+
 ## 2026-12-11 issue panel and MCP check
 - Done: after Garv answered the Jira survey, checked the Cutover issue panel live on TRIAL-2 (S02 not cleared for v2.0, lists 8 open tasks) and saved shot 06 (video/footage/06-issue.jpg, not wired in yet). Read only check in admin: Cutover Details tab shows "Expose tools to MCP-compatible apps: Enabled" (development install, version 2.7.0).
 - State of build: working, nothing changed on the site.
