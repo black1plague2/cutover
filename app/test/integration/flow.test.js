@@ -121,7 +121,9 @@ describe('approve -> queue -> consumer -> readiness', () => {
     await call('publishSampleAmendment');
     const approved = await call('approvePlan');
     expect(approved.state).toBe('approved');
-    expect(approved.amendment).toMatchObject({ approvedBy: 'acct-1' });
+    // No personal data is stored: the approver's account ID is checked but not kept.
+    expect(approved.amendment.approvedBy).toBeUndefined();
+    expect(approved.amendment.approvedAt).toBeTruthy();
     expect(approved.queued).toBe(32);
     expect(world.queue).toHaveLength(7);
     expect(world.queue.every((e) => e.body.itemIds.length <= 5)).toBe(true);

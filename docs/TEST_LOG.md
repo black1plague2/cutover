@@ -1,5 +1,9 @@
 # Test log
 
+## 11 Dec, sharing
+- npx vitest run: 133 passed after removing the stored approver ID (flow test now asserts approvedBy is absent). aforge deploy -e production: 2.1.0, Runs on Atlassian eligible.
+- Console reload shows Sharing with anyone and an installation link. Install on a second site: not run yet.
+
 ## 11 Dec, submission prep
 - Facts: 4 of 4 Tufts figures found word for word in the abstract (Europe PMC REST record). ACRP Aug 2026 page read: 3.3, 87% (WCG MAGI 2025) and $1 million found; 76%, 260 and 215 not in it.
 - Listing images: 6 files, each 1840x900, Rovo image checked by eye.

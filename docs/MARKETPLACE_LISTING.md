@@ -7,7 +7,8 @@ Field limits change; check each one against the form when you paste.
 1. A Marketplace partner (vendor) profile: https://marketplace.atlassian.com/manage/vendors/create . This accepts the Marketplace partner agreement, so it is your call.
 2. The app must be deployed to **production** (`aforge deploy -e production`) and distribution set to sharing on in the developer console before a listing can link to it. Status 11 Dec: production was last deployed 9 Dec, before the 10 Dec UI round, so it needed a fresh production deploy. Done 11 Dec (version 2.0.0).
 3. Open risk: `rovo:mcp` is a Preview module. If the listing review rejects Preview modules, the fallback is a second listing build without the `rovo:mcp` block (the Rovo agent and actions stay). Decide when we see the review result.
-4. Bonus rule (BRIEF.md): the listing only has to be *submitted*; the Devpost form takes the listing link or the review ticket link. Submit early, review takes days.
+4. **Clash with the install link (seen in the developer console, 11 Dec):** once an app is submitted for a Marketplace listing (or has a licence in its manifest) it can no longer be shared by installation link. The judges need the link, so a listing would have to be a separate copy of the app (new app id, same code), listed under its own name. Decide before submitting a listing.
+5. Bonus rule (BRIEF.md): the listing only has to be *submitted*; the Devpost form takes the listing link or the review ticket link. Submit early, review takes days.
 
 ## Core fields
 
@@ -66,7 +67,7 @@ Screenshot spec: all six are 1840 x 900 PNG, made 11 Dec from the real app foota
 | Does the app store data outside Atlassian? | No. All data is in Forge hosted storage (Key Value Store). |
 | Does the app send data to external services (egress)? | No. The manifest declares no external fetch or remotes. |
 | Does the app use outside AI or LLMs? | No. The Rovo agent runs on Atlassian Rovo; the diff and classification are deterministic code. |
-| Personal data processed | Atlassian account IDs only as returned by Jira (issue assignee / reporter fields read in place). No participant or health data is requested or stored. |
+| Personal data processed | None stored. Atlassian account IDs are only read in place from Jira (permission checks, issue fields); since 2.1.0 (11 Dec) the approver's account ID is checked but not saved. No participant or health data is requested or stored. |
 | What end user data is stored | Study setup (page id, project key, site list), the computed amendment diff, the plan items and their Jira issue keys, the editable playbook. |
 | Data residency | Forge hosted storage only, no egress. Atlassian marked this version eligible for Runs on Atlassian (deploy, 9 Dec). Confirm the residency answer in the form before submitting. |
 | Data retention / deletion | Data is removed when the app is uninstalled (Forge storage). Users can also clear a study with "Reset study" in the app. |

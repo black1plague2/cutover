@@ -9,6 +9,12 @@
 - Open questions for Garv:
 - Branches / worktrees / last commit:
 
+## 2026-12-11 sharing turned on
+- Garv chose to stop storing the approver's account ID so the personal data answer is a true No: src/resolvers/index.js no longer saves approvedBy (the ID is still checked); test updated; 133 tests pass; deployed to production as 2.1.0. Development still runs the older build.
+- Developer console, Distribution: Sharing with anyone; Company 'Independent developer'; support = GitHub issues; privacy = docs/PRIVACY.md on GitHub; personal data No. Installation link generated; Garv copies it (the browser tool hides its query string).
+- Console warning: a Marketplace submission disables the install link; noted in docs/MARKETPLACE_LISTING.md.
+- Next: Garv pastes the link, then install it on a second site he provides.
+
 ## 2026-12-11 deck, iteration 2
 - Slides 09 and 10 regenerated; deck rebuilt. Audit: 0 high, 0 medium, 6 low accepted (audits/deck-iter-1.md). Deck is done unless production screenshots replace the Dev tagged ones.
 

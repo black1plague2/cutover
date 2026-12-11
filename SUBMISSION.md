@@ -8,7 +8,7 @@ The exact Devpost form fields are not public (BRIEF.md); the sections below foll
 - **Tagline (12 words):** See which clinical trial sites are cleared to run the new protocol version.
 - **Category:** Apps for Specialized Industries
 - **Bonus prizes:** Best Agents (Rovo) first; also qualifies for Best app with Atlassian MCP. Best Marketplace app only if Garv submits the listing (docs/MARKETPLACE_LISTING.md). One bonus can win, so the write ups for all that apply are below.
-- **Installation link:** TO FILL (Forge distribution share link, from the production environment)
+- **Installation link:** TO FILL. Sharing is on (Sharing with anyone, 11 Dec). Garv copies the link from the developer console, Distribution, Installation link, Copy icon (the browser tool cannot read it).
 - **Demo video:** TO FILL (YouTube, public, 2:03; upload only after Garv's yes)
 - **Repo:** https://github.com/black1plague2/cutover (check it is public before pasting)
 - **Marketplace listing or review ticket:** TO FILL, only if the listing is submitted
@@ -82,7 +82,7 @@ If tasks still say "Creating tasks", click Refresh status after a few seconds. F
 - [x] Built on Forge: manifest.yml + Forge modules (above)
 - [x] Integrates Jira, Confluence and Rovo
 - [x] Created after 27 Oct 2026 (repo history starts 8 Dec)
-- [ ] Installation link created via "start sharing your app" (distribution) and tested on a second site or account: production deployed 11 Dec (2.0.0); still needs sharing turned on in the developer console and a second site (Garv)
+- [ ] Installation link created via "start sharing your app" (distribution) and tested on a second site or account: production deployed 11 Dec (2.1.0) and sharing turned on; still needs in the developer console and a second site (Garv)
 - [ ] Runs consistently; behaves exactly as shown in the video and description: recheck on the second site
 - [x] Judge instructions cover every configuration step and integration
 - [~] Video under 5:00 (2:03), shows the real app inside Jira and Confluence, calls out Forge and the bonus features; public YouTube upload waits for Garv's yes
