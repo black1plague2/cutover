@@ -99,3 +99,16 @@ If tasks still say "Creating tasks", click Refresh status after a few seconds. F
 - Final smoke test (fresh install from the link on a clean site): pass on 11 Dec for steps 1 to 5; Rovo (step 6) not available on that plain site, checked on the Codegeist site instead
 - Approved by Garv: no
 - Confirmation URL:
+
+## Devpost draft status (11 Dec, filled in Chrome)
+Draft: https://devpost.com/submit-to/31572-codegeist-2026-build-with-context-ship-with-confidence/manage/submissions/1345428-cutover/project-overview
+- Done: name, pitch, thumbnail (deck/thumbnail-3x2.jpg), story (deck/devpost-story.md), built with tags, repo link, 10 gallery slides, submitter type Individual, country India, Canada N/A, organization N/A, start date 8 Dec 2026, New, install link (pasted from the console), testing steps, app id, tech requirement, category Specialized Industries, why this track, bonus Best Agents (Rovo), Forge experience, AI tools, skills "A lot", likely to use again "Very likely".
+- Garv's to do: upload the video to YouTube as Public and paste the URL in Project details; tick the three eligibility declarations in Additional info; review the two opinion answers; then the final Submit (terms checkbox).
+
+## YouTube upload text
+- File: video/renders/cutover.mp4 (2:03, 1080p)
+- Title: Cutover: see which clinical trial sites are cleared for the new protocol (Codegeist 2026)
+- Description:
+  Cutover is an Atlassian Forge app for clinical trial teams. When a protocol changes, it compares the Confluence protocol page clause by clause, proposes per site tasks in Jira, shows which sites are cleared on a readiness board, flags visits at sites that are not cleared, and answers in Rovo chat. Built for Codegeist 2026. All data shown is a fictional sample.
+  Code: https://github.com/black1plague2/cutover
+- Visibility: Public (Devpost does not accept unlisted). Not made for kids.

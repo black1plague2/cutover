@@ -1,0 +1,59 @@
+## Inspiration
+When a clinical trial protocol changes, every site has to switch to the new version, and they never switch on the same day. Sites work under different protocol versions for 215 days on average (Tufts CSDD, 2024). In that gap some sites follow the old rules and some follow the new ones, and that is where trial mistakes come from. Most teams still track the switch in spreadsheets and PDF checklists.
+
+## What it does
+Cutover turns a protocol amendment into tracked work inside Jira and Confluence.
+* The team edits the protocol page in Confluence. Cutover compares the two versions clause by clause and cell by cell in the Schedule of Activities, so a small edit deep in a long page still shows up.
+* Each change is sorted into a kind (eligibility, visit schedule, procedure, safety reporting, consent, administrative) with the rule that sorted it shown next to it. A person can override it.
+* From an editable playbook, Cutover proposes the tasks each site needs. Nothing is created until a person clicks Approve plan; then the tasks appear in Jira.
+* Every site has four gates: ethics approval, consent, training and systems. The readiness board shows which sites are cleared and how long sites have been on mixed versions.
+* The gate follows the work: a visit issue booked at a site that is not cleared shows a warning on the Jira issue itself, and the Confluence page shows the amendment status in its byline.
+* Ask the Cutover Analyst agent in Rovo "which sites can run the new version today?" and it answers from the same records as the board, with the open gates and Jira links.
+
+## Who it is for
+Study managers and clinical operations leads at research organisations, site networks and hospital trial units that already plan their work in Jira. The official protocol stays in the team's document system; Cutover works from the team's working copy in Confluence.
+
+## How we built it
+Cutover is one Forge app on the Node.js runtime with no outside servers and no outside AI. The comparison and the sorting are plain code with tests (133 tests), so the same input always gives the same answer. Records live in Forge storage. Jira tasks are created through a Forge queue in batches and are safe to retry. A Confluence page update trigger picks up a new protocol version within seconds, a Jira issue trigger and a daily scheduled trigger keep the gates current, and the board, issue panel and byline are UI Kit screens.
+
+## Challenges
+Reading a long protocol table cell by cell without false alarms; keeping chat and board in step (both now read the same stored records); and making every write action check the user's Jira permission first.
+
+## What we are proud of
+A person stays in control at every step, the app explains every decision it makes, and everything stays inside Atlassian. No participant data is ever stored.
+
+## What is next
+More gate types per country, a link to the team's document system for the signed protocol, and Teamwork Graph links between amendments, sites and people.
+
+## How it meets the Forge requirement
+Cutover is built entirely on Atlassian Forge (manifest.yml in the repo, Node.js runtime) and integrates Jira, Confluence and Rovo. Forge modules used:
+* jira:projectPage: the Cutover board (changes, plan, playbook, site readiness).
+* jira:issuePanel: the protocol change on a task, or the warning on a visit at an uncleared site.
+* confluence:contentBylineItem: protocol version and amendment status on the page.
+* trigger: Confluence page updated, Jira issue created and updated.
+* consumer (Forge queue): creates the Jira tasks in batches.
+* scheduledTrigger: a daily readiness sync.
+* rovo:agent: the Cutover Analyst, with seven action modules.
+* rovo:mcp: six read only tools on the Atlassian MCP server.
+
+Data is kept in Forge storage only. The app declares no egress and calls no outside service.
+
+## Bonus prizes
+
+### Best Agents (Rovo)
+The Cutover Analyst is a rovo:agent with seven action modules: list protocol changes, get site readiness, list open gates, explain a change, propose a plan, list visits at risk, and post a reminder on an overdue Cutover task. Six actions only read. The reminder is the one action that writes: it runs as the user, only after Rovo asks them to confirm, and only for users who can create issues in the project. Every answer comes from the same stored records as the board, so chat and screen never disagree, and the agent cites Jira keys so the answer can be checked. The actions are ordinary rovo:action modules, so other Rovo agents in Studio can call them as tools too.
+
+### Best app with Atlassian MCP
+Cutover ships a rovo:mcp module that puts six read only tools on the Atlassian MCP server: what changed, site readiness, open gates, explain a change, propose a plan and visits at risk. A team's own AI client (for example Claude or a custom agent) can ask the same questions as the Rovo agent, with the user's own Jira permissions applied. The write action is deliberately left out of MCP. An open source skill file (docs/skill.md in the repo) tells a third party agent what each tool does and when to call it.
+
+
+## Try it (judge setup)
+Everything uses fictional sample data. You need an Atlassian Cloud site with Jira and Confluence (the Codegeist sites from `forge site provision` have both, plus Rovo) and site admin rights.
+1. Install Cutover with the installation link given in this submission. Choose your site, install into Jira, then click Connect Confluence when asked.
+2. Open any Jira project you can create issues in and click Cutover in the project sidebar.
+3. Click Load sample study and pick a Confluence space. This creates a fictional protocol page (v1.0), 4 trial sites and 5 visit issues.
+4. Click Publish sample v2.0. (Or edit the protocol page in Confluence yourself and publish; Cutover picks it up within a few seconds.) Review the 6 changes and the plan, then click Approve plan and confirm.
+5. Open a Visit issue for site S02 (for example "Visit 3 at S02 Madrid"). If the Cutover panel is not shown, open the issue's app menu next to the title and choose Cutover once. The panel shows the site is not cleared and which gates are open. Move all of site S01's Cutover tasks to Done and click Refresh status: S01 turns Cleared and the heading reads "1 of 4 sites cleared for v2.0".
+6. Rovo: open Rovo chat, choose the Cutover Analyst agent and ask "Which sites can run the new protocol version today?"
+7. MCP (optional): an admin opens Atlassian Administration, Apps, Sites, your site, Connected apps, View app details on Cutover, and turns on "Expose tools to MCP compatible apps". Then add https://mcp.atlassian.com/forge/78bc51df-bb65-4b8a-a15e-f758dc32d91a as a remote MCP server in your client and sign in. docs/skill.md explains the tools.
+If tasks still say "Creating tasks", click Refresh status after a few seconds. Full guide: docs/JUDGE_SETUP.md in the repo.
