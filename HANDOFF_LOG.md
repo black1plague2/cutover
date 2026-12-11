@@ -9,6 +9,10 @@
 - Open questions for Garv:
 - Branches / worktrees / last commit:
 
+## 2026-12-11 install link test passed
+- Share link installed on a new site under a second account (Brave). Judge steps 1 to 5 pass on production 2.1.0; Rovo not on that site. Details in docs/TEST_LOG.md. Judge guide now says to add the issue panel once from the app menu.
+- Open (low): 'Some tasks are not in Jira yet' shows briefly while the queue is still working.
+
 ## 2026-12-11 sharing turned on
 - Garv chose to stop storing the approver's account ID so the personal data answer is a true No: src/resolvers/index.js no longer saves approvedBy (the ID is still checked); test updated; 133 tests pass; deployed to production as 2.1.0. Development still runs the older build.
 - Developer console, Distribution: Sharing with anyone; Company 'Independent developer'; support = GitHub issues; privacy = docs/PRIVACY.md on GitHub; personal data No. Installation link generated; Garv copies it (the browser tool hides its query string).

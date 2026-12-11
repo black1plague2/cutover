@@ -1,5 +1,11 @@
 # Test log
 
+## 11 Dec, install link test on a second site
+- Second account and new site (Garv created both; Brave). Installed Cutover from the share link (production 2.1.0); Confluence connected without an extra step.
+- Judge steps: Load sample study ok (page, 4 sites, 5 visits). Publish sample v2.0: 6 changes, 32 tasks, 4 sites. Approve plan: 32 issues created (KAN-6 to KAN-37) in about a minute. Visit 3 at S02: gate comment and the Cutover panel (no Dev tag) listing the 8 open S02 tasks. S01's 8 tasks to Done, Refresh status: S01 Cleared, running v2.0, heading '1 of 4 sites cleared for v2.0'. PASS.
+- Rovo: no Rovo on this plain site; not tested here (verified on one-atlas-vacv earlier).
+- Findings (low): (1) while the queue finished, the board showed 'Some tasks are not in Jira yet' with Try again at 27 of 32; it cleared on its own. Consider softer wording while tasks are still queued. (2) On a fresh site the issue panel must be added once from the issue's app menu; judge guide updated.
+
 ## 11 Dec, sharing
 - npx vitest run: 133 passed after removing the stored approver ID (flow test now asserts approvedBy is absent). aforge deploy -e production: 2.1.0, Runs on Atlassian eligible.
 - Console reload shows Sharing with anyone and an installation link. Install on a second site: not run yet.

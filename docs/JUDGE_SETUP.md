@@ -11,7 +11,7 @@ Everything uses fictional sample data. No participant data is ever stored.
 2. **Pick a Jira project** for the study (any company-managed or team-managed project you can create issues in), open it and click **Cutover** in the project sidebar.
 3. Click **Load sample study** and pick a Confluence space. This creates a fictional protocol page (v1.0), 4 trial sites and 5 visit issues in the project.
 4. Click **Publish sample v2.0**. (Or open the protocol page in Confluence, change the Schedule of Activities table or any criterion yourself, and publish. Cutover picks it up within a few seconds.) Review the 6 changes and the plan, then click **Approve plan** and confirm.
-5. Open any **Visit** issue for site S02: the Cutover panel shows that the site isn't cleared and which gates are open. Move all of site S01's Cutover tasks to Done and click **Refresh status**: S01 turns **Cleared** and the heading reads "1 of 4 sites cleared for v2.0".
+5. Open any **Visit** issue for site S02 (for example "Visit 3 at S02 Madrid"). If the Cutover panel is not shown yet, open the issue's app menu (the apps icon or ⋯ next to the title) and choose **Cutover** once. The panel shows that the site isn't cleared and which gates are open. Move all of site S01's Cutover tasks to Done and click **Refresh status**: S01 turns **Cleared** and the heading reads "1 of 4 sites cleared for v2.0".
 6. **Rovo** (optional): open Rovo chat, choose the **Cutover Analyst** agent and ask "Which sites can run the new protocol version today?"
 
 ## Optional: MCP from an external AI client

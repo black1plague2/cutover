@@ -73,7 +73,7 @@ Everything uses fictional sample data. You need an Atlassian Cloud site with Jir
 2. Open any Jira project you can create issues in and click Cutover in the project sidebar.
 3. Click Load sample study and pick a Confluence space. This creates a fictional protocol page (v1.0), 4 trial sites and 5 visit issues.
 4. Click Publish sample v2.0. (Or edit the protocol page in Confluence yourself and publish; Cutover picks it up within a few seconds.) Review the 6 changes and the plan, then click Approve plan and confirm.
-5. Open a Visit issue for site S02: the Cutover panel shows the site is not cleared and which gates are open. Move all of site S01's Cutover tasks to Done and click Refresh status: S01 turns Cleared and the heading reads "1 of 4 sites cleared for v2.0".
+5. Open a Visit issue for site S02 (for example "Visit 3 at S02 Madrid"). If the Cutover panel is not shown, open the issue's app menu next to the title and choose Cutover once. The panel shows the site is not cleared and which gates are open. Move all of site S01's Cutover tasks to Done and click Refresh status: S01 turns Cleared and the heading reads "1 of 4 sites cleared for v2.0".
 6. Rovo: open Rovo chat, choose the Cutover Analyst agent and ask "Which sites can run the new protocol version today?"
 7. MCP (optional): an admin opens Atlassian Administration, Apps, Sites, your site, Connected apps, View app details on Cutover, and turns on "Expose tools to MCP compatible apps". Then add https://mcp.atlassian.com/forge/<app-id> as a remote MCP server in your client and sign in. docs/skill.md explains the tools.
 If tasks still say "Creating tasks", click Refresh status after a few seconds. Full guide: docs/JUDGE_SETUP.md in the repo.
@@ -82,7 +82,7 @@ If tasks still say "Creating tasks", click Refresh status after a few seconds. F
 - [x] Built on Forge: manifest.yml + Forge modules (above)
 - [x] Integrates Jira, Confluence and Rovo
 - [x] Created after 27 Oct 2026 (repo history starts 8 Dec)
-- [ ] Installation link created via "start sharing your app" (distribution) and tested on a second site or account: production deployed 11 Dec (2.1.0) and sharing turned on; still needs in the developer console and a second site (Garv)
+- [x] Installation link created via "start sharing your app" (distribution) and tested on a second site or account: 11 Dec, production 2.1.0, installed from the link on a new site under a second account; judge steps 1 to 5 passed (see docs/TEST_LOG.md). Earlier note: in the developer console and a second site (Garv)
 - [ ] Runs consistently; behaves exactly as shown in the video and description: recheck on the second site
 - [x] Judge instructions cover every configuration step and integration
 - [~] Video under 5:00 (2:03), shows the real app inside Jira and Confluence, calls out Forge and the bonus features; public YouTube upload waits for Garv's yes
@@ -96,6 +96,6 @@ If tasks still say "Creating tasks", click Refresh status after a few seconds. F
 - [x] Figures quoted are checked (docs/FACTS.md)
 
 ## Final checks
-- Final smoke test (fresh install from the link on a clean site): not run yet
+- Final smoke test (fresh install from the link on a clean site): pass on 11 Dec for steps 1 to 5; Rovo (step 6) not available on that plain site, checked on the Codegeist site instead
 - Approved by Garv: no
 - Confirmation URL:
