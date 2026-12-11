@@ -80,3 +80,5 @@
 - code-review (high): 6 findings, all fixed. Security audit: 1 high (browse-only users could trigger app writes) + 1 medium (byline info leak), fixed.
 - Forge CLI 16.1.0 installed privately as `aforge` with its own Node 22; lane 2 set Forge CLI usage analytics to off (privacy default, needed for non-interactive runs).
 - Next session: after Garv logs in: `cd app; aforge register` (fills app id), `aforge deploy`, `aforge install --demo-site`, then live verification with screenshots.
+
+- 11 Dec 2026: Cutover submitted to Codegeist 2026 (https://devpost.com/software/cutover-wag4vp), video https://youtu.be/JSvUSONq9FM public. Edits allowed until 22 Dec 12:00 PT. See RESULT.md.

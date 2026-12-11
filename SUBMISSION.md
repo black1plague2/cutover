@@ -113,3 +113,4 @@ Draft: https://devpost.com/submit-to/31572-codegeist-2026-build-with-context-shi
   Code: https://github.com/black1plague2/cutover
 - Visibility: Public (Devpost does not accept unlisted). Not made for kids.
 - 11 Dec: video published public at https://youtu.be/JSvUSONq9FM (Garv's yes), YouTube checks found no issues; video URL and Garv's three declarations saved on Devpost. Devpost shows 4/5; only the final Submit (terms checkbox) is left, waiting on Garv's yes.
+- 11 Dec: SUBMITTED on Devpost with Garv's yes. Confirmation: https://devpost.com/software/cutover-wag4vp
