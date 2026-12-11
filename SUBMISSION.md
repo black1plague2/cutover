@@ -112,3 +112,4 @@ Draft: https://devpost.com/submit-to/31572-codegeist-2026-build-with-context-shi
   Cutover is an Atlassian Forge app for clinical trial teams. When a protocol changes, it compares the Confluence protocol page clause by clause, proposes per site tasks in Jira, shows which sites are cleared on a readiness board, flags visits at sites that are not cleared, and answers in Rovo chat. Built for Codegeist 2026. All data shown is a fictional sample.
   Code: https://github.com/black1plague2/cutover
 - Visibility: Public (Devpost does not accept unlisted). Not made for kids.
+- 11 Dec: video published public at https://youtu.be/JSvUSONq9FM (Garv's yes), YouTube checks found no issues; video URL and Garv's three declarations saved on Devpost. Devpost shows 4/5; only the final Submit (terms checkbox) is left, waiting on Garv's yes.
