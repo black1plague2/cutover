@@ -3,7 +3,7 @@
 ## 11 Dec, submission prep
 - Facts: 4 of 4 Tufts figures found word for word in the abstract (Europe PMC REST record). ACRP Aug 2026 page read: 3.3, 87% (WCG MAGI 2025) and $1 million found; 76%, 260 and 215 not in it.
 - Listing images: 6 files, each 1840x900, Rovo image checked by eye.
-- aforge: logged in; production last deployed 9 Dec; one install (development, one-atlas-vacv). Install link test not run.
+- aforge: logged in; production last deployed 9 Dec; one install (development, one-atlas-vacv). Production deploy 11 Dec after `npx vitest run` (133 passed): deployed, version 2.0.0, Runs on Atlassian eligible. Install link test not run.
 
 ## 11 Dec, render 4
 - 123.6 s, -14.1 LUFS, true peak -1.4 dBFS, silencedetect 0 gaps. Rovo frames 97 to 103 s: no pointer, no scrollbar. Preview 7.6 MB.

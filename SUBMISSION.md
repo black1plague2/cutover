@@ -82,7 +82,7 @@ If tasks still say "Creating tasks", click Refresh status after a few seconds. F
 - [x] Built on Forge: manifest.yml + Forge modules (above)
 - [x] Integrates Jira, Confluence and Rovo
 - [x] Created after 27 Oct 2026 (repo history starts 8 Dec)
-- [ ] Installation link created via "start sharing your app" (distribution) and tested on a second site or account: blocked, needs a fresh production deploy, sharing turned on in the developer console and a second site (Garv)
+- [ ] Installation link created via "start sharing your app" (distribution) and tested on a second site or account: production deployed 11 Dec (2.0.0); still needs sharing turned on in the developer console and a second site (Garv)
 - [ ] Runs consistently; behaves exactly as shown in the video and description: recheck on the second site
 - [x] Judge instructions cover every configuration step and integration
 - [~] Video under 5:00 (2:03), shows the real app inside Jira and Confluence, calls out Forge and the bonus features; public YouTube upload waits for Garv's yes

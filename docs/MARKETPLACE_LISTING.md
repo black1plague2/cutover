@@ -5,7 +5,7 @@ Field limits change; check each one against the form when you paste.
 
 ## Before the form (Garv only)
 1. A Marketplace partner (vendor) profile: https://marketplace.atlassian.com/manage/vendors/create . This accepts the Marketplace partner agreement, so it is your call.
-2. The app must be deployed to **production** (`aforge deploy -e production`) and distribution set to sharing on in the developer console before a listing can link to it. Status 11 Dec: production was last deployed 9 Dec, before the 10 Dec UI round, so it needs a fresh production deploy first.
+2. The app must be deployed to **production** (`aforge deploy -e production`) and distribution set to sharing on in the developer console before a listing can link to it. Status 11 Dec: production was last deployed 9 Dec, before the 10 Dec UI round, so it needed a fresh production deploy. Done 11 Dec (version 2.0.0).
 3. Open risk: `rovo:mcp` is a Preview module. If the listing review rejects Preview modules, the fallback is a second listing build without the `rovo:mcp` block (the Rovo agent and actions stay). Decide when we see the review result.
 4. Bonus rule (BRIEF.md): the listing only has to be *submitted*; the Devpost form takes the listing link or the review ticket link. Submit early, review takes days.
 

@@ -13,7 +13,7 @@
 - Facts: the four Tufts CSDD 2024 figures (76%, 3.3 amendments, 260 days, 215 days) are confirmed word for word in the paper's abstract (Europe PMC, PMID 38438658; full text paywalled). docs/FACTS.md lists what may be quoted; slide 2 now uses 215 days with its citation. The $1 million, $141k/$535k and 89 day figures stay out.
 - Marketplace: six 1840x900 listing screenshots in docs/listing/ from the real footage; highlight text and image names filled in docs/MARKETPLACE_LISTING.md.
 - Devpost: SUBMISSION.md is ready to paste (story, tech requirement, Rovo and MCP bonus write ups, judge steps, checklist). Three links left: installation link, YouTube, listing.
-- Install link test: not done. Production runs the 9 Dec build (before the UI round). The production deploy was refused by the session's permission check, so Garv runs it or allows it. Then turn on sharing in the developer console (sign in), and install on a second site (Garv creates it).
+- Install link test: production deployed 11 Dec with Garv's OK (version 2.0.0, 133 tests pass, eligible for Runs on Atlassian). Still to do: turn on sharing in the developer console (sign in), and install on a second site (Garv creates it).
 - Open for Garv: production deploy, sharing link, second site, video OK, YouTube yes, deck look, submit yes.
 
 ## 2026-12-11 render 4 and deck prep
