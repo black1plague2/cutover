@@ -1,0 +1,17 @@
+Use your built in image generation tool to make ONE slide image. Do not write code, HTML, SVG or scripts to draw it. If you have no image generation tool, reply NO_IMAGE_TOOL and stop; do not draw it with code.
+Save the image as deck/slides/01-cover-B.png and do not create or change any other file.
+
+Canvas: landscape 16:9, 2048x1152 (or 1920x1080). Full bleed poster slide, no outer margin or border, no slide number.
+
+Direction B, "Cut paper sites": a tidy, tactile paper model of a clinical trial network; warm but professional.
+Palette: sand #EDE6D6 background; navy #1D2B44 for text; sage #8FB59A and deep green #2F7D57 for cleared; muted amber #D9A441 for not cleared; pale blue #DCE6F0 for depth. Flat matte colours only.
+Type: bold geometric sans headline (like Montserrat 700); plain sans body; mono for site codes and versions.
+Illustration: flat matte cut paper layers with small soft drop shadows, no gloss and no gradients. Screenshots are mounted as paper cards with a thin white border, lifted slightly from the page. Plenty of empty sand.
+
+Slide: cover.
+Layout: headline "Cutover" top left in bold sans, large. Under it the line "See which trial sites are cleared to run the new protocol version." Footer small at bottom left: "Built on Atlassian Forge · Codegeist 2026".
+Right half: the attached screenshot (the real Cutover readiness board in Jira) mounted as a paper card. In front of its lower edge, a row of four small cut paper buildings labelled "S01", "S02", "S03", "S04", each with four tiny gate doors. A paper ribbon runs behind the buildings from a tag "v1.0" on the left to a tag "v2.0" on the right; S01 sits on the green part of the ribbon, the others on the amber part.
+Keep the screenshot content unchanged: do not redraw, relabel or invent anything inside it.
+
+Text rules: render every quoted string exactly, letter for letter, including capitals and punctuation. No other words anywhere except what appears inside the attached screenshots. No hyphens or dashes added to the text.
+Never: glossy 3D blobs, neon glow, purple or blue gradient haze, holograms, glowing brains, robots, lens flare, stock people, invented charts, invented app screens, invented numbers. It must not look AI generated: keep it light, flat, quiet and well spaced.

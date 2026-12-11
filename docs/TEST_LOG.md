@@ -1,5 +1,8 @@
 # Test log
 
+## 11 Dec, render 4
+- 123.6 s, -14.1 LUFS, true peak -1.4 dBFS, silencedetect 0 gaps. Rovo frames 97 to 103 s: no pointer, no scrollbar. Preview 7.6 MB.
+
 ## 11 Dec, video re-render
 - `npx hyperframes lint`: 0 errors (1 warning, file length).
 - Render 3: 123.6 s, -14.1 LUFS integrated, true peak -1.4 dBFS (ebur128), silencedetect at -40 dB: 0 gaps. Frames checked at 3, 20, 26, 36, 45, 51, 55, 60, 63, 70, 78, 81.5, 84, 90, 97, 99, 102, 108 and 118 s. Open low: pointer near 99 s (fixed in the footage, not yet rendered). Preview: renders/cutover-preview.mp4, 720p, 7.7 MB.

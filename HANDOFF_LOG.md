@@ -9,6 +9,11 @@
 - Open questions for Garv:
 - Branches / worktrees / last commit:
 
+## 2026-12-11 render 4 and deck prep
+- Render 4 (Garv: "Again"): Rovo pointer gone; frames at 97, 99, 101 and 103 s clean. 123.6 s, -14.1 LUFS, true peak -1.4 dBFS, no silence. No open video findings.
+- Deck text prep for the new Codex workflow: deck/SLIDES.md (10 slides, exact copy, two directions), deck/prompts/ (4 preview prompts and REFS.md), deck/refs/ (real screenshots as PNG). Codex not called: it is at its ChatGPT usage limit until 10:10 PM on 11 Dec; generate the 4 previews after the reset.
+- Not used on slides yet: the industry figures in FABLE_AUDIT.md are marked "verify first".
+
 ## 2026-12-11 video re-render (shot 06, no pointers or scrollbars)
 - Done: real issue screenshot (footage/06-issue.jpg) replaces the made up gate card in the board scene, with a slow push in. Pointers painted out of 03-changes and 04-plan; browser scrollbars painted out of every Chrome still; the inner Confluence scrollbar painted out of 07-rovo. The plan callout moved to the top right so it no longer sits on the captions.
 - Video audit (Opus, 3 renders, cap 3): render 3 of 3: 123.6 s (2:03.6), -14.1 LUFS, true peak -1.4 dBFS, no silence over 0.5 s at -40 dB, 109 MB; shot 06 lands at about 80.7 s on "flagged right on the Jira issue"; no browser or inner scrollbars and no pointers in the plan or changes shots. One low finding left: a mouse pointer over the Rovo text box near 99 s. It is now painted out of footage/07-rovo.jpg, but the cap is reached, so it shows in this render until Garv approves a 4th render.

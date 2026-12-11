@@ -1,0 +1,18 @@
+Use your built in image generation tool to make ONE slide image. Do not write code, HTML, SVG or scripts to draw it. If you have no image generation tool, reply NO_IMAGE_TOOL and stop; do not draw it with code.
+Save the image as deck/slides/07-gate-B.png and do not create or change any other file.
+
+Canvas: landscape 16:9, 2048x1152 (or 1920x1080). Full bleed poster slide, no outer margin or border, no slide number.
+
+Direction B, "Cut paper sites": a tidy, tactile paper model of a clinical trial network; warm but professional.
+Palette: sand #EDE6D6 background; navy #1D2B44 for text; sage #8FB59A and deep green #2F7D57 for cleared; muted amber #D9A441 for not cleared; pale blue #DCE6F0 for depth. Flat matte colours only.
+Type: bold geometric sans headline (like Montserrat 700); plain sans body; mono for site codes and versions.
+Illustration: flat matte cut paper layers with small soft drop shadows, no gloss and no gradients. Screenshots are mounted as paper cards with a thin white border, lifted slightly from the page. Plenty of empty sand.
+
+Slide: content slide, "the gate".
+Layout: headline "The gate follows the work." top left in bold sans. Body under it: "Every site has four gates: ethics, consent, training and systems. A visit booked at a site that isn't cleared gets flagged on the Jira issue itself."
+Right side: attached image 1 (the real Cutover readiness board) as a large paper card labelled "Readiness board" on a small paper tab. Attached image 2 (the real Jira issue with the Cutover panel) as a narrower paper card overlapping its right edge, labelled "Visit issue TRIAL-2" on a paper tab. A small amber paper flag pinned to the issue card carries the text "Site S02 is not cleared for protocol v2.0".
+Bottom left: one cut paper building labelled "S02" with four small gate doors labelled "Ethics", "Consent", "Training", "Systems", all four doors closed in amber.
+Keep both screenshots' content unchanged: do not redraw, relabel or invent anything inside them.
+
+Text rules: render every quoted string exactly, letter for letter, including capitals and punctuation. No other words anywhere except what appears inside the attached screenshots. No hyphens or dashes added to the text.
+Never: glossy 3D blobs, neon glow, purple or blue gradient haze, holograms, glowing brains, robots, lens flare, stock people, invented charts, invented app screens, invented numbers. It must not look AI generated: keep it light, flat, quiet and well spaced.

@@ -1,0 +1,17 @@
+Use your built in image generation tool to make ONE slide image. Do not write code, HTML, SVG or scripts to draw it. If you have no image generation tool, reply NO_IMAGE_TOOL and stop; do not draw it with code.
+Save the image as deck/slides/01-cover-A.png and do not create or change any other file.
+
+Canvas: landscape 16:9, 2048x1152 (or 1920x1080). Full bleed poster slide, no outer margin or border, no slide number.
+
+Direction A, "Protocol paper": a restrained editorial look, like a well kept protocol binder on a clean desk.
+Palette: warm paper #F6F3EC background with a very subtle paper grain; ink navy #172B4D for all text and line work; cleared green #1F8A5B; amber #C9851F used only for "not cleared". No other colours outside the screenshots.
+Type: headline in an elegant editorial serif (like Newsreader); body in a clean sans (like IBM Plex Sans); site codes and versions in a mono (like IBM Plex Mono).
+Illustration: fine single weight ink line drawing, slightly hand drawn. Screenshots sit flat in thin off white paper frames with a short soft shadow and one strip of masking tape, tilted at most 2 degrees. Generous empty space, margins at least 8 percent.
+
+Slide: cover.
+Layout: text block in the left third. Headline "Cutover" large in the serif. Under it the line "See which trial sites are cleared to run the new protocol version." Footer at bottom left, small: "Built on Atlassian Forge · Codegeist 2026".
+Right two thirds: the attached screenshot (the real Cutover readiness board in Jira) placed as a framed paper card, large enough that its table is recognisable, taped at the top. Below or beside it, a quiet row of four small ink site pins labelled "S01", "S02", "S03", "S04", each with a tiny version tag; S01 tagged "v2.0" in green, the other three tagged "v1.0" in amber.
+Keep the screenshot content unchanged: do not redraw, relabel or invent anything inside it.
+
+Text rules: render every quoted string exactly, letter for letter, including capitals and punctuation. No other words anywhere except what appears inside the attached screenshots. No hyphens or dashes added to the text.
+Never: glossy 3D blobs, neon glow, purple or blue gradient haze, holograms, glowing brains, robots, lens flare, stock people, invented charts, invented app screens, invented numbers. It must not look AI generated: keep it light, flat, quiet and well spaced.

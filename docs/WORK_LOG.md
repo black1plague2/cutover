@@ -1,5 +1,9 @@
 # Work log
 
+## 11 Dec, render 4 and deck prep
+- Fourth render to clear the last pointer (Rovo shot); clean.
+- Wrote deck/SLIDES.md, two directions (protocol paper, cut paper sites), the four template preview prompts and the screenshot list.
+
 ## 11 Dec, video re-render
 - Put the real issue panel screenshot into the board scene in place of the made up card, with a slow push in.
 - Painted out the mouse pointers (plan and changes shots) and every scrollbar in the footage; moved the plan callout off the captions.
