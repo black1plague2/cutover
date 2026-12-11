@@ -1,5 +1,8 @@
 # Work log
 
+## 11 Dec, deck
+- Saved Garv's 10 direction B slides, built the pptx and pdf, wrote audits/deck-iter-1.md.
+
 ## 11 Dec, submission prep
 - Checked the industry figures against the Tufts 2024 abstract and wrote docs/FACTS.md; slide 2 gets the 215 day figure.
 - Made six listing screenshots (docs/listing/) and refreshed docs/MARKETPLACE_LISTING.md.

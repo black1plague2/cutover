@@ -9,6 +9,10 @@
 - Open questions for Garv:
 - Branches / worktrees / last commit:
 
+## 2026-12-11 deck, direction B
+- Garv picked B (cut paper) and generated the 10 slides in ChatGPT from deck/prompts/B/CHAT_PROMPTS.md. Saved to deck/slides/, built deck/Cutover.pptx and deck/Cutover.pdf.
+- Audit audits/deck-iter-1.md: 0 high, 2 medium (robot icon on slide 09; unmeasured 'Fewer deviations' on slide 10), 6 low. Waiting on Garv for D1 and D2.
+
 ## 2026-12-11 submission prep (no Codex)
 - Facts: the four Tufts CSDD 2024 figures (76%, 3.3 amendments, 260 days, 215 days) are confirmed word for word in the paper's abstract (Europe PMC, PMID 38438658; full text paywalled). docs/FACTS.md lists what may be quoted; slide 2 now uses 215 days with its citation. The $1 million, $141k/$535k and 89 day figures stay out.
 - Marketplace: six 1840x900 listing screenshots in docs/listing/ from the real footage; highlight text and image names filled in docs/MARKETPLACE_LISTING.md.
