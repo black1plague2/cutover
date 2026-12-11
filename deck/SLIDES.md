@@ -8,7 +8,7 @@ Sources: README.md, FABLE_AUDIT.md, video/DESIGN.md, real screenshots in deck/re
 - Plain words, no hyphens or dashes in visible text, no "demo", "MVP" or "mock".
 - Every screen shown is real (deck/refs/). Never invent screens, features or numbers.
 - The sample study is fictional; any slide showing it says "fictional sample" once.
-- No industry statistics yet. The figures in FABLE_AUDIT.md (76%, 3.3 amendments, 215 days) are marked "verify first" and have not been checked against the paper. Slide 2 runs without them unless Garv verifies one.
+- Industry figures come only from docs/FACTS.md (checked 11 Dec against the Tufts CSDD 2024 paper). Slide 2 uses the 215 day figure with its citation; nothing else.
 
 ## Slides
 
@@ -22,6 +22,7 @@ Sources: README.md, FABLE_AUDIT.md, video/DESIGN.md, real screenshots in deck/re
 ### 02 Problem
 - Headline: "Sites don't switch on the same day."
 - Body: "When a protocol changes, some sites follow the old rules while others follow the new ones. That gap is where trial mistakes come from. Today it is tracked in spreadsheets and PDF checklists."
+- Figure: "215 days" with the line "Average time sites run on different protocol versions" and the small source "Tufts CSDD, Ther Innov Regul Sci 2024"
 - Brief: a timeline where four site rows change from "v1.0" to "v2.0" at different points; the overlap band in amber labelled "mixed versions". A loose spreadsheet and PDF checklist drawn to the side.
 - Refs: none
 

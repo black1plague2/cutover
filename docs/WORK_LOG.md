@@ -1,5 +1,11 @@
 # Work log
 
+## 11 Dec, submission prep
+- Checked the industry figures against the Tufts 2024 abstract and wrote docs/FACTS.md; slide 2 gets the 215 day figure.
+- Made six listing screenshots (docs/listing/) and refreshed docs/MARKETPLACE_LISTING.md.
+- Wrote SUBMISSION.md ready to paste, with the Rovo and MCP bonus write ups and judge steps.
+- Production deploy for the share link refused by the permission check; left for Garv.
+
 ## 11 Dec, render 4 and deck prep
 - Fourth render to clear the last pointer (Rovo shot); clean.
 - Wrote deck/SLIDES.md, two directions (protocol paper, cut paper sites), the four template preview prompts and the screenshot list.

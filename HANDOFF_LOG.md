@@ -9,6 +9,13 @@
 - Open questions for Garv:
 - Branches / worktrees / last commit:
 
+## 2026-12-11 submission prep (no Codex)
+- Facts: the four Tufts CSDD 2024 figures (76%, 3.3 amendments, 260 days, 215 days) are confirmed word for word in the paper's abstract (Europe PMC, PMID 38438658; full text paywalled). docs/FACTS.md lists what may be quoted; slide 2 now uses 215 days with its citation. The $1 million, $141k/$535k and 89 day figures stay out.
+- Marketplace: six 1840x900 listing screenshots in docs/listing/ from the real footage; highlight text and image names filled in docs/MARKETPLACE_LISTING.md.
+- Devpost: SUBMISSION.md is ready to paste (story, tech requirement, Rovo and MCP bonus write ups, judge steps, checklist). Three links left: installation link, YouTube, listing.
+- Install link test: not done. Production runs the 9 Dec build (before the UI round). The production deploy was refused by the session's permission check, so Garv runs it or allows it. Then turn on sharing in the developer console (sign in), and install on a second site (Garv creates it).
+- Open for Garv: production deploy, sharing link, second site, video OK, YouTube yes, deck look, submit yes.
+
 ## 2026-12-11 render 4 and deck prep
 - Render 4 (Garv: "Again"): Rovo pointer gone; frames at 97, 99, 101 and 103 s clean. 123.6 s, -14.1 LUFS, true peak -1.4 dBFS, no silence. No open video findings.
 - Deck text prep for the new Codex workflow: deck/SLIDES.md (10 slides, exact copy, two directions), deck/prompts/ (4 preview prompts and REFS.md), deck/refs/ (real screenshots as PNG). Codex not called: it is at its ChatGPT usage limit until 10:10 PM on 11 Dec; generate the 4 previews after the reset.

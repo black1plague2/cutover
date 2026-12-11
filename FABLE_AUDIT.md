@@ -140,4 +140,6 @@ Honest projected score if MUST is finished and polished: Tech 4, Design 4, Impac
 | Amended protocols may not be implemented at a site before ethics approval, except to remove an immediate hazard | Standard GCP (ICH E6; 21 CFR 312.30); I did not open the texts today, check wording before quoting | ICH E6, 21 CFR 312.30 |
 | No clinical-trial app on Atlassian Marketplace | "None found on 8 Dec", not "none exist" | searches above |
 
+Update 11 Dec: the four Tufts 2024 figures (76%, 3.3, 260 days, 215 days) are now checked against the paper's abstract; see docs/FACTS.md for the exact wording and which rows may be quoted.
+
 The older "76% / $141k / $535k" mash-up in circulation mixes two studies ten years apart. Quote each with its year.

@@ -5,7 +5,7 @@ Field limits change; check each one against the form when you paste.
 
 ## Before the form (Garv only)
 1. A Marketplace partner (vendor) profile: https://marketplace.atlassian.com/manage/vendors/create . This accepts the Marketplace partner agreement, so it is your call.
-2. The app must be deployed to **production** (`aforge deploy -e production`) and distribution set to sharing on in the developer console before a listing can link to it.
+2. The app must be deployed to **production** (`aforge deploy -e production`) and distribution set to sharing on in the developer console before a listing can link to it. Status 11 Dec: production was last deployed 9 Dec, before the 10 Dec UI round, so it needs a fresh production deploy first.
 3. Open risk: `rovo:mcp` is a Preview module. If the listing review rejects Preview modules, the fallback is a second listing build without the `rovo:mcp` block (the Rovo agent and actions stay). Decide when we see the review result.
 4. Bonus rule (BRIEF.md): the listing only has to be *submitted*; the Devpost form takes the listing link or the review ticket link. Submit early, review takes days.
 
@@ -39,13 +39,17 @@ Cutover turns the switch into tracked work inside Jira and Confluence:
 
 Cutover stores no participant data and is not a validated GxP system; it tracks operational readiness work.
 
-### Highlights (3, each needs a screenshot)
-1. **Every change, sorted and explained.** Title: "Know exactly what changed". Screenshot: Changes tab with each change, its type and the plain rule sentence under it.
-2. **One board for every site.** Title: "See who is cleared". Screenshot: site by gate board with a cleared site and a blocked site.
-3. **Ask Rovo.** Title: "Ask in plain words". Screenshot: Rovo chat answering "which sites are still blocked for v2.0?".
+### Highlights (3, each with a screenshot)
+1. **Every change, sorted and explained.** Title: "Know exactly what changed". Text: "Each change in the protocol page is listed with its type and the rule that sorted it. Override any of them." Image: `docs/listing/1-changes.png`
+2. **One board for every site.** Title: "See who is cleared". Text: "Ethics, consent, training and systems for every site on one board, with the time sites have spent on mixed versions." Image: `docs/listing/2-board.png`
+3. **Ask Rovo.** Title: "Ask in plain words". Text: "The Cutover Analyst agent answers which sites can run the new version and which visits are at risk, from the same records as the board." Image: `docs/listing/3-rovo.png`
 
-Extra screenshots: plan review before approval; issue panel visit flag; Confluence byline badge; playbook editor.
-Screenshot spec: 1840 x 900 px PNG recommended (check form). Take them from the live install after the 10 Dec UI round (new status words, approve bar above the tabs); none exist yet because Chrome capture fails under low RAM.
+Extra screenshots (same folder, in this order): `4-plan.png` (plan review before approval), `5-issue.png` (visit flag on the Jira issue), `6-confluence.png` (the protocol page in Confluence).
+
+Screenshot spec: all six are 1840 x 900 PNG, made 11 Dec from the real app footage (the screens after the 10 Dec UI round, pointers and scrollbars removed), scaled to fit on a light grey margin. Check the size against the form when you upload. The sample study shown is fictional.
+
+### Optional line for the full description
+"Sites work under different protocol versions for 215 days on average (Tufts CSDD, 2024)." Checked, see docs/FACTS.md. Use no other figure.
 
 ## Links
 | Field | Value |
