@@ -1,0 +1,18 @@
+Use your built in image generation tool to make ONE slide image. Do not write code, HTML, SVG or scripts to draw it. If you have no image generation tool, reply NO_IMAGE_TOOL and stop; do not draw it with code.
+Save the image as deck/slides/08-rovo.png and do not create or change any other file.
+This slide needs 1 attached screenshot(s). If you cannot see it, reply NO_REF and stop. Place each screenshot as given: do not redraw it, simplify it, relabel it or replace it with an invented screen.
+
+Canvas: landscape 16:9, 2048x1152 (or 1920x1080). Full bleed poster slide, no outer margin or border, no slide number.
+
+Direction B, "Cut paper sites": a tidy, tactile paper model of a clinical trial network; warm but professional.
+Palette: sand #EDE6D6 background; navy #1D2B44 for text; sage #8FB59A and deep green #2F7D57 for cleared; muted amber #D9A441 for not cleared; pale blue #DCE6F0 for depth. Flat matte colours only.
+Type: bold geometric sans headline (like Montserrat 700); plain sans body; mono for site codes and versions. Body text large enough to read from the back of a room.
+Illustration: flat matte cut paper layers with small soft drop shadows, no gloss and no gradients. Screenshots are mounted flat as paper cards with a thin white border, lifted slightly from the page, never warped or bent. Plenty of empty sand.
+Recurring motifs: small paper buildings for the sites S01 to S04, each with four little gate doors; a paper ribbon from "v1.0" to "v2.0".
+
+Slide: Rovo.
+Layout: headline "Ask in chat. Get the board's answer." top left. Body: "The Cutover Analyst agent in Rovo reads the same records as the board. It drafts a reminder on an overdue task and posts only after you confirm."
+Right side: the attached screenshot (the real Rovo chat beside the protocol page) as a large paper card. A cut paper speech bubble near its top edge reads "Which sites can run v2.0?". A thin paper thread links the chat card to a tiny paper board of four buildings at the bottom, to show both read the same records.
+
+Text rules: render every quoted string exactly, letter for letter, including capitals and punctuation. No other words anywhere except what appears inside the attached screenshots. No hyphens or dashes added to the text.
+Never: glossy 3D blobs, neon glow, purple or blue gradient haze, holograms, glowing brains, robots, lens flare, stock people, invented charts, invented app screens, invented numbers. It must not look AI generated: keep it light, flat, quiet and well spaced.

@@ -1,0 +1,23 @@
+Use your built in image generation tool to make ONE slide image. Do not write code, HTML, SVG or scripts to draw it. If you have no image generation tool, reply NO_IMAGE_TOOL and stop; do not draw it with code.
+Save the image as deck/slides/04-how.png and do not create or change any other file.
+
+Canvas: landscape 16:9, 2048x1152 (or 1920x1080). Full bleed poster slide, no outer margin or border, no slide number.
+
+Direction B, "Cut paper sites": a tidy, tactile paper model of a clinical trial network; warm but professional.
+Palette: sand #EDE6D6 background; navy #1D2B44 for text; sage #8FB59A and deep green #2F7D57 for cleared; muted amber #D9A441 for not cleared; pale blue #DCE6F0 for depth. Flat matte colours only.
+Type: bold geometric sans headline (like Montserrat 700); plain sans body; mono for site codes and versions. Body text large enough to read from the back of a room.
+Illustration: flat matte cut paper layers with small soft drop shadows, no gloss and no gradients. Screenshots are mounted flat as paper cards with a thin white border, lifted slightly from the page, never warped or bent. Plenty of empty sand.
+Recurring motifs: small paper buildings for the sites S01 to S04, each with four little gate doors; a paper ribbon from "v1.0" to "v2.0".
+
+Slide: how it works.
+Layout: headline "From a protocol edit to a cleared site." top left. Below, one paper path running left to right across the slide with six stops, each a small paper object with its caption under it, in this order:
+"1 Edit the protocol page in Confluence" (a paper page)
+"2 Cutover finds every changed clause and table cell" (a magnifier over a table cell)
+"3 It proposes tasks per site from a playbook" (a checklist)
+"4 A person approves, tasks appear in Jira" (an approval stamp)
+"5 The board shows which sites are cleared" (a small board of four buildings)
+"6 A visit at an uncleared site gets flagged" (a visit card with an amber flag)
+Simple paper arrows between stops. Captions in plain sans, each on at most two lines.
+
+Text rules: render every quoted string exactly, letter for letter, including capitals and punctuation. No other words anywhere except what appears inside the attached screenshots. No hyphens or dashes added to the text.
+Never: glossy 3D blobs, neon glow, purple or blue gradient haze, holograms, glowing brains, robots, lens flare, stock people, invented charts, invented app screens, invented numbers. It must not look AI generated: keep it light, flat, quiet and well spaced.
