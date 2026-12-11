@@ -10,7 +10,7 @@ Illustration: flat matte cut paper layers with small soft drop shadows, no gloss
 Recurring motifs: small paper buildings for the sites S01 to S04, each with four little gate doors; a paper ribbon from "v1.0" to "v2.0".
 
 Slide: close.
-Layout: headline "Cutover" top left, large. Under it the line "Shorter mixed version windows. Fewer deviations." Footer small at bottom left: "Try it: install, open a Jira project, click Load sample study."
+Layout: headline "Cutover" top left, large. Under it the line "Every site cleared, on the record." Footer small at bottom left: "Try it: install, open a Jira project, click Load sample study."
 Across the lower half: the four cut paper buildings "S01", "S02", "S03", "S04" in a row, all four gate doors open and sage green, each with a small green tag "v2.0". The paper ribbon behind them is fully green, ending in a tag "v2.0". Echoes the cover, calm and finished.
 
 Text rules: render every quoted string exactly, letter for letter, including capitals and punctuation. No other words anywhere except what appears inside the attached screenshots. No hyphens or dashes added to the text.

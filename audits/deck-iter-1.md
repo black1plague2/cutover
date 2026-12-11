@@ -17,3 +17,5 @@ Passed: all 10 are 16:9; every headline and body string matches SLIDES.md; every
 | D8 | Low | all | Images are 1672x941, likely compressed by the chat upload. Fine on screen, soft when projected. | If ChatGPT gave larger files, drop the originals into deck/slides/ and rebuild. |
 
 Open: 0 high, 2 medium (D1, D2), 6 low.
+
+Update 11 Dec: Garv chose to change the slide 10 line to "Every site cleared, on the record." Prompts 09 and 10 updated; both slides to be regenerated.

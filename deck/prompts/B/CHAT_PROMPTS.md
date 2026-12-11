@@ -207,7 +207,7 @@ Recurring motifs: small paper buildings for the sites S01 to S04, each with four
 
 Slide: inside Atlassian.
 Layout: headline "Everything stays inside Atlassian." top left. Body: "No outside servers, no outside AI, and no participant data at all."
-Below, one large rounded paper boundary (a single pale blue paper sheet). Inside it, seven small labelled paper objects: on the left "Confluence byline"; in the middle "Jira project page", "Jira issue panel" and "Triggers and a queue"; on the right "Rovo agent and seven actions" and "Rovo MCP server, six read only tools"; at the bottom centre "Forge storage". Thin paper arrows only for: Confluence byline to Triggers and a queue, Triggers and a queue to Jira project page, and both Rovo labels to Forge storage. Nothing outside the boundary.
+Below, one large rounded paper boundary (a single pale blue paper sheet). Inside it, seven small labelled paper objects: on the left "Confluence byline"; in the middle "Jira project page", "Jira issue panel" and "Triggers and a queue"; on the right "Rovo agent and seven actions" and "Rovo MCP server, six read only tools"; at the bottom centre "Forge storage". Draw the Rovo agent as a paper speech bubble icon and the MCP server as a small plug icon; no robot, no robot head, no face. Thin paper arrows only for: Confluence byline to Triggers and a queue, Triggers and a queue to Jira project page, and both Rovo labels to Forge storage. Nothing outside the boundary.
 
 Text rules: render every quoted string exactly, letter for letter, including capitals and punctuation. No other words anywhere except what appears inside the attached screenshots. No hyphens or dashes added to the text.
 Never: glossy 3D blobs, neon glow, purple or blue gradient haze, holograms, glowing brains, robots, lens flare, stock people, invented charts, invented app screens, invented numbers. It must not look AI generated: keep it light, flat, quiet and well spaced.
@@ -228,7 +228,7 @@ Illustration: flat matte cut paper layers with small soft drop shadows, no gloss
 Recurring motifs: small paper buildings for the sites S01 to S04, each with four little gate doors; a paper ribbon from "v1.0" to "v2.0".
 
 Slide: close.
-Layout: headline "Cutover" top left, large. Under it the line "Shorter mixed version windows. Fewer deviations." Footer small at bottom left: "Try it: install, open a Jira project, click Load sample study."
+Layout: headline "Cutover" top left, large. Under it the line "Every site cleared, on the record." Footer small at bottom left: "Try it: install, open a Jira project, click Load sample study."
 Across the lower half: the four cut paper buildings "S01", "S02", "S03", "S04" in a row, all four gate doors open and sage green, each with a small green tag "v2.0". The paper ribbon behind them is fully green, ending in a tag "v2.0". Echoes the cover, calm and finished.
 
 Text rules: render every quoted string exactly, letter for letter, including capitals and punctuation. No other words anywhere except what appears inside the attached screenshots. No hyphens or dashes added to the text.

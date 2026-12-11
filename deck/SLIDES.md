@@ -74,7 +74,7 @@ Sources: README.md, FABLE_AUDIT.md, video/DESIGN.md, real screenshots in deck/re
 
 ### 10 Close
 - Headline: "Cutover"
-- Line: "Shorter mixed version windows. Fewer deviations."
+- Line: "Every site cleared, on the record."
 - Footer: "Try it: install, open a Jira project, click Load sample study."
 - Brief: the four sites again, now all on v2.0 and cleared (green), echoing the cover.
 - Refs: none
