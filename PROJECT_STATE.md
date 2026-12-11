@@ -45,3 +45,5 @@ Goal: every Cutover screen follows Garv's UI rules and the audit's high fixes, w
 - [ ] Record video < 5 min, poster deck (phase 4), Devpost form (needs Garv's yes to submit)
 
 - 11 Dec 2026: Cutover submitted to Codegeist 2026 (https://devpost.com/software/cutover-wag4vp), video https://youtu.be/JSvUSONq9FM public. Edits allowed until 22 Dec 12:00 PT. See RESULT.md.
+
+- 11 Dec 2026: Deck dropped by Garv after submitting (Codegeist rules do not require a deck). The 10 gallery slides on the submitted entry stay as they are.
